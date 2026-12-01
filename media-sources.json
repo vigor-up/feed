@@ -493,6 +493,34 @@
       "poster": "background-image:url('/assets/cards/sci-v19.webp');background-size:cover;background-position:center"
     },
     {
+      "id": "sci-v20",
+      "object": "sci-v20",
+      "title": "油加进饲料里，为什么有一半又被排了出来？",
+      "category": "兽医营养",
+      "priority": true,
+      "points": [
+        "油脂乳化 · 微胶粒小船",
+        "双酶协同 · 吸收效率提高 3–5 倍"
+      ],
+      "src": "https://media.feed-pet.com/sci-v20.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v20/",
+      "poster": "background-image:url('/assets/cards/sci-v20.webp');background-size:cover;background-position:center"
+    },
+    {
+      "id": "sci-v21",
+      "object": "sci-v21",
+      "title": "断奶那天，母猪为什么瘦了一圈？",
+      "category": "兽医营养",
+      "priority": true,
+      "points": [
+        "母猪料粗脂肪提到 6.5%",
+        "实测仔猪平均体重再提高 5–10%"
+      ],
+      "src": "https://media.feed-pet.com/sci-v21.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v21/",
+      "poster": "background-image:url('/assets/cards/sci-v21.webp');background-size:cover;background-position:center"
+    },
+    {
       "id": "brand-v05",
       "object": "brand-v05-v6-h",
       "title": "同樣的料，為什麼隔壁欄賺更多？",
