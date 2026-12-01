@@ -494,7 +494,7 @@
     },
     {
       "id": "sci-v20",
-      "object": "sci-v20",
+      "object": "sci-v20-r2",
       "title": "油加进饲料里，为什么有一半又被排了出来？",
       "category": "兽医营养",
       "priority": true,
@@ -502,13 +502,13 @@
         "油脂乳化 · 微胶粒小船",
         "双酶协同 · 吸收效率提高 3–5 倍"
       ],
-      "src": "https://media.feed-pet.com/sci-v20.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v20/",
+      "src": "https://media.feed-pet.com/sci-v20-r2.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v20-r2/",
       "poster": "background-image:url('/assets/cards/sci-v20.webp');background-size:cover;background-position:center"
     },
     {
       "id": "sci-v21",
-      "object": "sci-v21",
+      "object": "sci-v21-r2",
       "title": "断奶那天，母猪为什么瘦了一圈？",
       "category": "兽医营养",
       "priority": true,
@@ -516,13 +516,13 @@
         "母猪料粗脂肪提到 6.5%",
         "实测仔猪平均体重再提高 5–10%"
       ],
-      "src": "https://media.feed-pet.com/sci-v21.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v21/",
+      "src": "https://media.feed-pet.com/sci-v21-r2.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v21-r2/",
       "poster": "background-image:url('/assets/cards/sci-v21.webp');background-size:cover;background-position:center"
     },
     {
       "id": "sci-v22",
-      "object": "sci-v22",
+      "object": "sci-v22-r2",
       "title": "虾没有胆，油要怎么消化？",
       "category": "兽医营养",
       "priority": true,
@@ -530,9 +530,51 @@
         "对虾几乎没有胆汁酸",
         "植物油替代部分鱼油"
       ],
-      "src": "https://media.feed-pet.com/sci-v22.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v22/",
+      "src": "https://media.feed-pet.com/sci-v22-r2.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v22-r2/",
       "poster": "background-image:url('/assets/cards/sci-v22.webp');background-size:cover;background-position:center"
+    },
+    {
+      "id": "sci-v24",
+      "object": "sci-v24",
+      "title": "一场暴雨，为什么整池都不吃了？",
+      "category": "兽医营养",
+      "priority": true,
+      "points": [
+        "应激期存活率提高",
+        "水质负担变轻、换水减少"
+      ],
+      "src": "https://media.feed-pet.com/sci-v24.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v24/",
+      "poster": "background-image:url('/assets/cards/sci-v24.webp');background-size:cover;background-position:center"
+    },
+    {
+      "id": "sci-v23",
+      "object": "sci-v23",
+      "title": "同一包料，为什么这一批鸡特别吃料？",
+      "category": "兽医营养",
+      "priority": true,
+      "points": [
+        "配方代谢能可下调 50–75 大卡",
+        "料肉比改善、用药减少"
+      ],
+      "src": "https://media.feed-pet.com/sci-v23.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v23/",
+      "poster": "background-image:url('/assets/cards/sci-v23.webp');background-size:cover;background-position:center"
+    },
+    {
+      "id": "sci-v25",
+      "object": "sci-v25",
+      "title": "油加多了，猪为什么反而更省料？",
+      "category": "兽医营养",
+      "priority": true,
+      "points": [
+        "粗脂肪提到 7% 也消化得了",
+        "实测料肉比 1.9 左右"
+      ],
+      "src": "https://media.feed-pet.com/sci-v25.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v25/",
+      "poster": "background-image:url('/assets/cards/sci-v25.webp');background-size:cover;background-position:center"
     },
     {
       "id": "brand-v05",

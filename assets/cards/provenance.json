@@ -353,6 +353,27 @@
       "bytes": 44100,
       "type": "new_gpt_image",
       "source": "v5_s65 frame (real footage)"
+    },
+    {
+      "file": "cards/sci-v24.webp",
+      "sha256": "712eb7a3dff73ded5ba0dee30875f0cccfc54b809f2cc679e3880ac198ef2f18",
+      "bytes": 33034,
+      "type": "new_gpt_image",
+      "source": "pexels_39140766 frame (real footage)"
+    },
+    {
+      "file": "cards/sci-v23.webp",
+      "sha256": "094ac6a383e17707711ab66f781f934ea322878349a24f5981e9e15b5cdb5219",
+      "bytes": 64472,
+      "type": "new_gpt_image",
+      "source": "pexels_34381954 frame (real footage)"
+    },
+    {
+      "file": "cards/sci-v25.webp",
+      "sha256": "46e9e5c4bd0d02ea7760cee68798fdaf2fc68b9f8699fd7d3a038c63be882105",
+      "bytes": 35554,
+      "type": "new_gpt_image",
+      "source": "pexels_40136312 frame (real footage)"
     }
   ]
 }
