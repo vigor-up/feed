@@ -238,6 +238,7 @@ SCI_NEW = [
     ("sci-v19", "母鸡肚子里的蛋黄在排队，为什么有的半路被淘汰？", "兽医营养", ["卵泡排队 · 荷尔蒙指挥链", "壳力旺 · 高峰期延长约 7–10 天"]),
     ("sci-v20", "油加进饲料里，为什么有一半又被排了出来？", "兽医营养", ["油脂乳化 · 微胶粒小船", "双酶协同 · 吸收效率提高 3–5 倍"]),
     ("sci-v21", "断奶那天，母猪为什么瘦了一圈？", "兽医营养", ["母猪料粗脂肪提到 6.5%", "实测仔猪平均体重再提高 5–10%"]),
+    ("sci-v22", "虾没有胆，油要怎么消化？", "兽医营养", ["对虾几乎没有胆汁酸", "植物油替代部分鱼油"]),
 ]
 # 科普片歸產品線（總監 2026-11-22：新片別都堆在技術頁；與 v.feed-pet site_config.sci_videos.product 同口徑）
 SCI_PRODUCT = {"sci-v10": "zhangbiaowang", "sci-v13": "zhangbiaowang", "sci-v12": "zujinwang", "sci-v16": "zujinwang",
@@ -245,7 +246,7 @@ SCI_PRODUCT = {"sci-v10": "zhangbiaowang", "sci-v13": "zhangbiaowang", "sci-v12"
 SCI_WATCH = {"sci-v01", "sci-v02", "sci-v03-r2", "sci-mech-r2"} | {s[0] for s in SCI_NEW}
 # 2026-11-18 讀音修正後科普片換新音軌:R2 媒體檔不可覆寫,改用新檔名;影音館觀看頁同名(舊網址 301)。
 # 卡片圖仍以原代號命名,這裡只換媒體/觀看頁名稱。
-SCI_MEDIA = {"sci-v21": "sci-v21", "sci-v20": "sci-v20", "sci-v19": "sci-v19-r2", "sci-v18": "sci-v18", "sci-v17": "sci-v17-r2", "sci-v16": "sci-v16", "sci-v13": "sci-v13-r2", "sci-v12": "sci-v12-r3", "sci-v11": "sci-v11-r4", "sci-v10": "sci-v10-r3", "sci-v09": "sci-v09", "sci-v01": "sci-v01-r3", "sci-v02": "sci-v02-r3", "sci-v03-r2": "sci-v03-r4", "sci-mech-r2": "sci-mech-r3",
+SCI_MEDIA = {"sci-v22": "sci-v22", "sci-v21": "sci-v21", "sci-v20": "sci-v20", "sci-v19": "sci-v19-r2", "sci-v18": "sci-v18", "sci-v17": "sci-v17-r2", "sci-v16": "sci-v16", "sci-v13": "sci-v13-r2", "sci-v12": "sci-v12-r3", "sci-v11": "sci-v11-r4", "sci-v10": "sci-v10-r3", "sci-v09": "sci-v09", "sci-v01": "sci-v01-r3", "sci-v02": "sci-v02-r3", "sci-v03-r2": "sci-v03-r4", "sci-mech-r2": "sci-mech-r3",
              "sci-v04": "sci-v04-r3", "sci-v05": "sci-v05-r3", "sci-v06": "sci-v06-r3", "sci-v07": "sci-v07-r3", "sci-v08-r2": "sci-v08-r4"}
 SCI_REV = {v: k for k, v in SCI_MEDIA.items()}
 BRAND_OBJ = "brand-v05-v6-h"   # 品牌片 v4(讀音修正後新版次)

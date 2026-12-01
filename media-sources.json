@@ -521,6 +521,20 @@
       "poster": "background-image:url('/assets/cards/sci-v21.webp');background-size:cover;background-position:center"
     },
     {
+      "id": "sci-v22",
+      "object": "sci-v22",
+      "title": "虾没有胆，油要怎么消化？",
+      "category": "兽医营养",
+      "priority": true,
+      "points": [
+        "对虾几乎没有胆汁酸",
+        "植物油替代部分鱼油"
+      ],
+      "src": "https://media.feed-pet.com/sci-v22.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v22/",
+      "poster": "background-image:url('/assets/cards/sci-v22.webp');background-size:cover;background-position:center"
+    },
+    {
       "id": "brand-v05",
       "object": "brand-v05-v6-h",
       "title": "同樣的料，為什麼隔壁欄賺更多？",
