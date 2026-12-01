@@ -1,7 +1,11 @@
 {
   "": {
-    "date": "2026-11-25",
-    "key": "b2ae316f5ab51a60"
+    "date": "2026-12-01",
+    "key": "b5917efca2399f4e"
+  },
+  "lipase.html": {
+    "date": "2026-12-01",
+    "key": "08bb7fc6bf90834d"
   },
   "products/": {
     "date": "2026-11-20",
@@ -40,7 +44,7 @@
     "key": "529ae9accc7b920c"
   },
   "technology.html": {
-    "date": "2026-11-22",
-    "key": "e5d4be285a260c0a"
+    "date": "2026-12-01",
+    "key": "8a5042f59ac8dc7c"
   }
 }
