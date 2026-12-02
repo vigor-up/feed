@@ -536,7 +536,7 @@
     },
     {
       "id": "sci-v24",
-      "object": "sci-v24",
+      "object": "sci-v24-r2",
       "title": "一场暴雨，为什么整池都不吃了？",
       "category": "兽医营养",
       "priority": true,
@@ -544,13 +544,13 @@
         "应激期存活率提高",
         "水质负担变轻、换水减少"
       ],
-      "src": "https://media.feed-pet.com/sci-v24.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v24/",
+      "src": "https://media.feed-pet.com/sci-v24-r2.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v24-r2/",
       "poster": "background-image:url('/assets/cards/sci-v24.webp');background-size:cover;background-position:center"
     },
     {
       "id": "sci-v23",
-      "object": "sci-v23",
+      "object": "sci-v23-r2",
       "title": "同一包料，为什么这一批鸡特别吃料？",
       "category": "兽医营养",
       "priority": true,
@@ -558,8 +558,8 @@
         "配方代谢能可下调 50–75 大卡",
         "料肉比改善、用药减少"
       ],
-      "src": "https://media.feed-pet.com/sci-v23.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v23/",
+      "src": "https://media.feed-pet.com/sci-v23-r2.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v23-r2/",
       "poster": "background-image:url('/assets/cards/sci-v23.webp');background-size:cover;background-position:center"
     },
     {
