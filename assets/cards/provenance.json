@@ -271,10 +271,10 @@
     },
     {
       "file": "cards/sci-v09.webp",
-      "sha256": "bc74ef1ceb16b763aedaf0db3d57e4411c3edc9f11592df395ccfeb5577c6625",
-      "bytes": 51416,
+      "sha256": "78eae5e040c024eeddc66ce3203c06de6c83c5242bd724b97e8eb83a9431cb84",
+      "bytes": 63730,
       "type": "new_gpt_image",
-      "source": "codex_gpt_image_card.png",
+      "source": "cards_gpt_ab_20261122/sci-v09_gpt_fix.png (Codex GPT Image local edit: removed fake-text sign)",
       "generator": "OpenAI GPT Image via Codex CLI (ChatGPT subscription), prompts from ops/qwen_pe_20261121/cards_semantic.py via cards_gpt_ab.py; replaced Qwen-Image 2.1 after Claude side-by-side gate 2026-11-22"
     },
     {
