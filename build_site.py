@@ -244,6 +244,7 @@ SCI_NEW = [
     ("sci-v25", "油加多了，猪为什么反而更省料？", "兽医营养", ["粗脂肪提到 7% 也消化得了", "实测料肉比 1.9 左右"]),
     ("sci-v26", "产蛋高峰一过，母鸡的肝在扛什么？", "兽医营养", ["高峰后肝里脂肪越积越多", "促进脂肪酸氧化供能"]),
     ("sci-v27", "奶量上去了，乳脂怎么掉了？", "兽医营养", ["不饱和脂肪酸压住纤维分解菌", "小肠吸收长链脂肪酸"]),
+    ("sci-v30", "虾自己不会做胆固醇，为什么还能少加一点？", "兽医营养", ["蜕壳靠胆固醇合成激素", "胆固醇和卵磷脂减少三成到五成"]),
 ]
 # 科普片歸產品線（總監 2026-11-22：新片別都堆在技術頁；與 v.feed-pet site_config.sci_videos.product 同口徑）
 SCI_PRODUCT = {"sci-v10": "zhangbiaowang", "sci-v13": "zhangbiaowang", "sci-v12": "zujinwang", "sci-v16": "zujinwang",
@@ -251,7 +252,7 @@ SCI_PRODUCT = {"sci-v10": "zhangbiaowang", "sci-v13": "zhangbiaowang", "sci-v12"
 SCI_WATCH = {"sci-v01", "sci-v02", "sci-v03-r2", "sci-mech-r2"} | {s[0] for s in SCI_NEW}
 # 2026-11-18 讀音修正後科普片換新音軌:R2 媒體檔不可覆寫,改用新檔名;影音館觀看頁同名(舊網址 301)。
 # 卡片圖仍以原代號命名,這裡只換媒體/觀看頁名稱。
-SCI_MEDIA = {"sci-v27": "sci-v27", "sci-v26": "sci-v26", "sci-v25": "sci-v25", "sci-v23": "sci-v23-r2", "sci-v24": "sci-v24-r2", "sci-v22": "sci-v22-r2", "sci-v21": "sci-v21-r2", "sci-v20": "sci-v20-r2", "sci-v19": "sci-v19-r2", "sci-v18": "sci-v18", "sci-v17": "sci-v17-r2", "sci-v16": "sci-v16", "sci-v13": "sci-v13-r2", "sci-v12": "sci-v12-r3", "sci-v11": "sci-v11-r4", "sci-v10": "sci-v10-r3", "sci-v09": "sci-v09", "sci-v01": "sci-v01-r3", "sci-v02": "sci-v02-r3", "sci-v03-r2": "sci-v03-r4", "sci-mech-r2": "sci-mech-r3",
+SCI_MEDIA = {"sci-v30": "sci-v30", "sci-v27": "sci-v27", "sci-v26": "sci-v26", "sci-v25": "sci-v25", "sci-v23": "sci-v23-r2", "sci-v24": "sci-v24-r2", "sci-v22": "sci-v22-r2", "sci-v21": "sci-v21-r2", "sci-v20": "sci-v20-r2", "sci-v19": "sci-v19-r2", "sci-v18": "sci-v18", "sci-v17": "sci-v17-r2", "sci-v16": "sci-v16", "sci-v13": "sci-v13-r2", "sci-v12": "sci-v12-r3", "sci-v11": "sci-v11-r4", "sci-v10": "sci-v10-r3", "sci-v09": "sci-v09", "sci-v01": "sci-v01-r3", "sci-v02": "sci-v02-r3", "sci-v03-r2": "sci-v03-r4", "sci-mech-r2": "sci-mech-r3",
              "sci-v04": "sci-v04-r3", "sci-v05": "sci-v05-r3", "sci-v06": "sci-v06-r3", "sci-v07": "sci-v07-r3", "sci-v08-r2": "sci-v08-r4"}
 SCI_REV = {v: k for k, v in SCI_MEDIA.items()}
 BRAND_OBJ = "brand-v05-v6-h"   # 品牌片 v4(讀音修正後新版次)

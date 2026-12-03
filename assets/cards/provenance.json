@@ -388,6 +388,13 @@
       "bytes": 78444,
       "type": "new_gpt_image",
       "source": "pexels_13669098 frame (real footage)"
+    },
+    {
+      "file": "cards/sci-v30.webp",
+      "sha256": "16b95fc04534adf4986f20c3f657248c86c2e89c843e09350aeecff49889d837",
+      "bytes": 81962,
+      "type": "new_gpt_image",
+      "source": "gen_libtv_A16 frame"
     }
   ]
 }

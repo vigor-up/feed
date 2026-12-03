@@ -605,6 +605,20 @@
       "poster": "background-image:url('/assets/cards/sci-v27.webp');background-size:cover;background-position:center"
     },
     {
+      "id": "sci-v30",
+      "object": "sci-v30",
+      "title": "虾自己不会做胆固醇，为什么还能少加一点？",
+      "category": "兽医营养",
+      "priority": true,
+      "points": [
+        "蜕壳靠胆固醇合成激素",
+        "胆固醇和卵磷脂减少三成到五成"
+      ],
+      "src": "https://media.feed-pet.com/sci-v30.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v30/",
+      "poster": "background-image:url('/assets/cards/sci-v30.webp');background-size:cover;background-position:center"
+    },
+    {
       "id": "brand-v05",
       "object": "brand-v05-v6-h",
       "title": "同樣的料，為什麼隔壁欄賺更多？",
