@@ -675,6 +675,20 @@
       "poster": "background-image:url('/assets/cards/sci-v33.webp');background-size:cover;background-position:center"
     },
     {
+      "id": "sci-v32",
+      "object": "sci-v32",
+      "title": "罗非鱼肚子里的油，是谁多喂的？",
+      "category": "兽医营养",
+      "priority": true,
+      "points": [
+        "少喂油 多长肉",
+        "腹脂率下降"
+      ],
+      "src": "https://media.feed-pet.com/sci-v32.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v32/",
+      "poster": "background-image:url('/assets/cards/sci-v32.webp');background-size:cover;background-position:center"
+    },
+    {
       "id": "brand-v05",
       "object": "brand-v05-v6-h",
       "title": "同樣的料，為什麼隔壁欄賺更多？",

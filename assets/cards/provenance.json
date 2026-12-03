@@ -423,6 +423,13 @@
       "bytes": 91074,
       "type": "new_gpt_image",
       "source": "web_shrimp_tray_yt_u5PtUSfPLZ8_02 frame"
+    },
+    {
+      "file": "cards/sci-v32.webp",
+      "sha256": "46dc439180cd54a79f5d6bc0b5dcdb2fbd7758e1442c18bcc2ae009ed5df7e6d",
+      "bytes": 29732,
+      "type": "new_gpt_image",
+      "source": "web_tilapia_feed_bili_290820815_07 frame"
     }
   ]
 }
