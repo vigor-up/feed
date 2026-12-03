@@ -606,7 +606,7 @@
     },
     {
       "id": "sci-v30",
-      "object": "sci-v30",
+      "object": "sci-v30-r2",
       "title": "虾自己不会做胆固醇，为什么还能少加一点？",
       "category": "兽医营养",
       "priority": true,
@@ -614,13 +614,13 @@
         "蜕壳靠胆固醇合成激素",
         "胆固醇和卵磷脂减少三成到五成"
       ],
-      "src": "https://media.feed-pet.com/sci-v30.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v30/",
+      "src": "https://media.feed-pet.com/sci-v30-r2.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v30-r2/",
       "poster": "background-image:url('/assets/cards/sci-v30.webp');background-size:cover;background-position:center"
     },
     {
       "id": "sci-v28",
-      "object": "sci-v28",
+      "object": "sci-v28-r2",
       "title": "鲈鱼吃得越好，肝为什么越花？",
       "category": "兽医营养",
       "priority": true,
@@ -628,13 +628,13 @@
         "脂蛋白把油运出肝",
         "肝体比与肠系膜脂肪一起下降"
       ],
-      "src": "https://media.feed-pet.com/sci-v28.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v28/",
+      "src": "https://media.feed-pet.com/sci-v28-r2.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v28-r2/",
       "poster": "background-image:url('/assets/cards/sci-v28.webp');background-size:cover;background-position:center"
     },
     {
       "id": "sci-v29",
-      "object": "sci-v29",
+      "object": "sci-v29-r2",
       "title": "鱼粉换成豆粕，鱼的肠子为什么先发炎？",
       "category": "兽医营养",
       "priority": true,
@@ -642,13 +642,13 @@
         "抗营养因子撬开肠壁接缝",
         "拉链蛋白重新扣紧"
       ],
-      "src": "https://media.feed-pet.com/sci-v29.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v29/",
+      "src": "https://media.feed-pet.com/sci-v29-r2.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v29-r2/",
       "poster": "background-image:url('/assets/cards/sci-v29.webp');background-size:cover;background-position:center"
     },
     {
       "id": "sci-v31",
-      "object": "sci-v31",
+      "object": "sci-v31-r2",
       "title": "三文鱼的肉，为什么红得不均匀？",
       "category": "兽医营养",
       "priority": true,
@@ -656,9 +656,23 @@
         "虾青素包进超微胶粒",
         "鱼肉红度更均匀"
       ],
-      "src": "https://media.feed-pet.com/sci-v31.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v31/",
+      "src": "https://media.feed-pet.com/sci-v31-r2.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v31-r2/",
       "poster": "background-image:url('/assets/cards/sci-v31.webp');background-size:cover;background-position:center"
+    },
+    {
+      "id": "sci-v33",
+      "object": "sci-v33-r2",
+      "title": "虾吃一颗料要两小时，营养为什么先溶掉了？",
+      "category": "兽医营养",
+      "priority": true,
+      "points": [
+        "泡水几个小时依然成形",
+        "营养留在料里"
+      ],
+      "src": "https://media.feed-pet.com/sci-v33-r2.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v33-r2/",
+      "poster": "background-image:url('/assets/cards/sci-v33.webp');background-size:cover;background-position:center"
     },
     {
       "id": "brand-v05",
