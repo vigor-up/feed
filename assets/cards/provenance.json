@@ -335,101 +335,101 @@
     },
     {
       "file": "cards/sci-v20.webp",
-      "sha256": "88159969063c19e4dd477125e87ecb4106215c4fc4c1133935d9e916734dae50",
-      "bytes": 28518,
+      "sha256": "364665b4ce4dd99ec416104db86ffaf5f0cbc1ef81ee903637fb083a3a5ce6c1",
+      "bytes": 40400,
       "type": "new_gpt_image",
-      "source": "blender_lipase_emulsify_v2C frame (3D render)"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v21.webp",
-      "sha256": "a1ebf4fd3661d6a20db0c66209ab530c420a3984feffb746620668e4a4aaf352",
-      "bytes": 74870,
+      "sha256": "6fb4435f913088f1a4e2520ec5053adc04a3aabf0430150511188aaf0746e38c",
+      "bytes": 61190,
       "type": "new_gpt_image",
-      "source": "pexels_32481844 frame (real footage)"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v22.webp",
-      "sha256": "f0aa68bddb8338aaaed271827232db141add9ac67b3ac449ea080d84b5fdf2b3",
-      "bytes": 44100,
+      "sha256": "89e1217a291af4369d914ba98aa9e5c8f7d7fb98b1af22020ad1fbda35ce0580",
+      "bytes": 54264,
       "type": "new_gpt_image",
-      "source": "v5_s65 frame (real footage)"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v24.webp",
-      "sha256": "712eb7a3dff73ded5ba0dee30875f0cccfc54b809f2cc679e3880ac198ef2f18",
-      "bytes": 33034,
+      "sha256": "492c011e3e2a4f970db5dce9d2865ee3076ba0963af5be0f51e311f74c1e7de3",
+      "bytes": 84786,
       "type": "new_gpt_image",
-      "source": "pexels_39140766 frame (real footage)"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v23.webp",
-      "sha256": "094ac6a383e17707711ab66f781f934ea322878349a24f5981e9e15b5cdb5219",
-      "bytes": 64472,
+      "sha256": "b71904b38e993e870ae887cf4d2bcc56f31b16c0210295258c1ab16d1b68b671",
+      "bytes": 73192,
       "type": "new_gpt_image",
-      "source": "pexels_34381954 frame (real footage)"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v25.webp",
-      "sha256": "46e9e5c4bd0d02ea7760cee68798fdaf2fc68b9f8699fd7d3a038c63be882105",
-      "bytes": 35554,
+      "sha256": "450711051c3d191f4a57fb357d2519ec6172c742156d450e6c85bf8e799e67ac",
+      "bytes": 72444,
       "type": "new_gpt_image",
-      "source": "pexels_40136312 frame (real footage)"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v26.webp",
-      "sha256": "c510568fbf8d25872bca0bb540836069d4fd93d4583e4b6adbcd84595ebe7dfb",
-      "bytes": 46902,
+      "sha256": "8e1671a91b5b527973c4f92acd3c661a8c070f374a0a2404b3f96cc34cd2a312",
+      "bytes": 63858,
       "type": "new_gpt_image",
-      "source": "pexels_7586614 frame (real footage)"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v27.webp",
-      "sha256": "80734de04c1a0f28514a1066ca92678780d023ed274e62001a94d605add01bbf",
-      "bytes": 78444,
+      "sha256": "e12d748656dcdbd069cea91e576a5ce919586658fa29ddae6fe9f001a08ae02b",
+      "bytes": 80720,
       "type": "new_gpt_image",
-      "source": "pexels_13669098 frame (real footage)"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v30.webp",
-      "sha256": "59c277013561cebb17803aedfb94e56538330210916e362e10ecfab47ecc99ba",
-      "bytes": 17730,
+      "sha256": "99f34aa04bc9f4bbeae01ac68b24141df0f5cfdaca31c1ba7a7d38107a844692",
+      "bytes": 71486,
       "type": "new_gpt_image",
-      "source": "web_shrimp_vannamei_yt_rqJezmxA6dQ_02 frame"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v28.webp",
-      "sha256": "0bd1e92cf9cd9f59514ccfb93ed55c02485dddae9763bcc0ac278ac697e19cd8",
-      "bytes": 111172,
+      "sha256": "c6ecf99d5a0bf3e842f048c06ff1a75f61ed7f4557543123c99ecde8d11fec58",
+      "bytes": 59116,
       "type": "new_gpt_image",
-      "source": "web_bass_harvest_bili_1354869870_10 frame"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v29.webp",
-      "sha256": "8f33f70590c48183438587b7755cb2081c9e093f56091588c768c9de2d9dafb3",
-      "bytes": 95212,
+      "sha256": "a2fad6c5242ec53ac7f049a9af219d8427a7ba9f99225aa56a6b162b1ac20538",
+      "bytes": 68468,
       "type": "new_gpt_image",
-      "source": "wan_hld_A34 frame"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v31.webp",
-      "sha256": "e74a7e6a97e9db85a8329c55c747e32c0c01a97b82f066d6cead7a15c8d302b2",
-      "bytes": 23118,
+      "sha256": "1b6ec621b0fc6677ede55e1495dbb19f6f7b3021809e391546c493d11c349684",
+      "bytes": 49290,
       "type": "new_gpt_image",
-      "source": "pexels_8901918 frame"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v33.webp",
-      "sha256": "8aa0a57e8f03e359c42a81ea51ea1362d90288c638499c3de18f1f0d8137a070",
-      "bytes": 91074,
+      "sha256": "d268b75f47fe601645e5d9e438ce20ee6ba994409481e500127689e255c1cfea",
+      "bytes": 43950,
       "type": "new_gpt_image",
-      "source": "web_shrimp_tray_yt_u5PtUSfPLZ8_02 frame"
+      "source": "GPT Image (Codex subscription) 20261204"
     },
     {
       "file": "cards/sci-v32.webp",
-      "sha256": "46dc439180cd54a79f5d6bc0b5dcdb2fbd7758e1442c18bcc2ae009ed5df7e6d",
-      "bytes": 29732,
+      "sha256": "3b8f81ecbfc9a9ccb9d34df0ded0d724306f799477f54eb76b3ab3a6892063cf",
+      "bytes": 85576,
       "type": "new_gpt_image",
-      "source": "web_tilapia_feed_bili_290820815_07 frame"
+      "source": "GPT Image (Codex subscription) 20261204"
     }
   ]
 }
