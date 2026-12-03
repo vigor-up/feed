@@ -619,6 +619,20 @@
       "poster": "background-image:url('/assets/cards/sci-v30.webp');background-size:cover;background-position:center"
     },
     {
+      "id": "sci-v28",
+      "object": "sci-v28",
+      "title": "鲈鱼吃得越好，肝为什么越花？",
+      "category": "兽医营养",
+      "priority": true,
+      "points": [
+        "脂蛋白把油运出肝",
+        "肝体比与肠系膜脂肪一起下降"
+      ],
+      "src": "https://media.feed-pet.com/sci-v28.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v28/",
+      "poster": "background-image:url('/assets/cards/sci-v28.webp');background-size:cover;background-position:center"
+    },
+    {
       "id": "brand-v05",
       "object": "brand-v05-v6-h",
       "title": "同樣的料，為什麼隔壁欄賺更多？",

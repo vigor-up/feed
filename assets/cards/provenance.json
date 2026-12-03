@@ -395,6 +395,13 @@
       "bytes": 81962,
       "type": "new_gpt_image",
       "source": "gen_libtv_A16 frame"
+    },
+    {
+      "file": "cards/sci-v28.webp",
+      "sha256": "b26500e734a10c32f8b14af3eb10dc7ea0b57e0968ed5c47916119f07bec40d3",
+      "bytes": 68914,
+      "type": "new_gpt_image",
+      "source": "wan_hld_A28 frame"
     }
   ]
 }
