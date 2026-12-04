@@ -662,7 +662,7 @@
     },
     {
       "id": "sci-v33",
-      "object": "sci-v33-r2",
+      "object": "sci-v33-r3",
       "title": "虾吃一颗料要两小时，营养为什么先溶掉了？",
       "category": "兽医营养",
       "priority": true,
@@ -670,13 +670,13 @@
         "泡水几个小时依然成形",
         "营养留在料里"
       ],
-      "src": "https://media.feed-pet.com/sci-v33-r2.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v33-r2/",
+      "src": "https://media.feed-pet.com/sci-v33-r3.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v33-r3/",
       "poster": "background-image:url('/assets/cards/sci-v33.webp');background-size:cover;background-position:center"
     },
     {
       "id": "sci-v32",
-      "object": "sci-v32",
+      "object": "sci-v32-r2",
       "title": "罗非鱼肚子里的油，是谁多喂的？",
       "category": "兽医营养",
       "priority": true,
@@ -684,8 +684,8 @@
         "少喂油 多长肉",
         "腹脂率下降"
       ],
-      "src": "https://media.feed-pet.com/sci-v32.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v32/",
+      "src": "https://media.feed-pet.com/sci-v32-r2.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v32-r2/",
       "poster": "background-image:url('/assets/cards/sci-v32.webp');background-size:cover;background-position:center"
     },
     {
