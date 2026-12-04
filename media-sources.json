@@ -322,7 +322,7 @@
       ],
       "src": "https://media.feed-pet.com/sci-v05-r5.mp4",
       "watch": "https://v.feed-pet.com/s/sci-v05-r5/",
-      "poster": "background-image:url('/assets/review/sci-v05-r5.webp');background-size:contain;background-position:center;background-repeat:no-repeat"
+      "poster": "background-image:url('/assets/review/sci-v05-r5.webp');background-size:cover;background-position:center;background-repeat:no-repeat"
     },
     {
       "id": "sci-v06",
@@ -504,7 +504,7 @@
       ],
       "src": "https://media.feed-pet.com/sci-v20-r2.mp4",
       "watch": "https://v.feed-pet.com/s/sci-v20-r2/",
-      "poster": "background-image:url('/assets/review/feed-oil-20261205.webp');background-size:contain;background-position:center;background-repeat:no-repeat"
+      "poster": "background-image:url('/assets/review/feed-oil-20261205.webp');background-size:cover;background-position:center;background-repeat:no-repeat"
     },
     {
       "id": "sci-v21",
@@ -518,7 +518,7 @@
       ],
       "src": "https://media.feed-pet.com/sci-v21-r2.mp4",
       "watch": "https://v.feed-pet.com/s/sci-v21-r2/",
-      "poster": "background-image:url('/assets/review/sow-nursing-20261205.webp');background-size:contain;background-position:center;background-repeat:no-repeat"
+      "poster": "background-image:url('/assets/review/sow-nursing-20261205.webp');background-size:cover;background-position:center;background-repeat:no-repeat"
     },
     {
       "id": "sci-v22",
@@ -588,7 +588,7 @@
       ],
       "src": "https://media.feed-pet.com/sci-v26.mp4",
       "watch": "https://v.feed-pet.com/s/sci-v26/",
-      "poster": "background-image:url('/assets/review/egg-collection-20261205.webp');background-size:contain;background-position:center;background-repeat:no-repeat"
+      "poster": "background-image:url('/assets/review/egg-collection-20261205.webp');background-size:cover;background-position:center;background-repeat:no-repeat"
     },
     {
       "id": "sci-v27",
@@ -1090,7 +1090,7 @@
       "src": "https://media.feed-pet.com/p6-v03-v8-h.mp4",
       "watch": "https://v.feed-pet.com/v/p6-v03/",
       "product": "保苗旺",
-      "poster": "background-image:url('/assets/review/p6-v03-v8.webp');background-size:contain;background-position:center;background-repeat:no-repeat"
+      "poster": "background-image:url('/assets/review/p6-v03-v8.webp');background-size:cover;background-position:center;background-repeat:no-repeat"
     },
     {
       "id": "p6-v04",

@@ -138,15 +138,16 @@ PRODUCT_STORIES = {
 REVIEW_POSTERS = {'sci-v05-r5': 'sci-v05-r5', 'p6-v03-v8': 'p6-v03-v8'}
 
 
-def poster_style(object_name: str, brand: bool = False, brand_image: str = "brand") -> str:
+def poster_style(object_name: str, brand: bool = False, brand_image: str = "brand", *, full_bleed: bool = False) -> str:
+    size = "cover" if full_bleed else "contain"
     if object_name in REVIEW_POSTERS:
-        return f"background-image:url('/assets/review/{REVIEW_POSTERS[object_name]}.webp');background-size:contain;background-position:center;background-repeat:no-repeat"
+        return f"background-image:url('/assets/review/{REVIEW_POSTERS[object_name]}.webp');background-size:{size};background-position:center;background-repeat:no-repeat"
     if brand:
         image = "/assets/species/cattle.webp" if brand_image == "cattle" else "/assets/scenes/brand.webp"
         return f"background-image:url('{image}');background-size:cover;background-position:center"
     original = SCI_REV.get(object_name, object_name)
     if original in CARD_ART:
-        return f"background-image:url('/assets/review/{CARD_ART[original]}.webp');background-size:contain;background-position:center;background-repeat:no-repeat"
+        return f"background-image:url('/assets/review/{CARD_ART[original]}.webp');background-size:{size};background-position:center;background-repeat:no-repeat"
     object_name = original   # 新媒體檔名 → 原代號(卡片圖/場景圖以原代號命名)
     if object_name in {s[0] for s in SCI_NEW}:   # 新科普片:輪播底圖用各自的 GPT Image 卡片圖
         return f"background-image:url('/assets/cards/{object_name}.webp');background-size:cover;background-position:center"
@@ -338,16 +339,15 @@ def hero_carousel() -> str:
                 "points":[f"{story['value']} {story['unit']}｜{story['metric']}", f"聚焦 {title.rstrip('？?。')}｜回到每批可售產出"],
                 "src":f"{MEDIA}/{object_name}-h.mp4",   # 20261118 修直橫:16:9 輪播用橫式檔(無尾碼的是 9:16 直式)
                 "watch":f"{VIDEO}/v/{video_slug}/", "product":name,
-                "poster":poster_style(object_name),
             })
     for clip in clips:
-        clip.setdefault("poster", poster_style(clip["object"], clip["id"].startswith("brand-")))
+        clip["poster"] = poster_style(clip["object"], clip["id"].startswith("brand-"), full_bleed=True)
     preferred = sum(1 for clip in clips if clip["priority"])
     if len(clips) != 32 + len(SCI_NEW) or preferred <= len(clips) / 2:
         raise ValueError(f"Hero carousel gate failed: {preferred}/{len(clips)} priority videos")
     playlist = escape(json.dumps(clips, ensure_ascii=False, separators=(",", ":")), quote=False)
     first = next(clip for clip in clips if clip["priority"])
-    return f'''<section class="hero hero-cinema" id="top" data-priority-count="{preferred}" data-total-count="{len(clips)}"><div class="hero-fallback" style="{poster_style(first['object'], first['id'].startswith('brand-'))}" aria-hidden="true"></div><video class="hero-reel" autoplay muted playsinline preload="metadata" aria-label="活力得®產品與技術影片輪播"></video><div class="hero-copy wrap"><p class="kicker">活力得® / 飼料添加劑・單一複合材料</p><h1>同一批料，<br><em>利潤差在哪？</em></h1><p class="hero-current"><span id="hero-category">{escape(first['category'])}</span><strong id="hero-title">{escape(first['title'])}</strong></p><ul class="hero-points" id="hero-points" aria-label="影片重點"><li>{escape(first['points'][0])}</li><li>{escape(first['points'][1])}</li></ul><div class="hero-metrics"><b>21–22 → &gt;28 <small>PSY</small></b><b>2.0 <small>FCR目標</small></b><b>+15.24% <small>胸肉</small></b><b>60% → 80% <small>育成率</small></b></div><div class="hero-actions"><a class="button solid" id="hero-watch" href="{first['watch']}">觀看完整影片 ↗</a><button class="button outline" id="hero-sound" type="button" aria-pressed="false">播放旁白</button></div><div class="hero-controls"><button type="button" id="hero-prev" aria-label="上一支影片">←</button><span id="hero-index" aria-live="polite">01 / {len(clips)}</span><button type="button" id="hero-next" aria-label="下一支影片">→</button><button type="button" id="hero-motion" aria-label="暫停影片輪播">暫停</button><span class="hero-audience">獸醫師 / 飼料配方師 / 農場經營者</span></div></div><div class="film-bar"><span>活力得® · 影音精選</span><a href="{VIDEO}/">全部影音 ↗</a></div><script type="application/json" id="hero-playlist">{playlist}</script></section>'''
+    return f'''<section class="hero hero-cinema" id="top" data-priority-count="{preferred}" data-total-count="{len(clips)}"><div class="hero-fallback" style="{poster_style(first['object'], first['id'].startswith('brand-'), full_bleed=True)}" aria-hidden="true"></div><video class="hero-reel" autoplay muted playsinline preload="metadata" aria-label="活力得®產品與技術影片輪播"></video><div class="hero-copy wrap"><p class="kicker">活力得® / 飼料添加劑・單一複合材料</p><h1>同一批料，<br><em>利潤差在哪？</em></h1><p class="hero-current"><span id="hero-category">{escape(first['category'])}</span><strong id="hero-title">{escape(first['title'])}</strong></p><ul class="hero-points" id="hero-points" aria-label="影片重點"><li>{escape(first['points'][0])}</li><li>{escape(first['points'][1])}</li></ul><div class="hero-metrics"><b>21–22 → &gt;28 <small>PSY</small></b><b>2.0 <small>FCR目標</small></b><b>+15.24% <small>胸肉</small></b><b>60% → 80% <small>育成率</small></b></div><div class="hero-actions"><a class="button solid" id="hero-watch" href="{first['watch']}">觀看完整影片 ↗</a><button class="button outline" id="hero-sound" type="button" aria-pressed="false">播放旁白</button></div><div class="hero-controls"><button type="button" id="hero-prev" aria-label="上一支影片">←</button><span id="hero-index" aria-live="polite">01 / {len(clips)}</span><button type="button" id="hero-next" aria-label="下一支影片">→</button><button type="button" id="hero-motion" aria-label="暫停影片輪播">暫停</button><span class="hero-audience">獸醫師 / 飼料配方師 / 農場經營者</span></div></div><div class="film-bar"><span>活力得® · 影音精選</span><a href="{VIDEO}/">全部影音 ↗</a></div><script type="application/json" id="hero-playlist">{playlist}</script></section>'''
 
 
 def value_story() -> str:
