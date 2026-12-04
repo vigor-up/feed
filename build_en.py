@@ -1,4 +1,4 @@
-"""English core pages for richtrong.com (2026-12-04, director: Google is English-first; x-default = English).
+"""English core pages for richtrong.com (2026-12-04; director: default language is Traditional Chinese, English pages exist for English-language search; x-default = zh-Hant).
 
 Scope (minimal change): home, technology, lipase, products index and the six product pages under /en/.
 Layout reuses the Chinese site's CSS classes and images; copy comes from en_content.json
@@ -73,7 +73,7 @@ def build(bs) -> list[str]:
                 f'<meta name="referrer" content="same-origin"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}">'
                 f'<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{en}">'
                 f'<link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="zh-Hant" href="{hant}">'
-                f'<link rel="alternate" hreflang="zh-Hans" href="{hans}"><link rel="alternate" hreflang="x-default" href="{en}">'
+                f'<link rel="alternate" hreflang="zh-Hans" href="{hans}"><link rel="alternate" hreflang="x-default" href="{hant}">'
                 f'<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_TW">'
                 f'<meta property="og:locale:alternate" content="zh_CN"><meta property="og:site_name" content="Huolide®">'
                 f'<meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}">'
