@@ -1,0 +1,612 @@
+{
+ "products": [
+  {
+   "slug": "junzaiwang",
+   "name": "Junzaiwang (Even Litter)",
+   "audience": "Sows and piglets",
+   "desc": "From sow nutrition to piglet weaning, explore product stories for the farrowing and nursery stages.",
+   "videos": [
+    "Big and small piglets in the same litter?",
+    "Nutrition for more pigs weaned per sow per year (PSY)",
+    "Nutritional support for sow feet and skeletal structure",
+    "Management of weak piglets and uniform weaning"
+   ]
+  },
+  {
+   "slug": "keliwang",
+   "name": "Keliwang (Strong Shell)",
+   "audience": "Layers and eggshells",
+   "desc": "Focus on shell quality, peak lay performance, and layer nutrition.",
+   "videos": [
+    "Eggshell quality and breakage management",
+    "Nutritional support during peak production",
+    "Yolk quality and laying performance",
+    "Keeping late-cycle layers in production",
+    "Egg nutritional value and appearance"
+   ]
+  },
+  {
+   "slug": "duoluanzhuang",
+   "name": "Duoluanzhuang (Broodstock Vigor)",
+   "audience": "Fish broodstock and fry",
+   "desc": "From broodstock nutrition to fertilization, hatching, and fry uniformity.",
+   "videos": [
+    "Managing broodstock fertilization rates",
+    "Fry uniformity",
+    "Broodstock reproductive cycles",
+    "Fertilization management for high-value fish fry",
+    "Hatching and larval vitality",
+    "Fry survival management"
+   ]
+  },
+  {
+   "slug": "zhangbiaowang",
+   "name": "Zhangbiaowang (Grow-Finish)",
+   "audience": "Finishing pigs",
+   "desc": "Covers meat quality, feed efficiency and market uniformity.",
+   "videos": [
+    "Managing backfat thickness and longissimus dorsi area",
+    "Observing feed utilization through fecal screening",
+    "Skeletal development and growth rhythm",
+    "Lean meat percentage and meat quality"
+   ]
+  },
+  {
+   "slug": "zujinwang",
+   "name": "Zujinwang (Full Weight)",
+   "audience": "Broilers",
+   "desc": "Focus on protein utilization, body weight, and breast yield.",
+   "videos": [
+    "FCR and profitability",
+    "Broiler market weight",
+    "Breast meat yield",
+    "Soybean meal protein and antinutritional factors"
+   ]
+  },
+  {
+   "slug": "baomiaowang",
+   "name": "Baomiaowang (Seedling Guard)",
+   "audience": "Fish and shrimp aquaculture",
+   "desc": "Covers larval rearing, size uniformity, and shrimp shell mineralization.",
+   "videos": [
+    "Larval rearing management",
+    "Shrimp post-larvae size uniformity",
+    "Molting and mineralization",
+    "Fish fry survival and growth"
+   ]
+  }
+ ],
+ "stories": {
+  "junzaiwang": {
+   "hook": "Reproductive performance depends not only on litter size but also on the sow's ability to sustain consecutive cycles.",
+   "unit": "PSY",
+   "metric": "Piglets weaned per sow per year",
+   "basis": "Records from a 6,000-sow farm in Taiwan; interpret based on consistent reproductive cycles and weaning standards within the same facility.",
+   "vet": "Assess sow body condition, limb integrity, and post-weaning estrus intervals to link maternal capacity with subsequent litters.",
+   "formulator": "Verify protein utilization and mineral supply across gestation, lactation, and nursery phases.",
+   "farmer": "Convert farrowing room variations into annual output per sow using PSY, litter uniformity, and weaning weight.",
+   "secondary": [
+    "Litters per year",
+    "Weaning weight"
+   ]
+  },
+  "keliwang": {
+   "hook": "Daily egg production tests the structural integrity of shells and bones.",
+   "unit": "Thickness",
+   "metric": "Comparative value for eggshell thickness",
+   "basis": "Layer eggshell comparison; record thickness, breakage rate, and laying rate separately.",
+   "vet": "Examine skeletal and shell structure in late-laying hens to distinguish between nutritional stress and management factors.",
+   "formulator": "Evaluate protein utilization, calcium-phosphorus balance, and bioactive free silicon pathways within a unified daily ration framework.",
+   "farmer": "Calculate marketable egg volume based on commercial grading, breakage rates, and peak production duration.",
+   "secondary": [
+    "Breakage rate",
+    "Laying rate"
+   ]
+  },
+  "duoluanzhuang": {
+   "hook": "Fry quality is where aquaculture profit starts.",
+   "unit": "Target",
+   "metric": "Management target for fertilization rate in high-value marine broodstock",
+   "basis": "Fertilization rate of 85%+ is the management target, observed across broodstock reproductive cycles.",
+   "vet": "Integrate broodstock body condition, oocyte quality, hatching success, and larval health within a single reproductive cycle.",
+   "formulator": "Verify protein supply and structural nutrition according to broodstock species and spawning stage.",
+   "farmer": "Calculate revenue from effective fertilized eggs per batch, saleable fry volume and fry price.",
+   "secondary": [
+    "Broodstock",
+    "Fry"
+   ]
+  },
+  "zhangbiaowang": {
+   "hook": "Profitability lies not just in weight gain but also in feed efficiency and carcass structure.",
+   "unit": "FCR Target",
+   "metric": "Feed conversion ratio target for finishing pigs",
+   "basis": "Calculated as total feed input (kg) ÷ live weight gain (kg) for the same finishing batch; 2.0 is the target value.",
+   "vet": "Observe nutrient utilization and structural stress through fecal screening, body condition, and limb integrity.",
+   "formulator": "Compare daily ration protein, intake levels, and digestible nutrient losses within the same batch.",
+   "farmer": "Calculate profit per head using live weight gain, feed input, backfat thickness, and carcass pricing.",
+   "secondary": [
+    "Undigested residue in fecal screening",
+    "Fecal screening control"
+   ]
+  },
+  "zujinwang": {
+   "hook": "With the same feed intake, how much more breast meat and market weight can be achieved?",
+   "unit": "Breast meat",
+   "metric": "Comparative yield of broiler breast meat",
+   "basis": "Empirical data from broiler enterprises; revenue must be interpreted based on consistent slaughter specifications and local live-bird prices.",
+   "vet": "Monitor the balance between leg load-bearing capacity, body condition, and growth rate.",
+   "formulator": "Calculate protein utilization, FCR, and ration costs separately for white-feathered and yellow-feathered breeds.",
+   "farmer": "Consolidate breast meat yield, marketable carcass weight, slaughter weight, and feed input per batch into a single account to determine the return on each unit invested.",
+   "secondary": [
+    "FCR",
+    "Slaughter weight"
+   ]
+  },
+  "baomiaowang": {
+   "hook": "Larval survival rate determines the starting point for pond harvest.",
+   "unit": "Survival",
+   "metric": "On-farm juvenile shrimp survival rate comparison",
+   "basis": "Records from on-farm juvenile shrimp in Taiwan; interpret fish weight gain and shrimp survival separately.",
+   "vet": "Evaluate intestinal health, molting, pathogen pressure, and water quality within the same pond cycle.",
+   "formulator": "Verify protein utilization and feeding strategies according to species (shrimp/fish) and larval density.",
+   "farmer": "Calculate revenue per pond based on stocking volume, marketable count, size specification, and feed cost.",
+   "secondary": [
+    "Size CV",
+    "Fry survival"
+   ]
+  }
+ },
+ "field_focus": {
+  "junzaiwang": [
+   [
+    "Farrowing",
+    "Record sow feed intake, nursing status, and birth weight variation among piglets in the same litter."
+   ],
+   [
+    "Nursery",
+    "Monitor weaning weight, uniformity, daily feed intake, and weight gain during the nursery phase."
+   ],
+   [
+    "Comparison",
+    "Establish batch comparison criteria using the same farm, parity, and weaning age."
+   ]
+  ],
+  "keliwang": [
+   [
+    "Shell",
+    "Track shell thickness, breakage rate, and commercial egg grading."
+   ],
+   [
+    "Laying",
+    "Record laying percentage and egg weight separately for peak production and late-lay periods."
+   ],
+   [
+    "Diet",
+    "Synchronously record feed intake, calcium-phosphorus sources, and flock age in weeks."
+   ]
+  ],
+  "duoluanzhuang": [
+   [
+    "Broodstock",
+    "Record broodstock condition and spawning batches according to fish species and reproductive cycle."
+   ],
+   [
+    "Hatching",
+    "Track fertilization rate, hatching rate, and uniformity of larval size separately."
+   ],
+   [
+    "Water Quality",
+    "Synchronously maintain records of water temperature, dissolved oxygen, and stocking density."
+   ]
+  ],
+  "zhangbiaowang": [
+   [
+    "Finishing",
+    "Establish batch records based on entry weight, exit weight, finishing days, and average daily gain."
+   ],
+   [
+    "Feed Efficiency",
+    "Interpret FCR in conjunction with feed input, live weight gain, and mortality/culling rates."
+   ],
+   [
+    "Meat Quality",
+    "Record backfat thickness and carcass indicators using consistent slaughter and measurement methods."
+   ]
+  ],
+  "zujinwang": [
+   [
+    "Market weight",
+    "Track body weight separately by strain and age for white-feathered and yellow-feathered broilers."
+   ],
+   [
+    "Feed Efficiency",
+    "Record feed intake, weight gain, and FCR for each batch to avoid direct cross-strain comparisons."
+   ],
+   [
+    "Carcass",
+    "Record breast meat and leg performance according to standardized slaughter specifications."
+   ]
+  ],
+  "baomiaowang": [
+   [
+    "Stocking",
+    "Record stocking size, density, and survival rate by fish or shrimp species."
+   ],
+   [
+    "Grow-out",
+    "Monitor daily feed input, size distribution, and harvest weight."
+   ],
+   [
+    "Environment",
+    "Review water quality, salinity, and molting cycles alongside production records."
+   ]
+  ]
+ },
+ "species": {
+  "junzaiwang": [
+   "Lactating sows",
+   "Nursery piglets",
+   "Weaned piglets"
+  ],
+  "keliwang": [
+   "Layers"
+  ],
+  "duoluanzhuang": [
+   "Broodstock",
+   "Fish eggs",
+   "Fry"
+  ],
+  "zhangbiaowang": [
+   "Finishing pigs"
+  ],
+  "zujinwang": [
+   "White-feathered broilers",
+   "Yellow-feathered broilers"
+  ],
+  "baomiaowang": [
+   "Shrimp post-larvae",
+   "Cultured shrimp",
+   "Cultured fish"
+  ]
+ },
+ "lipase": {
+  "stats": [
+   [
+    "3.5–4% → 7%",
+    "Crude fat in finishing pig complete feed (field trial)"
+   ],
+   [
+    "≈1.9",
+    "FCR for finishing pigs (field trial)"
+   ],
+   [
+    "+5–10%",
+    "Average piglet weight with 6.5% fat in sow diet (field trial)"
+   ],
+   [
+    "3–5×",
+    "Absorption efficiency of active components via carrier mechanism"
+   ]
+  ],
+  "mech": [
+   [
+    "01 Emulsification Pathway",
+    "Recombinant lipase breaks down fats into absorbable small molecules in the intestinal aqueous phase, self-assembling into tiny mixed micelles. This allows fats that would otherwise be excreted intact to penetrate the intestinal wall."
+   ],
+   [
+    "02 Carrier Enhancement",
+    "Active components from the protease system have less than 10% absorption when taken alone. Encapsulated in micelles, they cross the intestinal wall with 3–5 times higher efficiency. This is a synergistic effect (1+1≫2), not simple addition."
+   ],
+   [
+    "03 Dual-Track In Vivo Action",
+    "Lipase increases membrane fluidity of intestinal epithelial cells, accelerating transmembrane transport of fatty acids and amino acids. The protease system supports respiratory mucosa, liver, and hepatopancreas stability, mitigating heat, parturition, and environmental stress."
+   ]
+  ],
+  "species": [
+   [
+    "Finishing Pig",
+    "Why do pigs save feed when oil is added?",
+    "Standard complete feeds contain only 3.5–4% crude fat. Adding more leads to poor digestion, excretion in feces, and potential diarrhea.",
+    "Recombinant lipase emulsifies fats into micelles, enabling full digestion even at 7% crude fat. Excess energy is directly converted into muscle growth; the protease system mitigates stress.",
+    "Field trial: Crude fat increased from 3.5–4% to 7%; FCR approx. 1.9.",
+    "/products/zhangbiaowang.html"
+   ],
+   [
+    "Lactating Sow",
+    "Why do sows lose weight by weaning day?",
+    "Summer heat stress reduces intake, causing backfat loss and extended intervals from weaning to estrus. Added oil in lactation diets often suffers from poor digestion.",
+    "Lipase improves fat utilization in lactation diets, increasing milk fat and protein. The protease system mitigates parturition and high-temperature stress, preserving backfat.",
+    "Field trial: Crude fat in sow diet raised to 6.5%; average piglet weight increased by 5–10%.",
+    "/products/junzaiwang.html"
+   ],
+   [
+    "Weaned Piglet",
+    "Who failed to digest the oil in day-3 post-weaning greasy stools?",
+    "Piglets have insufficient bile salt secretion, leading to undigested fat excretion and fatty diarrhea that weakens the entire pen.",
+    "Lipase compensates for the piglet's lack of emulsification capacity, ensuring fats are broken down and absorbed in the small intestine.",
+    "Reduces diarrhea and lag growth, resulting in more uniform weaning weights across the pen.",
+    "/products/junzaiwang.html"
+   ],
+   [
+    "Broiler",
+    "Why does this batch of birds consume feed so aggressively from the same bag?",
+    "Post-antibiotic reduction, chronic respiratory issues recur, dragging down FCR.",
+    "Dual enzymes improve energy utilization; the protease system supports the respiratory mucosal barrier and mitigates stress.",
+    "Metabolizable energy can be reduced by 50–75 kcal/kg; improved FCR reduces medication dependency.",
+    "/products/zujinwang.html"
+   ],
+   [
+    "Layer",
+    "What is the hen's liver enduring after peak lay?",
+    "Post-peak, the liver faces heavy lipid metabolic burden, leading to simultaneous declines in shell quality and laying rate.",
+    "Promotes fatty acid β-oxidation, reducing hepatic lipid accumulation.",
+    "Extends the duration of peak lay and stabilizes eggshell quality.",
+    "/products/keliwang.html"
+   ],
+   [
+    "Whiteleg Shrimp",
+    "Shrimp have no gallbladder; how do they digest oil?",
+    "Shrimp lack bile acids. Fish oil is expensive, and switching to vegetable oils often causes hepatopancreas whitening and atrophy.",
+    "Lipase compensates for the shrimp's lack of emulsification capacity, making vegetable oils usable; the protease system accelerates lipid transport in the hepatopancreas.",
+    "Partial replacement of fish oil with vegetable oil results in fuller hepatopancreas and higher survival rates.",
+    "/products/baomiaowang.html"
+   ],
+   [
+    "Bullfrog / Extruded Fish",
+    "Why does the whole pond stop eating after a heavy rain?",
+    "Heavy rain, water changes, and grading trigger stress-induced feed refusal. Undigested high-protein feed causes spikes in ammonia nitrogen and nitrite.",
+    "The protease system mitigates stress in ectotherms; dual enzymes ensure high-energy feeds are fully consumed and digested.",
+    "Improves survival during stress periods, reduces water quality load, and decreases the frequency of water changes.",
+    "/products/baomiaowang.html"
+   ],
+   [
+    "Lactating Cow (Extended)",
+    "Milk volume is up, so why did milk fat drop?",
+    "Early lactation energy negative balance; high-concentrate diets easily cause rumen acidosis and reduced milk fat percentage.",
+    "Reduces inhibition of rumen fiber-degrading bacteria by unsaturated fatty acids and stabilizes rumen pH; enhances small intestinal absorption of long-chain fatty acids.",
+    "Increases milk fat yield and reduces the risk of postpartum ketosis.",
+    "/products/ruminants.html"
+   ]
+  ],
+  "views": [
+   [
+    "VET / Veterinarian",
+    "Focuses on hepatic and hepatopancreatic lipid metabolism, respiratory mucosa, and stress indicators such as cortisol levels, feed refusal, and survival rates."
+   ],
+   [
+    "FORMULATION / Formulator",
+    "Two pathways available: High-Energy Route raises crude fat in finishing pig diets to 7% and sow diets to 6.5%, converting heat energy into weight gain and piglet body weight. Oil-Saving Route reduces oil usage (digestible energy in sow diets reduced by 50–80 kcal/kg, saving approx. 10–15 kg of soybean oil per ton) or switches to vegetable oils. High-energy feeds remain pellet-stable at high temperatures. For free-range chickens improving feed efficiency, increase crude protein by 0.5–1.0% and supplement with organic zinc and copper to maintain firm meat texture."
+   ],
+   [
+    "FARM / Farm Owner",
+    "Focuses on finishing pig FCR, average piglet weight, oil savings per ton, weaning weights and estrus intervals, duration of peak lay, shrimp pond survival rates, and water change frequency. Monetary savings should be calculated based on current oil prices."
+   ]
+  ]
+ },
+ "sci": [
+  [
+   "sci-v04",
+   "Does faster mixing kill enzymes faster? Flow field structure determines stability",
+   [
+    "Shear forces cause enzyme unfolding and inactivation",
+    "Taylor vortices: Co-assembly without a stirrer"
+   ]
+  ],
+  [
+   "sci-v05",
+   "Why does mass production fail? Scaling up is not just making equipment bigger",
+   [
+    "Scaling up is not just making equipment bigger",
+    "Lock in three parameters: temperature, flow rate, and residence time"
+   ]
+  ],
+  [
+   "sci-v06",
+   "Same equipment — why different results?",
+   [
+    "Equipment is purchasable; parameter windows are not",
+    "4–10°C × 30–120 seconds"
+   ]
+  ],
+  [
+   "sci-v07",
+   "Why does 1 kg outperform 25 kg?",
+   [
+    "Protease acts like scissors and can be reused",
+    "Finishing pig FCR 2.8 → 2.0"
+   ]
+  ],
+  [
+   "sci-v08-r2",
+   "Bacteria as workers? Bacillus subtilis protease",
+   [
+    "Bacillus subtilis screened from soil",
+    "Secretes protease extracellularly"
+   ]
+  ],
+  [
+   "sci-v09",
+   "Nano-silicon is actually just nano-stone",
+   [
+    "No matter how fine the grind, it remains stone: Absorption rate < 0.2%",
+    "Taylor vortices + glass-state locking withstands 85°C pelleting"
+   ]
+  ],
+  [
+   "sci-v10",
+   "Why is a pricier formula cheaper in the end — pigs eat less but grow faster?",
+   [
+    "Crude protein 17% · Crude fat 7% · Amino acids pushed to the limit",
+    "FCR 2.8 → 2.0"
+   ]
+  ],
+  [
+   "sci-v11",
+   "Monomeric silicon absorbs best — so why does no one sell pure monomer?",
+   [
+    "2 mM saturation red line · Molecular isolation shield",
+    "Effective concentration ×125 · Post-pelleting release rate ≥40%"
+   ]
+  ],
+  [
+   "sci-v12",
+   "Same formula plus protease — why do broilers grow better?",
+   [
+    "Crude protein and crude fat unchanged · Only protease added",
+    "FCR −2.5~3.2% · Breast meat +15.24%"
+   ]
+  ],
+  [
+   "sci-v13",
+   "Cattle and sheep eat plenty — why don't they gain?",
+   [
+    "Hoof disease culling 3–8% · Dairy cow production drop 10–15%",
+    "Protease × bioactive free silicon · Skeletal growth keeps pace with body weight"
+   ]
+  ],
+  [
+   "sci-v16",
+   "Why do chicks hatch with a 'packed lunch' inside?",
+   [
+    "Yolk lunchbox · Starter feed transition period",
+    "Zujinwang (Full Weight) three-stage dosage 500→1000 g/ton"
+   ]
+  ],
+  [
+   "sci-v17",
+   "Same eggs — why do some lose freshness within days?",
+   [
+    "Haugh unit · Albumen height · Tested on old hens",
+    "Keliwang (Strong Shell) · Stabilizes both metrics"
+   ]
+  ],
+  [
+   "sci-v18",
+   "Why does the hen build the eggshell in the middle of the night?",
+   [
+    "Medullary bone borrows calcium at night · Stored fully four weeks before lay",
+    "Keliwang (Strong Shell) · Breakage rate 8.42%→3.96%"
+   ]
+  ],
+  [
+   "sci-v19",
+   "Yolks line up inside the hen — why do some drop out?",
+   [
+    "Follicle queue · Hormonal command chain",
+    "Keliwang (Strong Shell) · Peak production extended by approx. 7–10 days"
+   ]
+  ],
+  [
+   "sci-v20",
+   "Why is half the oil in feed excreted?",
+   [
+    "Lipid emulsification · Micelle boats",
+    "Dual enzyme synergy · Absorption efficiency increased 3–5 times"
+   ]
+  ],
+  [
+   "sci-v21",
+   "Why does the sow look so thin on weaning day?",
+   [
+    "Sow feed crude fat raised to 6.5%",
+    "Measured average piglet weight increased by another 5–10%"
+   ]
+  ],
+  [
+   "sci-v22",
+   "Shrimp have no gallbladder — so how do they digest fat?",
+   [
+    "Shrimp have almost no bile acids",
+    "Vegetable oil replaces part of the fish oil"
+   ]
+  ],
+  [
+   "sci-v24",
+   "One heavy rainstorm — why does the whole pond stop eating?",
+   [
+    "Survival rate improved during stress period",
+    "Reduced water quality burden, less water exchange required"
+   ]
+  ],
+  [
+   "sci-v23",
+   "Same feed — why does this flock eat so much more?",
+   [
+    "Formulation metabolizable energy can be reduced by 50–75 kcal",
+    "Improved FCR, reduced medication"
+   ]
+  ],
+  [
+   "sci-v25",
+   "More oil in the diet — why do pigs need less feed?",
+   [
+    "Crude fat raised to 7% and still digestible",
+    "Measured FCR around 1.9"
+   ]
+  ],
+  [
+   "sci-v26",
+   "After peak lay, what is the hen's liver carrying?",
+   [
+    "Fat accumulates in the liver after peak",
+    "Promotes fatty acid oxidation for energy"
+   ]
+  ],
+  [
+   "sci-v27",
+   "Milk yield goes up — why does milk fat drop?",
+   [
+    "Unsaturated fatty acids suppress fiber-degrading bacteria",
+    "Small intestine absorbs long-chain fatty acids"
+   ]
+  ],
+  [
+   "sci-v30",
+   "Shrimp can't make their own cholesterol — so how can you add less?",
+   [
+    "Molting relies on cholesterol-synthesized hormones",
+    "Cholesterol and lecithin reduced by 30% to 50%"
+   ]
+  ],
+  [
+   "sci-v28",
+   "Largemouth bass on richer feed — why does the liver turn mottled?",
+   [
+    "Lipoproteins transport oil out of the liver",
+    "Liver-to-body ratio and mesenteric fat decrease together"
+   ]
+  ],
+  [
+   "sci-v29",
+   "Fish meal swapped for soybean meal — why does the gut inflame first?",
+   [
+    "Anti-nutritional factors pry open intestinal wall seams",
+    "Zipper proteins re-fasten"
+   ]
+  ],
+  [
+   "sci-v31",
+   "Why is salmon flesh unevenly red?",
+   [
+    "Astaxanthin encapsulated in ultra-micro particles",
+    "More uniform redness in fish flesh"
+   ]
+  ],
+  [
+   "sci-v33",
+   "Shrimp take two hours to eat a pellet — why do nutrients leach out first?",
+   [
+    "Remains intact after soaking for several hours",
+    "Nutrition retained in the feed"
+   ]
+  ],
+  [
+   "sci-v32",
+   "Fat in the tilapia's belly — who overfed the oil?",
+   [
+    "Feed less oil, grow more meat",
+    "Abdominal fat rate decreased"
+   ]
+  ]
+ ]
+}
