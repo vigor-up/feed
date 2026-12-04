@@ -106,3 +106,38 @@ h1,h2,h3{text-wrap:balance}
 
 .pane-img.pane-vid{aspect-ratio:16/10;object-fit:contain;background:#fff}
 .lip-species{padding-block:56px 30px}.lip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:26px}.lip-grid article{background:#fff;border-top:3px solid var(--mint);padding:24px 22px;display:flex;flex-direction:column;gap:10px}.lip-grid span{font-size:.72rem;letter-spacing:.1em;font-weight:800;color:#2a7a6f}.lip-grid h3{font-size:1.15rem;line-height:1.4;margin:0}.lip-grid dl{margin:0;display:grid;gap:4px}.lip-grid dt{font-size:.72rem;font-weight:800;color:#5b6b6a;margin-top:6px}.lip-grid dd{margin:0;font-size:.9rem;line-height:1.6}.lip-grid dd b{color:#123b44}.lip-grid .text-link{margin-top:auto}.tech-cta{padding-block:34px;border-top:1px solid #d9e4e1}.tech-cta h2{font-size:clamp(1.3rem,2.4vw,2rem);margin:8px 0 16px}
+/* 2026-12-04 EN／繁／简 語言切換 */
+.lang-switch{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px;flex:none}
+.lang-switch a{font-size:.78rem;font-weight:800;padding:5px 10px;border-radius:999px;color:var(--deep);opacity:.65;line-height:1}
+.lang-switch a:hover{opacity:1;color:var(--teal)}
+.lang-switch a[aria-current]{opacity:1;background:var(--deep);color:#fff}
+@media(max-width:1100px){.lang-switch{margin-left:auto}.lang-switch+.header-action{margin-left:0}}
+/* 2026-12-04 點開即播放：hero 播放鈕＋站內播放視窗 */
+.film-stage{position:relative;cursor:pointer}
+.film-play{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--deep);font-size:1.5rem;padding-left:6px;box-shadow:0 10px 30px rgba(0,0,0,.28);cursor:pointer;transition:transform .2s,background .2s}
+.film-stage:hover .film-play,.film-play:focus-visible{transform:translate(-50%,-50%) scale(1.08);background:#fff}
+.film-play:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.hero-cinema .hero-reel{cursor:pointer}
+.video-dialog{padding:0;border:0;background:#000;width:min(1120px,94vw);max-width:none;overflow:visible;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.video-dialog::backdrop{background:rgba(4,12,16,.84);backdrop-filter:blur(4px)}
+.video-dialog video{display:block;width:100%;max-height:78vh;background:#000;border-radius:14px}
+.video-dialog-close{position:absolute;top:-48px;right:0;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:1.6rem;line-height:1;cursor:pointer}
+.video-dialog-close:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.video-dialog-link{position:absolute;left:0;bottom:-38px;color:#fff;font-weight:750;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){.film-play{transition:none}}
+
+/* cinematic hero：文字欄（z-index 2，寬 770px）蓋住影片中央 → 播放鈕放在右側可見的影片區 */
+.cinematic .film-play{left:auto;right:clamp(28px,12vw,220px);top:50%;transform:translateY(-50%)}
+.cinematic .film-stage:hover .film-play,.cinematic .film-play:focus-visible{transform:translateY(-50%) scale(1.08)}
+@media(max-width:860px){.cinematic .film-play{right:20px;top:auto;bottom:70px;transform:none;width:60px;height:60px}.cinematic .film-stage:hover .film-play{transform:scale(1.06)}}
+/* 2026-12-04 英文頁排版：拉丁字優先字體、接近正常的字距（中文版的負字距會把英文單字黏在一起）、h1 副標縮小 */
+html[lang="en"] body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,"Noto Sans TC",sans-serif}
+html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:-.015em;word-spacing:normal}
+html[lang="en"] .inner-hero h1,html[lang="en"] .inner-title h1{font-size:clamp(2.6rem,4.6vw,4.6rem);line-height:1.06}
+html[lang="en"] .inner-hero h1 em,html[lang="en"] .inner-title h1 em{font-size:.5em;line-height:1.25;margin-top:.45em;letter-spacing:-.005em;font-weight:800}
+html[lang="en"] .section-head h2,html[lang="en"] .tech-feature h2{font-size:clamp(2rem,3.2vw,3.4rem);line-height:1.1}
+html[lang="en"] .number-big strong{letter-spacing:-.02em}
+html[lang="en"] p,html[lang="en"] dd{line-height:1.65}
+html[lang="en"] .kicker{letter-spacing:.14em}
+@media(max-width:700px){html[lang="en"] .inner-hero h1,html[lang="en"] .inner-title h1{font-size:2.35rem}}
+@media(max-width:540px){.lang-switch~.header-action{display:none}.lang-switch{margin-left:auto}}

@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
+import sys
 import hashlib
 import subprocess
 
@@ -213,11 +214,24 @@ def verify_unique_visible_images(routes: list[str]) -> None:
     print(f"DEDUP PASS pages={len(routes)} duplicate_visible_images=0")
 
 
+def full_src(object_name: str, brand: bool = False) -> str:
+    """完整橫式影片（點開即播放用）：品牌片 -h、科普片走 SCI_MEDIA 現行檔名、產品片用橫式 -h（無後綴的是直式手機版）。"""
+    if brand:
+        return f"{MEDIA}/{BRAND_OBJ}.mp4"
+    if object_name.startswith("sci-"):
+        return f"{MEDIA}/{SCI_MEDIA.get(object_name, object_name)}.mp4"
+    return f"{MEDIA}/{object_name}-h.mp4"
+
+
+def play_attrs(object_name: str, watch: str, title: str, brand: bool = False) -> str:
+    return f' data-full="{full_src(object_name, brand)}" data-watch="{watch}" data-title="{escape(title, quote=True)}"'
+
+
 def hero_video(object_name: str, label: str, watch: str, brand: bool = False, brand_image: str = "brand") -> str:
     preview = f"{MEDIA}/{object_name}-hero-h.mp4"
     if brand:
         preview = f"{MEDIA}/brand-v05-v5-hero-h.mp4"
-    return f'''<div class="film-stage"><video class="motion-preview hero-film" muted loop playsinline preload="none" style="{poster_style(object_name, brand, brand_image)}" data-preview="{preview}" aria-label="{escape(label, quote=True)}"></video><div class="film-bar"><span>活力得® · 影音紀錄</span><a href="{watch}">觀看完整影片 <span aria-hidden="true">↗</span></a></div></div>'''
+    return f'''<div class="film-stage"{play_attrs(object_name, watch, label, brand)}><button class="film-play" type="button" aria-label="播放影片：{escape(label, quote=True)}">▶</button><video class="motion-preview hero-film" muted loop playsinline preload="none" style="{poster_style(object_name, brand, brand_image)}" data-preview="{preview}" aria-label="{escape(label, quote=True)}"></video><div class="film-bar"><span>活力得® · 影音紀錄</span><a href="{watch}">觀看完整影片 <span aria-hidden="true">↗</span></a></div></div>'''
 
 
 # 2026-11-18 第二批技術科普片(總監 gate pass;影音館各有獨立觀看頁 /s/<slug>/,VideoObject 只在影音館宣告)
@@ -267,7 +281,8 @@ def video_card(video_slug: str, object_name: str, title: str) -> str:
     poster = f"/assets/cards/{video_slug}.webp"
     if not (ROOT / poster.lstrip("/")).is_file():
         raise FileNotFoundError(f"Missing GPT Image card art: {poster}")
-    return f'''<article class="video-card"><a class="video-thumb" href="{watch}" aria-label="觀看影片：{escape(title, quote=True)}"><img src="{poster}" alt="{escape(title, quote=True)}" loading="lazy" decoding="async"><span class="play">▶</span></a><div class="video-meta"><h3>{escape(title)}</h3><a href="{watch}">影片重點 ↗</a></div></article>'''
+    pa = play_attrs(video_slug if video_slug.startswith("sci-") else object_name, watch, title)
+    return f'''<article class="video-card"><a class="video-thumb" href="{watch}"{pa} aria-label="觀看影片：{escape(title, quote=True)}"><img src="{poster}" alt="{escape(title, quote=True)}" loading="lazy" decoding="async"><span class="play">▶</span></a><div class="video-meta"><h3>{escape(title)}</h3><a href="{watch}">影片重點 ↗</a></div></article>'''
 
 
 def hero_carousel() -> str:
@@ -313,10 +328,24 @@ def value_story() -> str:
     return '''<section class="value-section" id="value"><div class="wrap"><div class="value-intro"><p class="kicker">經營價值 / 每投 1 元賺回多少</p><h2>看可售量、料效與規格，<br>就看見利潤空間。</h2><p>從同批次的產出與飼料投入，找出每個生產階段最值得改善的數字。</p></div><div class="value-grid"><a href="/products/keliwang.html"><span>商品蛋 / 可售量</span><strong>3% → 1.5%</strong><p>破損率變化，直接影響可售蛋數。</p></a><a href="/products/zujinwang.html"><span>肉雞 / 可售部位</span><strong>+15.24%</strong><p>胸肉產量比較，連接出欄規格與部位價值。</p></a><a href="/products/baomiaowang.html"><span>水產 / 苗期育成</span><strong>60% → 80%</strong><p>育成率變化，連接放苗量與可售尾數。</p></a></div></div></section>'''
 
 
+# 2026-12-04 英文核心頁（總監：Google 以英文為主；x-default 指英文）。有英文版的路由才掛 en 與 x-default→en
+EN_ROUTES = {"", "technology.html", "lipase.html", "products/"} | {f"products/{p[0]}.html" for p in data.PRODUCTS}
+
+
+def lang_switch(rel: str, current: str) -> str:
+    """EN／繁／简 切換：一律絕對網址（簡體版會把站內 href="/" 改寫成 /zh-cn/，絕對網址不受影響）。"""
+    items = ([("en", "EN", f"{SITE}/en/{rel}")] if rel in EN_ROUTES else []) + [("zh-Hant", "繁", f"{SITE}/{rel}"), ("zh-Hans", "简", f"{SITE}/zh-cn/{rel}")]
+    cur = ' aria-current="true"'
+    return '<span class="lang-switch">' + "".join(
+        f'<a href="{u}" lang="{l}" hreflang="{l}"{cur if l == current else ""}>{t}</a>' for l, t, u in items) + "</span>"
+
+
 def page(path: str, title: str, description: str, body: str, image: str | None = None) -> None:
     rel = path.removesuffix("index.html")
     canonical = SITE + "/" + rel
     simplified_url = SITE + "/zh-cn/" + rel
+    en_url = SITE + "/en/" + rel if rel in EN_ROUTES else ""
+    alt_en = f'<link rel="alternate" hreflang="en" href="{en_url}">' if en_url else ""
     image = image or SITE + "/assets/species/sow.webp"
     og_image = og_variant(image)
     if len(description) < 70:
@@ -333,7 +362,7 @@ def page(path: str, title: str, description: str, body: str, image: str | None =
          "sameAs": [VIDEO + "/"]},
         {"@type": "WebSite", "name": "活力得®", "url": SITE + "/", "inLanguage": ["zh-Hant", "zh-Hans"]},
         {"@type": "BreadcrumbList", "itemListElement": crumbs}]}, ensure_ascii=False)
-    html = f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="same-origin"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="zh-Hant" href="{canonical}"><link rel="alternate" hreflang="zh-Hans" href="{simplified_url}"><link rel="alternate" hreflang="x-default" href="{canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="活力得®"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="活力得®動物營養材料"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/assets/huolide-36751031.png"><link rel="apple-touch-icon" href="/assets/huolide-36751031.png"><link rel="stylesheet" href="/assets/site.css?v={asset_version('site.css')}"><script src="/assets/site.js?v={asset_version('site.js')}" defer></script><script type="application/ld+json">{schema}</script></head><body><a class="skip" href="#main">跳至內容</a><header class="site-header"><a class="brand" href="/" aria-label="活力得®首頁"><img src="/assets/huolide-36751031.png" alt="活力得®註冊圖形商標"><span>活力得<sup>®</sup><small>HUOLIDE · ANIMAL NUTRITION</small></span></a><nav aria-label="主要導覽">{nav}</nav><a class="header-action" href="/#value">經營價值 ↗</a></header><main id="main">{body}</main><footer><div class="footer-top"><div class="footer-brand"><img src="/assets/huolide-36751031.png" alt="活力得®圖形商標"><div><strong>活力得<sup>®</sup></strong><p>重組蛋白酶與活性游離硅的單一複合功能材料</p></div></div><div class="footer-links"><a href="/technology.html">材料技術</a><a href="/lipase.html">重組脂肪酶</a><a href="/products/">六條產品線</a><a href="/stories.html">影音故事</a><a href="{VIDEO}/">完整影音館</a><a href="{simplified_url}" lang="zh-Hans">简体中文</a></div></div><div class="footer-bottom"><span>活力得® 註冊商標 · 第 36751031 號</span><span>獸醫師 · 飼料配方師 · 農場經營者</span></div></footer></body></html>'''
+    html = f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="same-origin"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="zh-Hant" href="{canonical}"><link rel="alternate" hreflang="zh-Hans" href="{simplified_url}">{alt_en}<link rel="alternate" hreflang="x-default" href="{en_url or canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="活力得®"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="活力得®動物營養材料"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/assets/huolide-36751031.png"><link rel="apple-touch-icon" href="/assets/huolide-36751031.png"><link rel="stylesheet" href="/assets/site.css?v={asset_version('site.css')}"><script src="/assets/site.js?v={asset_version('site.js')}" defer></script><script type="application/ld+json">{schema}</script></head><body><a class="skip" href="#main">跳至內容</a><header class="site-header"><a class="brand" href="/" aria-label="活力得®首頁"><img src="/assets/huolide-36751031.png" alt="活力得®註冊圖形商標"><span>活力得<sup>®</sup><small>HUOLIDE · ANIMAL NUTRITION</small></span></a><nav aria-label="主要導覽">{nav}</nav>{lang_switch(rel, "zh-Hant")}<a class="header-action" href="/#value">經營價值 ↗</a></header><main id="main">{body}</main><footer><div class="footer-top"><div class="footer-brand"><img src="/assets/huolide-36751031.png" alt="活力得®圖形商標"><div><strong>活力得<sup>®</sup></strong><p>重組蛋白酶與活性游離硅的單一複合功能材料</p></div></div><div class="footer-links"><a href="/technology.html">材料技術</a><a href="/lipase.html">重組脂肪酶</a><a href="/products/">六條產品線</a><a href="/stories.html">影音故事</a><a href="{VIDEO}/">完整影音館</a><a href="{simplified_url}" lang="zh-Hans">简体中文</a></div></div><div class="footer-bottom"><span>活力得® 註冊商標 · 第 36751031 號</span><span>獸醫師 · 飼料配方師 · 農場經營者</span></div></footer></body></html>'''
     out = ROOT / (path or "index.html")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
@@ -346,7 +375,8 @@ def page(path: str, title: str, description: str, body: str, image: str | None =
     simplified = simplified.replace(f'"url": "{canonical}"', f'"url": "{simplified_url}"', 1)
     simplified = simplified.replace(f'"item": "{canonical}"', f'"item": "{simplified_url}"', 1)
     simplified = simplified.replace(f'<a href="{simplified_url}" lang="zh-Hans">简体中文</a>', f'<a href="{canonical}" lang="zh-Hant">繁體中文</a>')
-    simplified = re.sub(r'href="/(?!assets/|zh-cn/)', 'href="/zh-cn/', simplified)
+    simplified = simplified.replace(lang_switch(rel, "zh-Hant").replace("繁", "繁"), lang_switch(rel, "zh-Hans"))
+    simplified = re.sub(r'href="/(?!assets/|zh-cn/|en/)', 'href="/zh-cn/', simplified)
     simplified_out = ROOT / "zh-cn" / (path or "index.html")
     simplified_out.parent.mkdir(parents=True, exist_ok=True)
     simplified_out.write_text(simplified, encoding="utf-8")
@@ -444,7 +474,9 @@ def build() -> None:
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(f'<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={target}"><link rel="canonical" href="{target}"><title>頁面已移至活力得®新站</title></head><body><a href="{target}">前往新版頁面</a></body></html>', encoding="utf-8")
     routes = ["", "technology.html", "lipase.html", "products/", "stories.html", "products/ruminants.html"] + [f"products/{p[0]}.html" for p in data.PRODUCTS]
-    all_routes = routes + [f"zh-cn/{route}" for route in routes]
+    import build_en
+    en_routes = build_en.build(sys.modules[__name__])
+    all_routes = routes + [f"zh-cn/{route}" for route in routes] + en_routes
     today = date.today().isoformat()
     dates = load_sitemap_dates()
     for route in routes:
@@ -462,6 +494,8 @@ def build() -> None:
 
     def lastmod(route: str) -> str:
         base = route[len("zh-cn/"):] if route.startswith("zh-cn/") else route
+        if route.startswith("en/"):   # 英文頁 2026-12-04 上線；之後跟隨中文原頁的內容日期
+            return max(dates.get(route[3:], {}).get("date", today), build_en.LAUNCH)
         return dates.get(base, {}).get("date", today)
 
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{route}</loc><lastmod>{lastmod(route)}</lastmod></url>\n" for route in all_routes) + "</urlset>\n"

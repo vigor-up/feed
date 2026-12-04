@@ -172,3 +172,37 @@ if (playlistNode) {
   });
   show();
 }
+
+// 2026-12-04: click a hero or video card -> in-page player starts immediately with sound
+// (the click is the user gesture browsers require). Modified clicks (new tab) still follow the link to the video library.
+if (typeof HTMLDialogElement === 'function') {
+  const en = document.documentElement.lang === 'en';
+  const dialog = document.createElement('dialog');
+  dialog.className = 'video-dialog';
+  dialog.setAttribute('aria-label', en ? 'Video player' : '影片播放器');
+  dialog.innerHTML = `<button class="video-dialog-close" type="button" aria-label="${en ? 'Close video' : '關閉影片'}">×</button>`
+    + '<video controls playsinline preload="auto"></video><a class="video-dialog-link" rel="noopener"></a>';
+  document.body.append(dialog);
+  const player = dialog.querySelector('video');
+  const link = dialog.querySelector('.video-dialog-link');
+  dialog.querySelector('.video-dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { player.pause(); player.removeAttribute('src'); player.load(); });
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-full]');
+    if (!trigger || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    previews.forEach((video) => video.pause());
+    player.src = trigger.dataset.full;
+    player.setAttribute('aria-label', trigger.dataset.title || '');
+    link.href = trigger.dataset.watch || trigger.getAttribute('href') || '';
+    link.textContent = en ? 'Open in the video library ↗' : '在影音館開啟完整頁面 ↗';
+    dialog.showModal();
+    player.muted = false;
+    player.play().catch(() => { player.muted = true; player.play().catch(() => {}); });
+  });
+}
+
+// Home hero carousel: clicking the playing film turns narration on (same as the sound button).
+const heroReel = document.querySelector('.hero-cinema .hero-reel');
+if (heroReel) heroReel.addEventListener('click', () => document.querySelector('#hero-sound')?.click());
