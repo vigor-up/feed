@@ -52,7 +52,7 @@ footer{background:#071a23;color:#d6e5e3;padding:38px max(32px,calc((100vw - var(
 .hero-cinema::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,23,30,.87) 0%,rgba(4,23,30,.62) 43%,rgba(4,23,30,.16) 100%),linear-gradient(0deg,rgba(4,23,30,.68),transparent 43%);pointer-events:none}
 .hero-cinema .hero-reel{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center;background-color:#071b24}
 .hero-cinema .hero-fallback{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;background-repeat:no-repeat}
-.hero-cinema .hero-reel{opacity:0;transition:opacity .3s ease;background:transparent}
+.hero-cinema .hero-reel{opacity:0;background:transparent}
 .hero-cinema .hero-reel.is-playing{opacity:1}
 .hero-cinema .hero-copy{position:relative;z-index:2;width:min(100%,920px);margin:0}
 .hero-cinema .hero-copy h1{font-size:clamp(3.8rem,7vw,7rem);line-height:1.04;letter-spacing:-.045em;margin:17px 0 17px}
