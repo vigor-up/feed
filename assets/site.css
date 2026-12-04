@@ -141,3 +141,26 @@ html[lang="en"] p,html[lang="en"] dd{line-height:1.65}
 html[lang="en"] .kicker{letter-spacing:.14em}
 @media(max-width:700px){html[lang="en"] .inner-hero h1,html[lang="en"] .inner-title h1{font-size:2.35rem}}
 @media(max-width:540px){.lang-switch~.header-action{display:none}.lang-switch{margin-left:auto}}
+
+.additional-species{margin-top:1rem}
+.video-dialog video{aspect-ratio:16/9;object-fit:contain}
+.video-dialog[data-video-ratio="portrait"]{width:min(94vw,44vh)}
+.video-dialog[data-video-ratio="portrait"] video{aspect-ratio:9/16}
+.hero-cinema .hero-reel,.inner-hero.cinematic .film-stage video,.product-film video{object-fit:contain}
+@media(max-width:600px) and (orientation:portrait){
+  .hero-cinema{display:flex;flex-direction:column;padding:0 0 3.5rem;min-height:0}
+  .hero-cinema .hero-reel{position:relative;width:100%;height:auto;aspect-ratio:16/9;background:#071b24}
+  .hero-cinema .hero-fallback{inset:0 0 auto;height:auto;aspect-ratio:16/9;background-size:contain;background-color:#071b24}
+  .hero-cinema .hero-copy{padding-top:1.25rem}
+  .inner-hero.cinematic{display:flex;flex-direction:column;min-height:0}
+  .inner-hero.cinematic .film-stage{position:relative;inset:auto;height:auto}
+  .inner-hero.cinematic .film-stage video{aspect-ratio:16/9;height:auto}
+}
+
+@media(max-width:600px) and (orientation:portrait){
+  .hero-cinema{gap:0}
+  .hero-cinema::before,.inner-hero.cinematic::before{display:none}
+  .hero-cinema .hero-copy,.inner-hero.cinematic>div:first-child{width:calc(100% - 40px);margin-inline:auto}
+  .hero-cinema .hero-copy{padding-top:1.2rem}
+  .hero-cinema .hero-copy h1{font-size:clamp(2.7rem,11.5vw,4.1rem)}
+}

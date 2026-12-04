@@ -27,7 +27,7 @@ if (playlistNode) {
   const fallback = hero.querySelector('.hero-fallback');
   const title = hero.querySelector('#hero-title');
   const category = hero.querySelector('#hero-category');
-    const points = hero.querySelector('#hero-points');
+  const points = hero.querySelector('#hero-points');
   const watch = hero.querySelector('#hero-watch');
   const counter = hero.querySelector('#hero-index');
   const sound = hero.querySelector('#hero-sound');
@@ -185,15 +185,19 @@ if (typeof HTMLDialogElement === 'function') {
   document.body.append(dialog);
   const player = dialog.querySelector('video');
   const link = dialog.querySelector('.video-dialog-link');
+  const playback = window.bindResponsiveVideo(player, dialog);
   dialog.querySelector('.video-dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { player.pause(); player.removeAttribute('src'); player.load(); });
+  dialog.addEventListener('close', () => playback.clear());
   document.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-full]');
+    const trigger = event.target.closest('a[data-full], [data-full] .film-play')?.closest('[data-full]');
     if (!trigger || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     previews.forEach((video) => video.pause());
-    player.src = trigger.dataset.full;
+    playback.select({
+      landscape: { src: trigger.dataset.full, poster: trigger.dataset.fullPoster },
+      portrait: { src: trigger.dataset.fullPortrait, poster: trigger.dataset.fullPortraitPoster },
+    });
     player.setAttribute('aria-label', trigger.dataset.title || '');
     link.href = trigger.dataset.watch || trigger.getAttribute('href') || '';
     link.textContent = en ? 'Open in the video library ↗' : '在影音館開啟完整頁面 ↗';

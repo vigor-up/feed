@@ -28,7 +28,7 @@ def build(bs) -> list[str]:
         return SCI.get(slug, (TECH_TITLES.get(slug, slug),))[0]
 
     def hero_video(object_name: str, label: str, watch: str, brand: bool = False) -> str:
-        preview = f"{MEDIA}/brand-v05-v5-hero-h.mp4" if brand else f"{MEDIA}/{object_name}-hero-h.mp4"
+        preview = f"{MEDIA}/{bs.BRAND_OBJ.removesuffix('-h')}-hero-h.mp4" if brand else f"{MEDIA}/{object_name}-hero-h.mp4"
         return (f'<div class="film-stage"{bs.play_attrs(object_name, watch, label, brand)}><button class="film-play" type="button" aria-label="Play video: {escape(label, quote=True)}">▶</button>'
                 f'<video class="motion-preview hero-film" muted loop playsinline preload="none" '
                 f'style="{bs.poster_style(object_name, brand)}" data-preview="{preview}" aria-label="{escape(label, quote=True)}"></video>'
@@ -39,10 +39,11 @@ def build(bs) -> list[str]:
             watch = f"{VIDEO}/s/{bs.SCI_MEDIA.get(video_slug, video_slug)}/" if video_slug in bs.SCI_WATCH else f"{VIDEO}/tech/"
         else:
             watch = f"{VIDEO}/v/{video_slug}/"
-        poster = f"/assets/cards/{video_slug}.webp"
+        obj = video_slug if video_slug.startswith("sci-") else next((v[1] for p in data.PRODUCTS for v in p[5] if v[0] == video_slug), video_slug)
+        poster = bs.card_poster(video_slug, obj)
         if not (ROOT / poster.lstrip("/")).is_file():
             raise FileNotFoundError(f"Missing card art: {poster}")
-        obj = video_slug if video_slug.startswith("sci-") else next((v[1] for p in data.PRODUCTS for v in p[5] if v[0] == video_slug), video_slug)
+
         return (f'<article class="video-card"><a class="video-thumb" href="{watch}"{bs.play_attrs(obj, watch, title)} aria-label="Watch video: {escape(title, quote=True)}">'
                 f'<img src="{poster}" alt="{escape(title, quote=True)}" loading="lazy" decoding="async"><span class="play">▶</span></a>'
                 f'<div class="video-meta"><h3>{escape(title)}</h3><a href="{watch}">Key points ↗</a></div></article>')
@@ -81,6 +82,7 @@ def build(bs) -> list[str]:
                 f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="Huolide® animal nutrition materials">'
                 f'<meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/assets/huolide-36751031.png">'
                 f'<link rel="apple-touch-icon" href="/assets/huolide-36751031.png"><link rel="stylesheet" href="/assets/site.css?v={bs.asset_version("site.css")}">'
+                f'<script src="/assets/responsive-video.js?v={bs.asset_version('responsive-video.js')}" defer></script>'
                 f'<script src="/assets/site.js?v={bs.asset_version("site.js")}" defer></script><script type="application/ld+json">{schema}</script></head>'
                 f'<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/en/" aria-label="Huolide® home">'
                 f'<img src="/assets/huolide-36751031.png" alt="Huolide® registered logo"><span>Huolide<sup>®</sup><small>活力得 · ANIMAL NUTRITION</small></span></a>'
