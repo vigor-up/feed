@@ -49,9 +49,9 @@
       "videos": [
         {
           "watch_page": "https://v.feed-pet.com/v/p2-v01/",
-          "r2_video": "https://media.feed-pet.com/p2-v01-v6-h.mp4",
-          "preview": "https://media.feed-pet.com/p2-v01-v6-hero-h.mp4",
-          "poster": "https://v.feed-pet.com/assets/t/p2-v01-v6.jpg",
+          "r2_video": "https://media.feed-pet.com/p2-v01-v9-h.mp4",
+          "preview": "https://media.feed-pet.com/p2-v01-v9-hero-h.mp4",
+          "poster": "https://v.feed-pet.com/assets/t/p2-v01-v9.jpg",
           "topic": "蛋殼品質與破損管理"
         },
         {
@@ -764,7 +764,7 @@
     },
     {
       "id": "p2-v01",
-      "object": "p2-v01-v6",
+      "object": "p2-v01-v9",
       "title": "蛋殼品質與破損管理",
       "category": "科普・生物機轉",
       "priority": true,
@@ -772,10 +772,10 @@
         "+12–15% 厚度｜蛋殼厚度的比較值",
         "聚焦 蛋殼品質與破損管理｜回到每批可售產出"
       ],
-      "src": "https://media.feed-pet.com/p2-v01-v6-h.mp4",
+      "src": "https://media.feed-pet.com/p2-v01-v9-h.mp4",
       "watch": "https://v.feed-pet.com/v/p2-v01/",
       "product": "殼力旺",
-      "poster": "background-image:url('/assets/scenes/p2-hero.png');background-size:cover;background-position:center"
+      "poster": "background-image:url('/assets/review/p2-v01-v9.webp');background-size:cover;background-position:center;background-repeat:no-repeat"
     },
     {
       "id": "p2-v02",
