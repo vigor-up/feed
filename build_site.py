@@ -20,6 +20,21 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://richtrong.com"
 VIDEO = "https://v.feed-pet.com"
 MEDIA = "https://media.feed-pet.com"
+
+# 2026-12-05：v.feed-pet.com 把真簡體影片頁搬到 /zh-hans/s/<slug>/，原址 301。
+# 這裡直接指新址，避免使用者與爬蟲多吃一跳。
+HANS_SLUGS = {
+    "sci-v10-r3", "sci-v11-r4", "sci-v12-r3", "sci-v13-r2", "sci-v16", "sci-v17-r2",
+    "sci-v18", "sci-v19-r2", "sci-v20-r2", "sci-v21-r2", "sci-v22-r2", "sci-v23-r2",
+    "sci-v24-r2", "sci-v25", "sci-v26", "sci-v27", "sci-v28-r3", "sci-v29-r3",
+    "sci-v30-r2", "sci-v31-r3", "sci-v32-r3", "sci-v33-r3",
+}
+
+
+def sci_watch(slug: str) -> str:
+    """科普片觀看頁網址。已搬到簡體區的走 /zh-hans/s/<slug>/。"""
+    return f"{VIDEO}/{'zh-hans/' if slug in HANS_SLUGS else ''}s/{slug}/"
+
 TO_SIMPLIFIED = OpenCC("t2s")
 
 
@@ -304,7 +319,7 @@ def card_poster(video_slug: str, object_name: str) -> str:
 
 
 def video_card(video_slug: str, object_name: str, title: str) -> str:
-    watch = (f"{VIDEO}/s/{SCI_MEDIA.get(video_slug, video_slug)}/" if video_slug in SCI_WATCH else f"{VIDEO}/tech/") if video_slug.startswith("sci-") else f"{VIDEO}/v/{video_slug}/"
+    watch = (sci_watch(SCI_MEDIA.get(video_slug, video_slug)) if video_slug in SCI_WATCH else f"{VIDEO}/tech/") if video_slug.startswith("sci-") else f"{VIDEO}/v/{video_slug}/"
     poster = card_poster(video_slug, object_name)
     if not (ROOT / poster.lstrip("/")).is_file():
         raise FileNotFoundError(f"Missing GPT Image card art: {poster}")
@@ -320,7 +335,7 @@ def hero_carousel() -> str:
     }
     clips = [
         *[{"id":s, "object":SCI_MEDIA[s], "title":t, "category":c, "priority":True, "points":pts, "src":f"{MEDIA}/{SCI_MEDIA[s]}.mp4",
-           "watch":f"{VIDEO}/s/{SCI_MEDIA[s]}/"} for s, t, c, pts in [
+           "watch":sci_watch(SCI_MEDIA[s])} for s, t, c, pts in [
             ("sci-v02", "每一批，都從製程穩定開始", "製程研發・技術壁壘", ["批次穩定，從製程控制開始", "重組蛋白酶 × 活性游離硅"]),
             ("sci-v03-r2", "游離硅，從原料到結構營養", "科普・材料技術", ["游離硅，連接結構營養", "骨・蹄・殼，回到生產指標"]),
             ("sci-v01", "看懂重組蛋白酶的作用路徑", "科普・生物機轉", ["重組蛋白酶，聚焦蛋白質利用", "從作用路徑，看到日糧效率"]),

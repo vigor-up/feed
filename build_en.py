@@ -36,7 +36,7 @@ def build(bs) -> list[str]:
 
     def video_card(video_slug: str, title: str) -> str:
         if video_slug.startswith("sci-"):
-            watch = f"{VIDEO}/s/{bs.SCI_MEDIA.get(video_slug, video_slug)}/" if video_slug in bs.SCI_WATCH else f"{VIDEO}/tech/"
+            watch = bs.sci_watch(bs.SCI_MEDIA.get(video_slug, video_slug)) if video_slug in bs.SCI_WATCH else f"{VIDEO}/tech/"
         else:
             watch = f"{VIDEO}/v/{video_slug}/"
         obj = video_slug if video_slug.startswith("sci-") else next((v[1] for p in data.PRODUCTS for v in p[5] if v[0] == video_slug), video_slug)
