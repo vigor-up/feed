@@ -135,7 +135,7 @@ PRODUCT_STORIES = {
 }
 
 
-REVIEW_POSTERS = {'p2-v01-v9': 'p2-v01-v9', 'sci-v05-r5': 'sci-v05-r5', 'p6-v03-v8': 'p6-v03-v8'}
+REVIEW_POSTERS = {'sci-v05-r5': 'sci-v05-r5', 'p6-v03-v8': 'p6-v03-v8'}
 
 
 def poster_style(object_name: str, brand: bool = False, brand_image: str = "brand", *, full_bleed: bool = False) -> str:
