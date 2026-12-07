@@ -64,10 +64,15 @@ if (playlistNode) {
   let motionPaused = false;
   const dwellMs = 10000;
 
+  const isHans = document.documentElement.lang === 'zh-Hans';
+  const ui = isHans
+    ? { mute: '关闭声音', unmute: '播放旁白', watch: '观看完整影片 ↗', resume: '继续', pause: '暂停', resumeAria: '继续影片轮播', pauseAria: '暂停影片轮播' }
+    : { mute: '關閉聲音', unmute: '播放旁白', watch: '觀看完整影片 ↗', resume: '繼續', pause: '暫停', resumeAria: '繼續影片輪播', pauseAria: '暫停影片輪播' };
+
   const setSoundState = (enabled) => {
     soundEnabled = enabled;
     sound.setAttribute('aria-pressed', String(enabled));
-    sound.textContent = enabled ? '關閉聲音' : '播放旁白';
+    sound.textContent = enabled ? ui.mute : ui.unmute;
     video.muted = !enabled;
   };
   const scheduleAdvance = () => {
@@ -93,7 +98,7 @@ if (playlistNode) {
       return li;
     }));
     watch.href = item.watch;
-    watch.textContent = `觀看完整影片 ↗`;
+    watch.textContent = ui.watch;
     counter.textContent = `${String(position + 1).padStart(2, '0')} / ${playlist.length}`;
     setSoundState(false);
     video.src = item.src;
@@ -125,8 +130,8 @@ if (playlistNode) {
   hero.querySelector('#hero-next').addEventListener('click', () => move(1));
   motion.addEventListener('click', () => {
     motionPaused = !motionPaused;
-    motion.textContent = motionPaused ? '繼續' : '暫停';
-    motion.setAttribute('aria-label', motionPaused ? '繼續影片輪播' : '暫停影片輪播');
+    motion.textContent = motionPaused ? ui.resume : ui.pause;
+    motion.setAttribute('aria-label', motionPaused ? ui.resumeAria : ui.pauseAria);
     if (motionPaused) {
       window.clearTimeout(timer);
       video.autoplay = false;
@@ -177,10 +182,11 @@ if (playlistNode) {
 // (the click is the user gesture browsers require). Modified clicks (new tab) still follow the link to the video library.
 if (typeof HTMLDialogElement === 'function') {
   const en = document.documentElement.lang === 'en';
+  const hans = document.documentElement.lang === 'zh-Hans';
   const dialog = document.createElement('dialog');
   dialog.className = 'video-dialog';
-  dialog.setAttribute('aria-label', en ? 'Video player' : '影片播放器');
-  dialog.innerHTML = `<button class="video-dialog-close" type="button" aria-label="${en ? 'Close video' : '關閉影片'}">×</button>`
+  dialog.setAttribute('aria-label', en ? 'Video player' : (hans ? '影片播放器' : '影片播放器'));
+  dialog.innerHTML = `<button class="video-dialog-close" type="button" aria-label="${en ? 'Close video' : (hans ? '关闭影片' : '關閉影片')}">×</button>`
     + '<video controls playsinline preload="auto"></video><a class="video-dialog-link" rel="noopener"></a>';
   document.body.append(dialog);
   const player = dialog.querySelector('video');
@@ -200,7 +206,7 @@ if (typeof HTMLDialogElement === 'function') {
     });
     player.setAttribute('aria-label', trigger.dataset.title || '');
     link.href = trigger.dataset.watch || trigger.getAttribute('href') || '';
-    link.textContent = en ? 'Open in the video library ↗' : '在影音館開啟完整頁面 ↗';
+    link.textContent = en ? 'Open in the video library ↗' : (hans ? '在影音馆开启完整页面 ↗' : '在影音館開啟完整頁面 ↗');
     dialog.showModal();
     player.muted = false;
     player.play().catch(() => { player.muted = true; player.play().catch(() => {}); });

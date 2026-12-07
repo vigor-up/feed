@@ -114,6 +114,10 @@
    "secondary": [
     "Broodstock",
     "Fry"
+   ],
+   "secondary_values": [
+    "Fertilization",
+    "Hatching"
    ]
   },
   "zhangbiaowang": {
@@ -608,5 +612,31 @@
     "Abdominal fat rate decreased"
    ]
   ]
- ]
+ ],
+ "role_img": {
+  "junzaiwang": [
+   "Veterinarian examining sow hooves in a swine barn",
+   "Swine farm owner reviewing farrowing records beside a nursing sow"
+  ],
+  "zhangbiaowang": [
+   "Veterinarian checking finishing pig legs and body condition",
+   "Farm owner reviewing production records in a finishing pig barn"
+  ],
+  "keliwang": [
+   "Veterinarian inspecting laying hens in a layer house",
+   "Layer farm owner inspecting a tray of eggs in the poultry house"
+  ],
+  "duoluanzhuang": [
+   "Aquaculture veterinarian examining broodstock fish at a hatchery",
+   "Hatchery operator inspecting fish eggs beside an incubation tank"
+  ],
+  "zujinwang": [
+   "Veterinarian inspecting broiler legs in a poultry house",
+   "Broiler farm owner reviewing batch records in a broiler house"
+  ],
+  "baomiaowang": [
+   "Aquaculture veterinarian examining whiteleg shrimp samples by a pond",
+   "Shrimp farmer checking a feed tray beside a culture pond"
+  ]
+ }
 }
