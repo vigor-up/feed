@@ -3,8 +3,8 @@
   "public_r2_base": "https://media.feed-pet.com/",
   "brand": {
     "watch_page": "https://v.feed-pet.com/v/brand-v05/",
-    "video": "https://media.feed-pet.com/brand-v05-v6-h.mp4",
-    "preview": "https://media.feed-pet.com/brand-v05-v6-hero-h.mp4"
+    "video": "https://media.feed-pet.com/brand-v05-v7-h.mp4",
+    "preview": "https://media.feed-pet.com/brand-v05-v7-hero-h.mp4"
   },
   "products": [
     {
@@ -49,9 +49,9 @@
       "videos": [
         {
           "watch_page": "https://v.feed-pet.com/v/p2-v01/",
-          "r2_video": "https://media.feed-pet.com/p2-v01-v9-h.mp4",
-          "preview": "https://media.feed-pet.com/p2-v01-v9-hero-h.mp4",
-          "poster": "https://v.feed-pet.com/assets/t/p2-v01-v9.jpg",
+          "r2_video": "https://media.feed-pet.com/p2-v01-v6-h.mp4",
+          "preview": "https://media.feed-pet.com/p2-v01-v6-hero-h.mp4",
+          "poster": "https://v.feed-pet.com/assets/t/p2-v01-v6.jpg",
           "topic": "蛋殼品質與破損管理"
         },
         {
@@ -224,9 +224,9 @@
         },
         {
           "watch_page": "https://v.feed-pet.com/v/p6-v03/",
-          "r2_video": "https://media.feed-pet.com/p6-v03-v8-h.mp4",
-          "preview": "https://media.feed-pet.com/p6-v03-v8-hero-h.mp4",
-          "poster": "https://v.feed-pet.com/assets/t/p6-v03-v8.jpg",
+          "r2_video": "https://media.feed-pet.com/p6-v03-v6-h.mp4",
+          "preview": "https://media.feed-pet.com/p6-v03-v6-hero-h.mp4",
+          "poster": "https://v.feed-pet.com/assets/t/p6-v03-v6.jpg",
           "topic": "脫殼與礦化"
         },
         {
@@ -662,7 +662,7 @@
     },
     {
       "id": "sci-v33",
-      "object": "sci-v33-r3",
+      "object": "sci-v33-r4",
       "title": "蝦吃一顆料要兩小時，營養為什麼先溶掉了？",
       "category": "獸醫營養",
       "priority": true,
@@ -670,8 +670,8 @@
         "泡水幾個小時依然成形",
         "營養留在料裡"
       ],
-      "src": "https://media.feed-pet.com/sci-v33-r3.mp4",
-      "watch": "https://v.feed-pet.com/zh-hans/s/sci-v33-r3/",
+      "src": "https://media.feed-pet.com/sci-v33-r4.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v33-r4/",
       "poster": "background-image:url('/assets/cards/sci-v33.webp');background-size:cover;background-position:center"
     },
     {
@@ -690,7 +690,7 @@
     },
     {
       "id": "brand-v05",
-      "object": "brand-v05-v6-h",
+      "object": "brand-v05-v7-h",
       "title": "同樣的料，為什麼隔壁欄賺更多？",
       "category": "品牌精神",
       "priority": true,
@@ -698,7 +698,7 @@
         "別只看投入；更要看可售產出",
         "6 條產品線，對應六類現場問題"
       ],
-      "src": "https://media.feed-pet.com/brand-v05-v6-h.mp4",
+      "src": "https://media.feed-pet.com/brand-v05-v7-h.mp4",
       "watch": "https://v.feed-pet.com/v/brand-v05/",
       "poster": "background-image:url('/assets/scenes/brand.webp');background-size:cover;background-position:center"
     },
@@ -764,7 +764,7 @@
     },
     {
       "id": "p2-v01",
-      "object": "p2-v01-v9",
+      "object": "p2-v01-v6",
       "title": "蛋殼品質與破損管理",
       "category": "科普・生物機轉",
       "priority": true,
@@ -772,10 +772,10 @@
         "+12–15% 厚度｜蛋殼厚度的比較值",
         "聚焦 蛋殼品質與破損管理｜回到每批可售產出"
       ],
-      "src": "https://media.feed-pet.com/p2-v01-v9-h.mp4",
+      "src": "https://media.feed-pet.com/p2-v01-v6-h.mp4",
       "watch": "https://v.feed-pet.com/v/p2-v01/",
       "product": "殼力旺",
-      "poster": "background-image:url('/assets/review/p2-v01-v9.webp');background-size:cover;background-position:center;background-repeat:no-repeat"
+      "poster": "background-image:url('/assets/scenes/p2-hero.png');background-size:cover;background-position:center"
     },
     {
       "id": "p2-v02",
@@ -1079,7 +1079,7 @@
     },
     {
       "id": "p6-v03",
-      "object": "p6-v03-v8",
+      "object": "p6-v03-v6",
       "title": "脫殼與礦化",
       "category": "科普・生物機轉",
       "priority": true,
@@ -1087,10 +1087,10 @@
         "60% → 80% 育成｜場域幼蝦育成率對照",
         "聚焦 脫殼與礦化｜回到每批可售產出"
       ],
-      "src": "https://media.feed-pet.com/p6-v03-v8-h.mp4",
+      "src": "https://media.feed-pet.com/p6-v03-v6-h.mp4",
       "watch": "https://v.feed-pet.com/v/p6-v03/",
       "product": "保苗旺",
-      "poster": "background-image:url('/assets/review/p6-v03-v8.webp');background-size:cover;background-position:center;background-repeat:no-repeat"
+      "poster": "background-image:url('/assets/scenes/p6.webp');background-size:200% auto;background-position:0% 100%"
     },
     {
       "id": "p6-v04",
