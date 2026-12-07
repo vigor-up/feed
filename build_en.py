@@ -51,9 +51,11 @@ def build(bs) -> list[str]:
     def product_card(slug: str) -> str:
         p, s, st = P[slug], ST[slug], bs.PRODUCT_STORIES[slug]
         first = next(x for x in data.PRODUCTS if x[0] == slug)[5][0][1]
+        vals = s.get("secondary_values") or [n for n, _ in st["secondary"]]
+        bullets = "".join(f'<li>{escape(lab)}: {escape(val)}</li>' for val, lab in zip(vals, s["secondary"]))
         return (f'<a class="product-card" href="/en/products/{slug}.html"><div class="product-film"><video class="motion-preview" muted loop playsinline preload="none" '
                 f'style="{bs.poster_style(first)}" data-preview="{MEDIA}/{first}-hero-h.mp4" aria-hidden="true"></video><span class="product-index">{escape(p["audience"])}</span></div>'
-                f'<div class="product-card-copy"><div><h3>{escape(p["name"])}</h3><p>{escape(s["hook"])}</p></div>'
+                f'<div class="product-card-copy"><div><h3>{escape(p["name"])}</h3><p>{escape(s["hook"])}</p><ul class="product-bullets">{bullets}</ul></div>'
                 f'<div class="product-stat"><strong>{escape(st["value"])}</strong><span>{escape(s["unit"])} · {escape(s["metric"])}</span></div></div></a>')
 
     def page(path: str, title: str, description: str, body: str, image: str | None = None) -> None:
@@ -169,16 +171,17 @@ def build(bs) -> list[str]:
     roles = (("VET / Veterinarian", "vet"), ("FORMULATION / Nutritionist", "formulator"), ("FARM / Farm owner", "farmer"))
     for slug, _, _, _, _, videos in data.PRODUCTS:
         p, s, st = P[slug], ST[slug], bs.PRODUCT_STORIES[slug]
-        side = "".join(f'<div><strong>{escape(n)}</strong><span>{escape(lab)}</span></div>' for (n, _), lab in zip(st["secondary"], s["secondary"]))
+        sec_vals = s.get("secondary_values") or [n for n, _ in st["secondary"]]
+        side = "".join(f'<div><strong>{escape(n)}</strong><span>{escape(lab)}</span></div>' for n, lab in zip(sec_vals, s["secondary"]))
         focus = "".join(f'<article><strong>{escape(a)}</strong><p>{escape(b)}</p></article>' for a, b in FF[slug])
-        imgs = bs.ROLE_IMG[slug]
+        imgs = C["role_img"][slug]
         group = ("rt_vet_" + slug, "rt_formulator", "rt_farmer_" + slug)
         panes = "".join(f'<article>{bs.pane_img(name, alt, group)}<span>{escape(label)}</span><p>{escape(s[key])}</p></article>'
                         for (label, key), name, alt in zip(roles, group, (imgs[0], "Feed nutritionist adjusting a formula", imgs[1])))
         pv = "".join(video_card(v[0], t) for v, t in zip(videos, p["videos"]))
         sci = [(k, en_title(k)) for k, _, _, _ in reversed(bs.SCI_NEW) if bs.SCI_PRODUCT.get(k) == slug]
         sci_block = (f'<section class="section-videos wrap"><div class="section-head inline"><div><p class="kicker">{escape(p["name"])} / Science videos · {len(sci)}</p>'
-                     f'<h2>30 seconds each,<br>mode of action explained.</h2>{note}</div><a class="text-link" href="{VIDEO}/p/{slug}/">All videos ↗</a></div>'
+                     f'<h2>30 seconds each,<br>mode of action explained.</h2></div><a class="text-link" href="{VIDEO}/p/{slug}/">All videos ↗</a></div>'
                      f'<div class="video-grid">{"".join(video_card(k, t) for k, t in sci)}</div></section>') if sci else ""
         body = (f'<section class="inner-hero product-hero cinematic"><div><p class="kicker">{escape(p["audience"])} / Huolide® product line</p>'
                 f'<h1>{escape(p["name"])}<em>{escape(s["hook"])}</em></h1><p>{escape(p["desc"])} Follow intake, gain, saleable size and cost in the same batch — '

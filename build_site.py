@@ -272,28 +272,28 @@ SCI_NEW = [
     ("sci-v07", "1 公斤憑什麼贏 25 公斤？", "科普・生物機轉", ["蛋白酶像剪刀，可重複使用", "育肥豬 FCR 2.8 → 2.0"]),
     ("sci-v08-r2", "細菌也當工人？枯草桿菌的蛋白酶", "科普・生物機轉", ["土壤篩選的枯草桿菌", "把蛋白酶分泌到細胞外"]),
     ("sci-v09", "奈米硅其實只是奈米石頭", "製程研發・技術壁壘", ["磨得再細也是石頭：吸收率 < 0.2%", "泰勒渦流＋玻璃態鎖存，扛過 85°C 製粒"]),
-    ("sci-v10", "配方成本做高却反而划算，猪为什么吃得少、长得快？", "配方决策", ["粗蛋白17%·粗脂肪7%·氨基酸拉到上限", "料肉比 2.8 → 2.0"]),
-    ("sci-v11", "单体硅最好吸收，为什么没人直接卖纯的？", "兽医营养", ["2 mM 饱和红线 · 分子隔离罩", "有效浓度 ×125 · 制粒后释放率 ≥40%"]),
-    ("sci-v12", "饲料配方一点没改，为什么加了蛋白酶，肉鸡就长得更好？", "配方决策", ["粗蛋白、粗脂肪不变 · 只加蛋白酶", "料肉比 −2.5~3.2% · 胸肉 +15.24%"]),
-    ("sci-v13", "牛羊吃得不少，为什么就是长不上膘？", "兽医营养", ["蹄病淘汰 3–8% · 奶牛减产 10–15%", "蛋白酶 × 游离硅 · 骨架跟上体重"]),
-    ("sci-v16", "小鸡出壳时，肚子里为什么还带着便当？", "兽医营养", ["卵黄便当 · 开口料交接期", "足斤旺 三段加量 500→1000 克/吨"]),
-    ("sci-v17", "同样是鸡蛋，为什么有的放几天就不新鲜？", "兽医营养", ["哈夫单位 · 蛋清高度 · 老母鸡实测", "壳力旺 · 两项都稳住"]),
-    ("sci-v18", "一颗蛋壳，为什么是母鸡半夜赶出来的？", "兽医营养", ["髓质骨夜里借钙 · 开产前四周存满", "壳力旺 · 破损率 8.42%→3.96%"]),
-    ("sci-v19", "母鸡肚子里的蛋黄在排队，为什么有的半路被淘汰？", "兽医营养", ["卵泡排队 · 荷尔蒙指挥链", "壳力旺 · 高峰期延长约 7–10 天"]),
-    ("sci-v20", "油加进饲料里，为什么有一半又被排了出来？", "兽医营养", ["油脂乳化 · 微胶粒小船", "双酶协同 · 吸收效率提高 3–5 倍"]),
-    ("sci-v21", "断奶那天，母猪为什么瘦了一圈？", "兽医营养", ["母猪料粗脂肪提到 6.5%", "实测仔猪平均体重再提高 5–10%"]),
-    ("sci-v22", "虾没有胆，油要怎么消化？", "兽医营养", ["对虾几乎没有胆汁酸", "植物油替代部分鱼油"]),
-    ("sci-v24", "一场暴雨，为什么整池都不吃了？", "兽医营养", ["应激期存活率提高", "水质负担变轻、换水减少"]),
-    ("sci-v23", "同一包料，为什么这一批鸡特别吃料？", "兽医营养", ["配方代谢能可下调 50–75 大卡", "料肉比改善、用药减少"]),
-    ("sci-v25", "油加多了，猪为什么反而更省料？", "兽医营养", ["粗脂肪提到 7% 也消化得了", "实测料肉比 1.9 左右"]),
-    ("sci-v26", "产蛋高峰一过，母鸡的肝在扛什么？", "兽医营养", ["高峰后肝里脂肪越积越多", "促进脂肪酸氧化供能"]),
-    ("sci-v27", "奶量上去了，乳脂怎么掉了？", "兽医营养", ["不饱和脂肪酸压住纤维分解菌", "小肠吸收长链脂肪酸"]),
-    ("sci-v30", "虾自己不会做胆固醇，为什么还能少加一点？", "兽医营养", ["蜕壳靠胆固醇合成激素", "胆固醇和卵磷脂减少三成到五成"]),
-    ("sci-v28", "鲈鱼吃得越好，肝为什么越花？", "兽医营养", ["脂蛋白把油运出肝", "肝体比与肠系膜脂肪一起下降"]),
-    ("sci-v29", "鱼粉换成豆粕，鱼的肠子为什么先发炎？", "兽医营养", ["抗营养因子撬开肠壁接缝", "拉链蛋白重新扣紧"]),
-    ("sci-v31", "三文鱼的肉，为什么红得不均匀？", "兽医营养", ["虾青素包进超微胶粒", "鱼肉红度更均匀"]),
-    ("sci-v33", "虾吃一颗料要两小时，营养为什么先溶掉了？", "兽医营养", ["泡水几个小时依然成形", "营养留在料里"]),
-    ("sci-v32", "罗非鱼肚子里的油，是谁多喂的？", "兽医营养", ["少喂油 多长肉", "腹脂率下降"]),
+    ("sci-v10", "配方成本做高卻反而划算，豬為什麼吃得少、長得快？", "配方決策", ["粗蛋白 17%・粗脂肪 7%・胺基酸拉到上限", "料肉比 2.8 → 2.0"]),
+    ("sci-v11", "單體硅最好吸收，為什麼沒人直接賣純的？", "獸醫營養", ["2 mM 飽和紅線・分子隔離罩", "有效濃度 ×125・製粒後釋放率 ≥40%"]),
+    ("sci-v12", "飼料配方一點沒改，為什麼加了蛋白酶，肉雞就長得更好？", "配方決策", ["粗蛋白、粗脂肪不變・只加蛋白酶", "料肉比 −2.5–3.2%・胸肉 +15.24%"]),
+    ("sci-v13", "牛羊吃得不少，為什麼就是長不上膘？", "獸醫營養", ["蹄病淘汰 3–8%・奶牛減產 10–15%", "蛋白酶 × 游離硅・骨架跟上體重"]),
+    ("sci-v16", "小雞出殼時，肚子裡為什麼還帶著便當？", "獸醫營養", ["卵黃便當・開口料交接期", "足斤旺 三段加量 500→1000 克/噸"]),
+    ("sci-v17", "同樣是雞蛋，為什麼有的放幾天就不新鮮？", "獸醫營養", ["哈夫單位・蛋清高度・老母雞實測", "殼力旺・兩項都穩住"]),
+    ("sci-v18", "一顆蛋殼，為什麼是母雞半夜趕出來的？", "獸醫營養", ["髓質骨夜裡借鈣・開產前四週存滿", "殼力旺・破損率 8.42%→3.96%"]),
+    ("sci-v19", "母雞肚子裡的蛋黃在排隊，為什麼有的半路被淘汰？", "獸醫營養", ["卵泡排隊・荷爾蒙指揮鏈", "殼力旺・高峰期延長約 7–10 天"]),
+    ("sci-v20", "油加進飼料裡，為什麼有一半又被排了出來？", "獸醫營養", ["油脂乳化・微膠粒小船", "雙酶協同・吸收效率提高 3–5 倍"]),
+    ("sci-v21", "斷奶那天，母豬為什麼瘦了一圈？", "獸醫營養", ["母豬料粗脂肪提到 6.5%", "實測仔豬平均體重再提高 5–10%"]),
+    ("sci-v22", "蝦沒有膽，油要怎麼消化？", "獸醫營養", ["對蝦幾乎沒有膽汁酸", "植物油替代部分魚油"]),
+    ("sci-v24", "一場暴雨，為什麼整池都不吃了？", "獸醫營養", ["應激期存活率提高", "水質負擔變輕、換水減少"]),
+    ("sci-v23", "同一包料，為什麼這一批雞特別吃料？", "獸醫營養", ["配方代謝能可下調 50–75 大卡", "料肉比改善、用藥減少"]),
+    ("sci-v25", "油加多了，豬為什麼反而更省料？", "獸醫營養", ["粗脂肪提到 7% 也消化得了", "實測料肉比 1.9 左右"]),
+    ("sci-v26", "產蛋高峰一過，母雞的肝在扛什麼？", "獸醫營養", ["高峰後肝裡脂肪越積越多", "促進脂肪酸氧化供能"]),
+    ("sci-v27", "奶量上去了，乳脂怎麼掉了？", "獸醫營養", ["不飽和脂肪酸壓住纖維分解菌", "小腸吸收長鏈脂肪酸"]),
+    ("sci-v30", "蝦自己不會做膽固醇，為什麼還能少加一點？", "獸醫營養", ["蛻殼靠膽固醇合成激素", "膽固醇和卵磷脂減少三成到五成"]),
+    ("sci-v28", "鱸魚吃得越好，肝為什麼越花？", "獸醫營養", ["脂蛋白把油運出肝", "肝體比與腸系膜脂肪一起下降"]),
+    ("sci-v29", "魚粉換成豆粕，魚的腸子為什麼先發炎？", "獸醫營養", ["抗營養因子撬開腸壁接縫", "拉鍊蛋白重新扣緊"]),
+    ("sci-v31", "三文魚的肉，為什麼紅得不均勻？", "獸醫營養", ["蝦青素包進超微膠粒", "魚肉紅度更均勻"]),
+    ("sci-v33", "蝦吃一顆料要兩小時，營養為什麼先溶掉了？", "獸醫營養", ["泡水幾個小時依然成形", "營養留在料裡"]),
+    ("sci-v32", "羅非魚肚子裡的油，是誰多餵的？", "獸醫營養", ["少餵油 多長肉", "腹脂率下降"]),
 ]
 # 科普片歸產品線（總監 2026-11-22：新片別都堆在技術頁；與 v.feed-pet site_config.sci_videos.product 同口徑）
 SCI_PRODUCT = {"sci-v10": "zhangbiaowang", "sci-v12": "zujinwang", "sci-v13": "zhangbiaowang", "sci-v16": "zujinwang", "sci-v17": "keliwang", "sci-v18": "keliwang", "sci-v19": "keliwang", "sci-v21": "junzaiwang", "sci-v22": "baomiaowang", "sci-v24": "baomiaowang", "sci-v23": "zujinwang", "sci-v25": "zhangbiaowang", "sci-v26": "keliwang", "sci-v30": "baomiaowang", "sci-v28": "baomiaowang", "sci-v29": "baomiaowang", "sci-v31": "baomiaowang", "sci-v33": "baomiaowang", "sci-v32": "baomiaowang"}
@@ -375,10 +375,13 @@ EN_ROUTES = {"", "technology.html", "lipase.html", "products/"} | {f"products/{p
 
 def lang_switch(rel: str, current: str) -> str:
     """EN／繁／简 切換：一律絕對網址（簡體版會把站內 href="/" 改寫成 /zh-cn/，絕對網址不受影響）。"""
-    items = ([("en", "EN", f"{SITE}/en/{rel}")] if rel in EN_ROUTES else []) + [("zh-Hant", "繁", f"{SITE}/{rel}"), ("zh-Hans", "简", f"{SITE}/zh-cn/{rel}")]
+    items = ([("en", "EN", "English", f"{SITE}/en/{rel}")] if rel in EN_ROUTES else []) + [
+        ("zh-Hant", "繁", "繁體中文", f"{SITE}/{rel}"),
+        ("zh-Hans", "简", "简体中文", f"{SITE}/zh-cn/{rel}"),
+    ]
     cur = ' aria-current="true"'
-    return '<span class="lang-switch">' + "".join(
-        f'<a href="{u}" lang="{l}" hreflang="{l}"{cur if l == current else ""}>{t}</a>' for l, t, u in items) + "</span>"
+    return '<span class="lang-switch" role="group" aria-label="Language">' + "".join(
+        f'<a href="{u}" lang="{l}" hreflang="{l}" aria-label="{al}"{cur if l == current else ""}>{t}</a>' for l, t, al, u in items) + "</span>"
 
 
 def page(path: str, title: str, description: str, body: str, image: str | None = None) -> None:
@@ -391,7 +394,7 @@ def page(path: str, title: str, description: str, body: str, image: str | None =
     og_image = og_variant(image)
     if len(description) < 70:
         description = description.rstrip("。") + "。" + DESC_BOOST
-    nav = '<a href="/">首頁</a><a href="/technology.html">核心技術</a><a href="/products/">產品線</a><a href="/stories.html">影音故事</a>'
+    nav = '<a href="/">首頁</a><a href="/technology.html">核心技術</a><a href="/lipase.html">重組脂肪酶</a><a href="/products/">產品線</a><a href="/stories.html">影音故事</a>'
     crumbs = [{"@type": "ListItem", "position": 1, "name": "首頁", "item": SITE + "/"}]
     if rel:
         crumbs.append({"@type": "ListItem", "position": 2, "name": title.split("｜")[0], "item": canonical})
@@ -427,7 +430,8 @@ def product_card(product: tuple) -> str:
     slug, name, audience, _, _, videos = product
     story = PRODUCT_STORIES[slug]
     first = videos[0][1]
-    return f'''<a class="product-card" href="/products/{slug}.html"><div class="product-film"><video class="motion-preview" muted loop playsinline preload="none" style="{poster_style(first)}" data-preview="{MEDIA}/{first}-hero-h.mp4" aria-hidden="true"></video><span class="product-index">{escape(audience)}</span></div><div class="product-card-copy"><div><h3>{escape(name)}</h3><p>{escape(story['hook'])}</p></div><div class="product-stat"><strong>{escape(story['value'])}</strong><span>{escape(story['metric'])}</span></div><span class="product-arrow">探索產品與影片 ↗</span></div></a>'''
+    bullets = "".join(f'<li>{escape(lab)}：{escape(val)}</li>' for val, lab in story["secondary"])
+    return f'''<a class="product-card" href="/products/{slug}.html"><div class="product-film"><video class="motion-preview" muted loop playsinline preload="none" style="{poster_style(first)}" data-preview="{MEDIA}/{first}-hero-h.mp4" aria-hidden="true"></video><span class="product-index">{escape(audience)}</span></div><div class="product-card-copy"><div><h3>{escape(name)}</h3><p>{escape(story['hook'])}</p><ul class="product-bullets">{bullets}</ul></div><div class="product-stat"><strong>{escape(story['value'])}</strong><span>{escape(story['metric'])}</span></div><span class="product-arrow">探索產品與影片 ↗</span></div></a>'''
 
 
 def market_taxonomy() -> str:
