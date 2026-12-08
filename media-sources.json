@@ -3,8 +3,8 @@
   "public_r2_base": "https://media.feed-pet.com/",
   "brand": {
     "watch_page": "https://v.feed-pet.com/v/brand-v05/",
-    "video": "https://media.feed-pet.com/brand-v05-v8-h.mp4",
-    "preview": "https://media.feed-pet.com/brand-v05-v8-hero-h.mp4"
+    "video": "https://media.feed-pet.com/brand-v05-v9-h.mp4",
+    "preview": "https://media.feed-pet.com/brand-v05-v9-hero-h.mp4"
   },
   "products": [
     {
@@ -648,7 +648,7 @@
     },
     {
       "id": "sci-v31",
-      "object": "sci-v31-r4",
+      "object": "sci-v31-r5",
       "title": "三文魚的肉，為什麼紅得不均勻？",
       "category": "獸醫營養",
       "priority": true,
@@ -656,13 +656,13 @@
         "蝦青素包進超微膠粒",
         "魚肉紅度更均勻"
       ],
-      "src": "https://media.feed-pet.com/sci-v31-r4.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v31-r4/",
+      "src": "https://media.feed-pet.com/sci-v31-r5.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v31-r5/",
       "poster": "background-image:url('/assets/cards/sci-v31.webp');background-size:cover;background-position:center"
     },
     {
       "id": "sci-v33",
-      "object": "sci-v33-r5",
+      "object": "sci-v33-r6",
       "title": "蝦吃一顆料要兩小時，營養為什麼先溶掉了？",
       "category": "獸醫營養",
       "priority": true,
@@ -670,8 +670,8 @@
         "泡水幾個小時依然成形",
         "營養留在料裡"
       ],
-      "src": "https://media.feed-pet.com/sci-v33-r5.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v33-r5/",
+      "src": "https://media.feed-pet.com/sci-v33-r6.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v33-r6/",
       "poster": "background-image:url('/assets/cards/sci-v33.webp');background-size:cover;background-position:center"
     },
     {
@@ -690,7 +690,7 @@
     },
     {
       "id": "brand-v05",
-      "object": "brand-v05-v8-h",
+      "object": "brand-v05-v9-h",
       "title": "同樣的料，為什麼隔壁欄賺更多？",
       "category": "品牌精神",
       "priority": true,
@@ -698,7 +698,7 @@
         "別只看投入；更要看可售產出",
         "6 條產品線，對應六類現場問題"
       ],
-      "src": "https://media.feed-pet.com/brand-v05-v8-h.mp4",
+      "src": "https://media.feed-pet.com/brand-v05-v9-h.mp4",
       "watch": "https://v.feed-pet.com/v/brand-v05/",
       "poster": "background-image:url('/assets/scenes/brand.webp');background-size:cover;background-position:center"
     },
