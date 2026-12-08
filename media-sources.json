@@ -3,8 +3,8 @@
   "public_r2_base": "https://media.feed-pet.com/",
   "brand": {
     "watch_page": "https://v.feed-pet.com/v/brand-v05/",
-    "video": "https://media.feed-pet.com/brand-v05-v7-h.mp4",
-    "preview": "https://media.feed-pet.com/brand-v05-v7-hero-h.mp4"
+    "video": "https://media.feed-pet.com/brand-v05-v8-h.mp4",
+    "preview": "https://media.feed-pet.com/brand-v05-v8-hero-h.mp4"
   },
   "products": [
     {
@@ -14,16 +14,16 @@
       "videos": [
         {
           "watch_page": "https://v.feed-pet.com/v/p1-v01/",
-          "r2_video": "https://media.feed-pet.com/p1-v01-v5-h.mp4",
-          "preview": "https://media.feed-pet.com/p1-v01-v5-hero-h.mp4",
-          "poster": "https://v.feed-pet.com/assets/t/p1-v01-v5.jpg",
+          "r2_video": "https://media.feed-pet.com/p1-v01-v6-h.mp4",
+          "preview": "https://media.feed-pet.com/p1-v01-v6-hero-h.mp4",
+          "poster": "https://v.feed-pet.com/assets/t/p1-v01-v6.jpg",
           "topic": "同一窩仔豬有胖有瘦？"
         },
         {
           "watch_page": "https://v.feed-pet.com/v/p1-v02/",
-          "r2_video": "https://media.feed-pet.com/p1-v02-v5-h.mp4",
-          "preview": "https://media.feed-pet.com/p1-v02-v5-hero-h.mp4",
-          "poster": "https://v.feed-pet.com/assets/t/p1-v02-v5.jpg",
+          "r2_video": "https://media.feed-pet.com/p1-v02-v6-h.mp4",
+          "preview": "https://media.feed-pet.com/p1-v02-v6-hero-h.mp4",
+          "poster": "https://v.feed-pet.com/assets/t/p1-v02-v6.jpg",
           "topic": "母豬年產斷奶仔豬的營養管理"
         },
         {
@@ -63,9 +63,9 @@
         },
         {
           "watch_page": "https://v.feed-pet.com/v/p2-v03/",
-          "r2_video": "https://media.feed-pet.com/p2-v03-v6-h.mp4",
-          "preview": "https://media.feed-pet.com/p2-v03-v6-hero-h.mp4",
-          "poster": "https://v.feed-pet.com/assets/t/p2-v03-v6.jpg",
+          "r2_video": "https://media.feed-pet.com/p2-v03-v7-h.mp4",
+          "preview": "https://media.feed-pet.com/p2-v03-v7-hero-h.mp4",
+          "poster": "https://v.feed-pet.com/assets/t/p2-v03-v7.jpg",
           "topic": "蛋黃與產蛋表現"
         },
         {
@@ -119,16 +119,16 @@
         },
         {
           "watch_page": "https://v.feed-pet.com/v/p3-v05/",
-          "r2_video": "https://media.feed-pet.com/p3-v05-v5-h.mp4",
-          "preview": "https://media.feed-pet.com/p3-v05-v5-hero-h.mp4",
-          "poster": "https://v.feed-pet.com/assets/t/p3-v05-v5.jpg",
+          "r2_video": "https://media.feed-pet.com/p3-v05-v6-h.mp4",
+          "preview": "https://media.feed-pet.com/p3-v05-v6-hero-h.mp4",
+          "poster": "https://v.feed-pet.com/assets/t/p3-v05-v6.jpg",
           "topic": "孵化與苗期活力"
         },
         {
           "watch_page": "https://v.feed-pet.com/v/p3-v06/",
-          "r2_video": "https://media.feed-pet.com/p3-v06-v5-h.mp4",
-          "preview": "https://media.feed-pet.com/p3-v06-v5-hero-h.mp4",
-          "poster": "https://v.feed-pet.com/assets/t/p3-v06-v5.jpg",
+          "r2_video": "https://media.feed-pet.com/p3-v06-v6-h.mp4",
+          "preview": "https://media.feed-pet.com/p3-v06-v6-hero-h.mp4",
+          "poster": "https://v.feed-pet.com/assets/t/p3-v06-v6.jpg",
           "topic": "種苗存活管理"
         }
       ]
@@ -175,9 +175,9 @@
       "videos": [
         {
           "watch_page": "https://v.feed-pet.com/v/p5-v01/",
-          "r2_video": "https://media.feed-pet.com/p5-v01-v5-h.mp4",
-          "preview": "https://media.feed-pet.com/p5-v01-v5-hero-h.mp4",
-          "poster": "https://v.feed-pet.com/assets/t/p5-v01-v5.jpg",
+          "r2_video": "https://media.feed-pet.com/p5-v01-v6-h.mp4",
+          "preview": "https://media.feed-pet.com/p5-v01-v6-hero-h.mp4",
+          "poster": "https://v.feed-pet.com/assets/t/p5-v01-v6.jpg",
           "topic": "料肉比與利潤"
         },
         {
@@ -189,9 +189,9 @@
         },
         {
           "watch_page": "https://v.feed-pet.com/v/p5-v03/",
-          "r2_video": "https://media.feed-pet.com/p5-v03-v5-h.mp4",
-          "preview": "https://media.feed-pet.com/p5-v03-v5-hero-h.mp4",
-          "poster": "https://v.feed-pet.com/assets/t/p5-v03-v5.jpg",
+          "r2_video": "https://media.feed-pet.com/p5-v03-v6-h.mp4",
+          "preview": "https://media.feed-pet.com/p5-v03-v6-hero-h.mp4",
+          "poster": "https://v.feed-pet.com/assets/t/p5-v03-v6.jpg",
           "topic": "胸肉產量"
         },
         {
@@ -210,9 +210,9 @@
       "videos": [
         {
           "watch_page": "https://v.feed-pet.com/v/p6-v01/",
-          "r2_video": "https://media.feed-pet.com/p6-v01-v6-h.mp4",
-          "preview": "https://media.feed-pet.com/p6-v01-v6-hero-h.mp4",
-          "poster": "https://v.feed-pet.com/assets/t/p6-v01-v6.jpg",
+          "r2_video": "https://media.feed-pet.com/p6-v01-v7-h.mp4",
+          "preview": "https://media.feed-pet.com/p6-v01-v7-hero-h.mp4",
+          "poster": "https://v.feed-pet.com/assets/t/p6-v01-v7.jpg",
           "topic": "苗期育成管理"
         },
         {
@@ -231,9 +231,9 @@
         },
         {
           "watch_page": "https://v.feed-pet.com/v/p6-v04/",
-          "r2_video": "https://media.feed-pet.com/p6-v04-v3-h.mp4",
-          "preview": "https://media.feed-pet.com/p6-v04-v3-hero-h.mp4",
-          "poster": "https://v.feed-pet.com/assets/t/p6-v04-v3.jpg",
+          "r2_video": "https://media.feed-pet.com/p6-v04-v4-h.mp4",
+          "preview": "https://media.feed-pet.com/p6-v04-v4-hero-h.mp4",
+          "poster": "https://v.feed-pet.com/assets/t/p6-v04-v4.jpg",
           "topic": "魚苗存活與生長"
         }
       ]
@@ -634,7 +634,7 @@
     },
     {
       "id": "sci-v29",
-      "object": "sci-v29-r3",
+      "object": "sci-v29-r4",
       "title": "魚粉換成豆粕，魚的腸子為什麼先發炎？",
       "category": "獸醫營養",
       "priority": true,
@@ -642,13 +642,13 @@
         "抗營養因子撬開腸壁接縫",
         "拉鍊蛋白重新扣緊"
       ],
-      "src": "https://media.feed-pet.com/sci-v29-r3.mp4",
-      "watch": "https://v.feed-pet.com/zh-hans/s/sci-v29-r3/",
+      "src": "https://media.feed-pet.com/sci-v29-r4.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v29-r4/",
       "poster": "background-image:url('/assets/cards/sci-v29.webp');background-size:cover;background-position:center"
     },
     {
       "id": "sci-v31",
-      "object": "sci-v31-r3",
+      "object": "sci-v31-r4",
       "title": "三文魚的肉，為什麼紅得不均勻？",
       "category": "獸醫營養",
       "priority": true,
@@ -656,13 +656,13 @@
         "蝦青素包進超微膠粒",
         "魚肉紅度更均勻"
       ],
-      "src": "https://media.feed-pet.com/sci-v31-r3.mp4",
-      "watch": "https://v.feed-pet.com/zh-hans/s/sci-v31-r3/",
+      "src": "https://media.feed-pet.com/sci-v31-r4.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v31-r4/",
       "poster": "background-image:url('/assets/cards/sci-v31.webp');background-size:cover;background-position:center"
     },
     {
       "id": "sci-v33",
-      "object": "sci-v33-r4",
+      "object": "sci-v33-r5",
       "title": "蝦吃一顆料要兩小時，營養為什麼先溶掉了？",
       "category": "獸醫營養",
       "priority": true,
@@ -670,13 +670,13 @@
         "泡水幾個小時依然成形",
         "營養留在料裡"
       ],
-      "src": "https://media.feed-pet.com/sci-v33-r4.mp4",
-      "watch": "https://v.feed-pet.com/s/sci-v33-r4/",
+      "src": "https://media.feed-pet.com/sci-v33-r5.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v33-r5/",
       "poster": "background-image:url('/assets/cards/sci-v33.webp');background-size:cover;background-position:center"
     },
     {
       "id": "sci-v32",
-      "object": "sci-v32-r3",
+      "object": "sci-v32-r4",
       "title": "羅非魚肚子裡的油，是誰多餵的？",
       "category": "獸醫營養",
       "priority": true,
@@ -684,13 +684,13 @@
         "少餵油 多長肉",
         "腹脂率下降"
       ],
-      "src": "https://media.feed-pet.com/sci-v32-r3.mp4",
-      "watch": "https://v.feed-pet.com/zh-hans/s/sci-v32-r3/",
+      "src": "https://media.feed-pet.com/sci-v32-r4.mp4",
+      "watch": "https://v.feed-pet.com/s/sci-v32-r4/",
       "poster": "background-image:url('/assets/cards/sci-v32.webp');background-size:cover;background-position:center"
     },
     {
       "id": "brand-v05",
-      "object": "brand-v05-v7-h",
+      "object": "brand-v05-v8-h",
       "title": "同樣的料，為什麼隔壁欄賺更多？",
       "category": "品牌精神",
       "priority": true,
@@ -698,13 +698,13 @@
         "別只看投入；更要看可售產出",
         "6 條產品線，對應六類現場問題"
       ],
-      "src": "https://media.feed-pet.com/brand-v05-v7-h.mp4",
+      "src": "https://media.feed-pet.com/brand-v05-v8-h.mp4",
       "watch": "https://v.feed-pet.com/v/brand-v05/",
       "poster": "background-image:url('/assets/scenes/brand.webp');background-size:cover;background-position:center"
     },
     {
       "id": "p1-v01",
-      "object": "p1-v01-v5",
+      "object": "p1-v01-v6",
       "title": "同一窩仔豬有胖有瘦？",
       "category": "科普・生物機轉",
       "priority": true,
@@ -712,14 +712,14 @@
         "21–22 → &gt;28 PSY｜每頭母豬年斷奶仔豬數",
         "聚焦 同一窩仔豬有胖有瘦｜回到每批可售產出"
       ],
-      "src": "https://media.feed-pet.com/p1-v01-v5-h.mp4",
+      "src": "https://media.feed-pet.com/p1-v01-v6-h.mp4",
       "watch": "https://v.feed-pet.com/v/p1-v01/",
       "product": "均仔旺",
       "poster": "background-image:url('/assets/scenes/p1-hero.png');background-size:cover;background-position:center"
     },
     {
       "id": "p1-v02",
-      "object": "p1-v02-v5",
+      "object": "p1-v02-v6",
       "title": "母豬年產斷奶仔豬的營養管理",
       "category": "母豬與仔豬・生產現場",
       "priority": false,
@@ -727,7 +727,7 @@
         "21–22 → &gt;28 PSY｜每頭母豬年斷奶仔豬數",
         "聚焦 母豬年產斷奶仔豬的營養管理｜回到每批可售產出"
       ],
-      "src": "https://media.feed-pet.com/p1-v02-v5-h.mp4",
+      "src": "https://media.feed-pet.com/p1-v02-v6-h.mp4",
       "watch": "https://v.feed-pet.com/v/p1-v02/",
       "product": "均仔旺",
       "poster": "background-image:url('/assets/scenes/p1.webp');background-size:200% auto;background-position:100% 0%"
@@ -794,7 +794,7 @@
     },
     {
       "id": "p2-v03",
-      "object": "p2-v03-v6",
+      "object": "p2-v03-v7",
       "title": "蛋黃與產蛋表現",
       "category": "蛋雞與蛋殼・生產現場",
       "priority": false,
@@ -802,7 +802,7 @@
         "+12–15% 厚度｜蛋殼厚度的比較值",
         "聚焦 蛋黃與產蛋表現｜回到每批可售產出"
       ],
-      "src": "https://media.feed-pet.com/p2-v03-v6-h.mp4",
+      "src": "https://media.feed-pet.com/p2-v03-v7-h.mp4",
       "watch": "https://v.feed-pet.com/v/p2-v03/",
       "product": "殼力旺",
       "poster": "background-image:url('/assets/scenes/p2.webp');background-size:auto 300%;background-position:0% 50%"
@@ -899,7 +899,7 @@
     },
     {
       "id": "p3-v05",
-      "object": "p3-v05-v5",
+      "object": "p3-v05-v6",
       "title": "孵化與苗期活力",
       "category": "科普・生物機轉",
       "priority": true,
@@ -907,14 +907,14 @@
         "85%+ 目標｜高值海水魚親本受精率管理目標",
         "聚焦 孵化與苗期活力｜回到每批可售產出"
       ],
-      "src": "https://media.feed-pet.com/p3-v05-v5-h.mp4",
+      "src": "https://media.feed-pet.com/p3-v05-v6-h.mp4",
       "watch": "https://v.feed-pet.com/v/p3-v05/",
       "product": "多卵壯",
       "poster": "background-image:url('/assets/scenes/p3.webp');background-size:auto 300%;background-position:0% 100%"
     },
     {
       "id": "p3-v06",
-      "object": "p3-v06-v5",
+      "object": "p3-v06-v6",
       "title": "種苗存活管理",
       "category": "水產親本與種苗・生產現場",
       "priority": false,
@@ -922,7 +922,7 @@
         "85%+ 目標｜高值海水魚親本受精率管理目標",
         "聚焦 種苗存活管理｜回到每批可售產出"
       ],
-      "src": "https://media.feed-pet.com/p3-v06-v5-h.mp4",
+      "src": "https://media.feed-pet.com/p3-v06-v6-h.mp4",
       "watch": "https://v.feed-pet.com/v/p3-v06/",
       "product": "多卵壯",
       "poster": "background-image:url('/assets/scenes/p3.webp');background-size:auto 300%;background-position:100% 100%"
@@ -989,7 +989,7 @@
     },
     {
       "id": "p5-v01",
-      "object": "p5-v01-v5",
+      "object": "p5-v01-v6",
       "title": "料肉比與利潤",
       "category": "肉雞・生產現場",
       "priority": false,
@@ -997,7 +997,7 @@
         "+15.24% 胸肉｜肉雞胸肉產量比較",
         "聚焦 料肉比與利潤｜回到每批可售產出"
       ],
-      "src": "https://media.feed-pet.com/p5-v01-v5-h.mp4",
+      "src": "https://media.feed-pet.com/p5-v01-v6-h.mp4",
       "watch": "https://v.feed-pet.com/v/p5-v01/",
       "product": "足斤旺",
       "poster": "background-image:url('/assets/scenes/p5-hero.png');background-size:cover;background-position:center"
@@ -1019,7 +1019,7 @@
     },
     {
       "id": "p5-v03",
-      "object": "p5-v03-v5",
+      "object": "p5-v03-v6",
       "title": "胸肉產量",
       "category": "肉雞・生產現場",
       "priority": false,
@@ -1027,7 +1027,7 @@
         "+15.24% 胸肉｜肉雞胸肉產量比較",
         "聚焦 胸肉產量｜回到每批可售產出"
       ],
-      "src": "https://media.feed-pet.com/p5-v03-v5-h.mp4",
+      "src": "https://media.feed-pet.com/p5-v03-v6-h.mp4",
       "watch": "https://v.feed-pet.com/v/p5-v03/",
       "product": "足斤旺",
       "poster": "background-image:url('/assets/scenes/p5.webp');background-size:200% auto;background-position:0% 100%"
@@ -1049,7 +1049,7 @@
     },
     {
       "id": "p6-v01",
-      "object": "p6-v01-v6",
+      "object": "p6-v01-v7",
       "title": "苗期育成管理",
       "category": "科普・生物機轉",
       "priority": true,
@@ -1057,7 +1057,7 @@
         "60% → 80% 育成｜場域幼蝦育成率對照",
         "聚焦 苗期育成管理｜回到每批可售產出"
       ],
-      "src": "https://media.feed-pet.com/p6-v01-v6-h.mp4",
+      "src": "https://media.feed-pet.com/p6-v01-v7-h.mp4",
       "watch": "https://v.feed-pet.com/v/p6-v01/",
       "product": "保苗旺",
       "poster": "background-image:url('/assets/scenes/p6-hero.png');background-size:cover;background-position:center"
@@ -1094,7 +1094,7 @@
     },
     {
       "id": "p6-v04",
-      "object": "p6-v04-v3",
+      "object": "p6-v04-v4",
       "title": "魚苗存活與生長",
       "category": "魚蝦養殖・生產現場",
       "priority": false,
@@ -1102,7 +1102,7 @@
         "60% → 80% 育成｜場域幼蝦育成率對照",
         "聚焦 魚苗存活與生長｜回到每批可售產出"
       ],
-      "src": "https://media.feed-pet.com/p6-v04-v3-h.mp4",
+      "src": "https://media.feed-pet.com/p6-v04-v4-h.mp4",
       "watch": "https://v.feed-pet.com/v/p6-v04/",
       "product": "保苗旺",
       "poster": "background-image:url('/assets/scenes/p6.webp');background-size:200% auto;background-position:100% 100%"
