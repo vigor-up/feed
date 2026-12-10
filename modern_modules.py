@@ -39,7 +39,7 @@ ROLE_VIEWS = [
             ("幼蝦苗期育成", "60% → 80%+", "保苗旺提升幼蝦苗期育成率至 80%+，午仔魚存活提升 +40%。", "/products/baomiaowang.html"),
             ("母豬年產斷奶", "PSY 21–22 → >28", "均仔旺支援離乳重 10kg、斷奶 24–48h 發情，放大每胎可售頭數。", "/products/junzaiwang.html"),
         ],
-        "cta_text": "立即試算自家每投 1 元回報 ↘",
+        "cta_text": "立即試算自家年度可售增量 ↘",
         "cta_href": "#value",
     },
     {
@@ -263,14 +263,14 @@ def hero_single_lcp(brand_obj: str, media_base: str, video_base: str) -> str:
         '</div>'
         '</div>'
         '<div class="hero-copy wrap">'
-        '<p class="kicker">活力得® · 分子工程 × 現金回報 · 9 項發明專利（另追加 2 件）</p>'
+        '<p class="kicker">活力得® · 分子工程 × 可售增量 · 9 項發明專利（另追加 2 件）</p>'
         '<h1>同一批料，<br><em>利潤差在哪？</em></h1>'
         '<p class="hero-lead">重組蛋白酶（Ser-His-Asp）× 活性游離單體硅（≥80%），150 萬頭隻・六縣市田間使用紀錄，10 秒看懂分子工藝如何轉化為每批可售現金流。</p>'
         f'<div class="hero-metrics"><b>21–22 → &gt;28 <small>{psy_tip}</small></b><b>2.0 <small>{fcr_tip} 目標</small></b><b>+15.24% <small>肉雞胸肉</small></b><b>2.3% <small>{hplc_tip} 批間差</small></b></div>'
         '<div class="hero-actions">'
         f'<button class="button solid" id="hero-play-btn" type="button" data-full="{full_mp4}" data-full-poster="{poster}" data-watch="{watch_url}" data-title="同樣的料，為什麼隔壁欄賺更多？" data-vtt="/assets/vtt/brand-v05.zh-Hant.vtt">▶ 播放品牌影片（含旁白與字幕）</button>'
         '<button class="button outline" id="hero-sound-toggle" type="button" aria-pressed="false">🔇 靜音預覽 · 開啟旁白</button>'
-        '<a class="button outline" href="#value">試算每投 1 元回報 ↘</a>'
+        '<a class="button outline" href="#value">試算年度可售增量 ↘</a>'
         '</div>'
         '</div>'
         '</section>'
@@ -343,8 +343,8 @@ def interactive_return_calculator() -> str:
         '<section class="value-section" id="value">'
         '<div class="wrap">'
         '<div class="value-intro">'
-        '<p class="kicker">經營價值 · 每投 1 元賺回多少</p>'
-        '<h2>輸入自家飼養規模，<br>即時算清年度現金回報。</h2>'
+        '<p class="kicker">經營價值 · 年度可售增量</p>'
+        '<h2>輸入自家飼養規模，<br>即時算清年度可售增量。</h2>'
         '<p>依田間基準數據（破損率 3% → 1.5%、胸肉 +15.24%、幼蝦育成 60% → 80%+、育肥料肉比 2.0 目標、母豬 PSY &gt;28）即時換算，一鍵帶入數據預約技術顧問。</p>'
         '</div>'
         '<div class="calc-shell" id="return-calc" data-default-currency="TWD">'

@@ -137,7 +137,7 @@ PRODUCT_STORIES = {
         "secondary": [("−2.5–3.2%", "FCR"), ("+3.4–3.9%", "出欄重")],
         "vet": "觀察腿部承載、體況與生長速度的平衡。",
         "formulator": "按白羽與黃羽品系分開核算蛋白利用、FCR 和日糧成本。",
-        "farmer": "把胸肉、可售胴體、出欄重與每批飼料投入放進同一本帳，算出每投 1 元能賺回多少。",
+        "farmer": "把胸肉、可售胴體、出欄重與每批飼料投入放進同一本帳，算出年度可售增量。",
     },
     "baomiaowang": {
         "hook": "苗期育成率，決定一整池的收成起點。",
@@ -368,7 +368,7 @@ def hero_carousel() -> str:
 
 
 def value_story() -> str:
-    return '''<section class="value-section" id="value"><div class="wrap"><div class="value-intro"><p class="kicker">經營價值 / 每投 1 元賺回多少</p><h2>看可售量、料效與規格，<br>就看見利潤空間。</h2><p>從同批次的產出與飼料投入，找出每個生產階段最值得改善的數字。</p></div><div class="value-grid"><a href="/products/keliwang.html"><span>商品蛋 / 可售量</span><strong>3% → 1.5%</strong><p>破損率變化，直接影響可售蛋數。</p></a><a href="/products/zujinwang.html"><span>肉雞 / 可售部位</span><strong>+15.24%</strong><p>比較同品系及出欄規格，按可售胸肉重量記錄。</p></a><a href="/products/baomiaowang.html"><span>水產 / 苗期育成</span><strong>60% → 80%</strong><p>按同物種、同苗期與同密度，比較放苗量與可售尾數。</p></a></div></div></section>'''
+    return '''<section class="value-section" id="value"><div class="wrap"><div class="value-intro"><p class="kicker">經營價值 / 年度可售增量</p><h2>看可售量、料效與規格，<br>就看見利潤空間。</h2><p>從同批次的產出與飼料投入，找出每個生產階段最值得改善的數字。</p></div><div class="value-grid"><a href="/products/keliwang.html"><span>商品蛋 / 可售量</span><strong>3% → 1.5%</strong><p>破損率變化，直接影響可售蛋數。</p></a><a href="/products/zujinwang.html"><span>肉雞 / 可售部位</span><strong>+15.24%</strong><p>比較同品系及出欄規格，按可售胸肉重量記錄。</p></a><a href="/products/baomiaowang.html"><span>水產 / 苗期育成</span><strong>60% → 80%</strong><p>按同物種、同苗期與同密度，比較放苗量與可售尾數。</p></a></div></div></section>'''
 
 
 # 2026-12-04 英文核心頁（總監：預設語言＝繁體中文，英文頁只做英文搜尋 SEO；x-default 指繁體）。有英文版的路由才掛 hreflang en
@@ -433,7 +433,7 @@ def page(path: str, title: str, description: str, body: str, image: str | None =
         f'<body><a class="skip" href="#main">跳至內容</a>{mm.geo_banner_markup()}'
         f'<header class="site-header"><a class="brand" href="/" aria-label="活力得®首頁"><img src="/assets/huolide-36751031.png" alt="活力得®註冊圖形商標">'
         f'<span>活力得<sup>®</sup><small>HUOLIDE · ANIMAL NUTRITION</small></span></a><nav aria-label="主要導覽">{nav}</nav>'
-        f'{lang_switch(rel, "zh-Hant")}<a class="header-action" href="/#value">每投 1 元試算 ↗</a></header>'
+        f'{lang_switch(rel, "zh-Hant")}<a class="header-action" href="/#value">年度增量試算 ↗</a></header>'
         f'<main id="main">{body}</main>'
         f'<footer><div class="footer-top"><div class="footer-brand"><img src="/assets/huolide-36751031.png" alt="活力得®圖形商標">'
         f'<div><strong>活力得<sup>®</sup></strong><p>重組蛋白酶與活性游離硅的單一複合功能材料</p></div></div>'
@@ -518,7 +518,7 @@ def build() -> None:
         "embedUrl": f"{VIDEO}/v/brand-v05/",
         "hasPart": [
             {"@type": "Clip", "name": "前 3 秒現場對照提問", "startOffset": 0, "endOffset": 15, "url": f"{SITE}/#top"},
-            {"@type": "Clip", "name": "四大技術護城河與現金回報", "startOffset": 15, "endOffset": 60, "url": f"{SITE}/#moat"},
+            {"@type": "Clip", "name": "四大技術護城河與可售增量", "startOffset": 15, "endOffset": 60, "url": f"{SITE}/#moat"},
         ],
     }]
     home = (
@@ -530,7 +530,7 @@ def build() -> None:
         f'{mm.interactive_return_calculator()}'
         f'{mm.consultant_form_section()}'
     )
-    page("", "活力得®｜分子工程 × 現金回報｜重組蛋白酶與游離硅動物營養材料", "活力得®動物營養材料：重組蛋白酶與活性游離單體硅，10 秒看懂分子工藝與每投 1 元現金回報，提供三角色視角與互動試算。", home, extra_graph=home_video_schema)
+    page("", "活力得®｜分子工程 × 可售增量｜重組蛋白酶與游離硅動物營養材料", "活力得®動物營養材料：重組蛋白酶與活性游離單體硅，10 秒看懂分子工藝與飼養端年度可售增量，提供三角色視角與互動試算。", home, extra_graph=home_video_schema)
 
     tech = f'''<section class="inner-hero cinematic"><div><p class="kicker">材料技術 / 製程 / 品質</p><h1>蛋白質利用，<br><em>連接結構營養。</em></h1><p>活力得®以重組 C 系絲氨酸蛋白酶與游離硅相關組分，構成單一複合功能材料。獸醫師看組織，配方師看日糧，農場主看可售產出與投入。</p></div>{hero_video('sci-v02', '連續流反應器與製程', VIDEO+'/tech/')}</section>{mm.moat_comparison_section()}<section class="tech-panes wrap"><article>{pane_video('triad', 'Ser-His-Asp 三聯體蛋白酶：蛋白複合體組裝')}<span>PROTEASE / 蛋白質利用</span><h2>重組蛋白酶</h2><p>絲氨酸蛋白酶以 Ser–His–Asp 催化三聯體參與蛋白水解，對應小肽與胺基酸供給。</p></article><article>{pane_video('silicon', '有機游離單體硅：螺旋骨架組裝')}<span>SILICON / 結構營養</span><h2>活性游離硅</h2><p>游離硅相關組分連接膠原基質、骨礦化與殼部結構，與蛋白利用放在同一材料軸心。</p></article></section><section class="tech-cta wrap"><p class="kicker">雙酶協同 / 重組脂肪酶</p><h2>枯草菌源重組脂肪酶 × 重組蛋白酶，雙酶協同 1+1≫2。</h2><a class="button solid" href="/lipase.html">看各物種的應用與效益 ↗</a></section><section class="section-videos wrap"><div class="section-head inline"><div><p class="kicker">技術影音</p><h2>把製程和作用路徑看清楚。</h2></div></div><div class="video-grid">{video_card('sci-v02','sci-v02','同一台反應器，為什麼每一批都一樣？')}{video_card('sci-v03-r2','sci-v03-r2','硅不是加了就有用')}{''.join(video_card(s, s, t) for s, t, _, _ in SCI_NEW if s not in SCI_PRODUCT)}</div></section>'''
     page("technology.html", "活力得®核心技術｜重組蛋白酶與游離硅複合材料", "閱讀活力得®重組 C 系絲氨酸蛋白酶、游離硅材料與連續流製程，並觀看已發布技術影片。", tech)
@@ -542,14 +542,14 @@ def build() -> None:
         f'<article><span>{escape(sp)}</span><h3>{escape(hook)}</h3><dl><dt>現場問題</dt><dd>{escape(pain)}</dd><dt>作用機轉</dt><dd>{escape(mech)}</dd><dt>經營效益</dt><dd><b>{escape(roi)}</b></dd></dl><a class="text-link" href="{link}">對應產品線 ↗</a></article>'
         for sp, hook, pain, mech, roi, link in data.LIPASE_SPECIES)
     lip_views = "".join(f'<article><strong>{escape(r)}</strong><p>{escape(t)}</p></article>' for r, t in data.LIPASE_VIEWS)
-    lipase = f'''<section class="inner-hero cinematic"><div><p class="kicker">枯草菌源重組脂肪酶</p><h1>油加了，<br><em>吸收了嗎？</em></h1><p>高能日糧加了大把油脂，母豬照樣掉膘、蝦照樣肝胰腺發白、雞照樣吃料不長肉。活力得®新增枯草菌源重組脂肪酶，與重組蛋白酶組成雙酶協同：一個替油脂打開吸收通道，一個讓營養與抗應激作用真正進到體內。</p><div class="hero-actions"><a class="button solid" href="#synergy">看 1+1≫2 機轉 ↘</a><a class="button outline" href="#species">依物種看應用 ↘</a></div></div>{hero_video('sci-v02', '專有製程與品質放行', VIDEO+'/lipase/')}</section><section class="number-story wrap" id="synergy"><div class="number-big"><p class="kicker">雙酶協同 / 重組脂肪酶 × 重組蛋白酶</p><strong>1+1≫2</strong><span>不是兩種酶相加，是一個幫另一個進門</span><p>脂肪酶把油脂乳化成微膠粒，蛋白酶系的活性組分搭上同一條吸收通道。單用吸收不到一成的部分，被帶進了體內。</p></div><div class="number-side"><h2>數字背後，<br>是可重算的配方帳。</h2>{lip_stats}</div></section><section class="field-section wrap"><div><p class="kicker">生物機轉 / 三步</p><h2>從腸道水相，<br>到肝臟與黏膜。</h2></div><div class="field-grid">{lip_mech}</div></section><section class="lip-species wrap" id="species"><div class="section-head"><p class="kicker">物種應用 / 豬 · 禽 · 水產</p><h2>每一個物種，<br>都卡在同一口油。</h2></div><div class="lip-grid">{lip_species}</div></section><section class="field-section wrap"><div><p class="kicker">從三個專業視角閱讀</p><h2>同一組雙酶，<br>對應三種決策。</h2></div><div class="field-grid">{lip_views}</div></section><section class="value-section" id="value"><div class="wrap"><div class="value-intro"><p class="kicker">經營價值 / 每投 1 元賺回多少</p><h2>油吃得進去，<br>就是看得見的利潤。</h2><p>高能路線看 FCR 與仔豬體重，省油路線看每噸省下的油；金額依當日油價自行換算，添加建議由技術服務依配方提供。</p></div><div class="value-grid"><a href="/products/zhangbiaowang.html"><span>育肥豬 / 高能日糧</span><strong>FCR ≈1.9</strong><p>粗脂肪 3.5–4% 提到 7%，熱能轉成增重（田間實測）。</p></a><a href="/products/junzaiwang.html"><span>母豬 → 仔豬 / 泌乳料</span><strong>+5–10%</strong><p>母豬料粗脂肪 6.5%，仔豬平均體重再提高（田間實測）。</p></a><a href="/products/baomiaowang.html"><span>白蝦 / 油脂來源</span><strong>植物油</strong><p>替代部分高價魚油，肝胰腺飽滿、存活率提高。</p></a></div></div></section>'''
+    lipase = f'''<section class="inner-hero cinematic"><div><p class="kicker">枯草菌源重組脂肪酶</p><h1>油加了，<br><em>吸收了嗎？</em></h1><p>高能日糧加了大把油脂，母豬照樣掉膘、蝦照樣肝胰腺發白、雞照樣吃料不長肉。活力得®新增枯草菌源重組脂肪酶，與重組蛋白酶組成雙酶協同：一個替油脂打開吸收通道，一個讓營養與抗應激作用真正進到體內。</p><div class="hero-actions"><a class="button solid" href="#synergy">看 1+1≫2 機轉 ↘</a><a class="button outline" href="#species">依物種看應用 ↘</a></div></div>{hero_video('sci-v02', '專有製程與品質放行', VIDEO+'/lipase/')}</section><section class="number-story wrap" id="synergy"><div class="number-big"><p class="kicker">雙酶協同 / 重組脂肪酶 × 重組蛋白酶</p><strong>1+1≫2</strong><span>不是兩種酶相加，是一個幫另一個進門</span><p>脂肪酶把油脂乳化成微膠粒，蛋白酶系的活性組分搭上同一條吸收通道。單用吸收不到一成的部分，被帶進了體內。</p></div><div class="number-side"><h2>數字背後，<br>是可重算的配方帳。</h2>{lip_stats}</div></section><section class="field-section wrap"><div><p class="kicker">生物機轉 / 三步</p><h2>從腸道水相，<br>到肝臟與黏膜。</h2></div><div class="field-grid">{lip_mech}</div></section><section class="lip-species wrap" id="species"><div class="section-head"><p class="kicker">物種應用 / 豬 · 禽 · 水產</p><h2>每一個物種，<br>都卡在同一口油。</h2></div><div class="lip-grid">{lip_species}</div></section><section class="field-section wrap"><div><p class="kicker">從三個專業視角閱讀</p><h2>同一組雙酶，<br>對應三種決策。</h2></div><div class="field-grid">{lip_views}</div></section><section class="value-section" id="value"><div class="wrap"><div class="value-intro"><p class="kicker">經營價值 / 年度可售增量</p><h2>油吃得進去，<br>就是看得見的利潤。</h2><p>高能路線看 FCR 與仔豬體重，省油路線看每噸省下的油；金額依當日油價自行換算，添加建議由技術服務依配方提供。</p></div><div class="value-grid"><a href="/products/zhangbiaowang.html"><span>育肥豬 / 高能日糧</span><strong>FCR ≈1.9</strong><p>粗脂肪 3.5–4% 提到 7%，熱能轉成增重（田間實測）。</p></a><a href="/products/junzaiwang.html"><span>母豬 → 仔豬 / 泌乳料</span><strong>+5–10%</strong><p>母豬料粗脂肪 6.5%，仔豬平均體重再提高（田間實測）。</p></a><a href="/products/baomiaowang.html"><span>白蝦 / 油脂來源</span><strong>植物油</strong><p>替代部分高價魚油，肝胰腺飽滿、存活率提高。</p></a></div></div></section>'''
     page("lipase.html", "枯草菌源重組脂肪酶｜雙酶協同 1+1≫2｜活力得®", "活力得®枯草菌源重組脂肪酶，與重組蛋白酶雙酶協同：母豬保背膘省油、仔豬減少油便、肉雞蛋雞能量利用與肝臟代謝、白蝦以植物油替代魚油，依物種看現場問題、作用機轉與經營效益。", lipase)
 
     listing = f'''<section class="inner-title wrap"><p class="kicker">中國市場 / 依物種與階段</p><h1>六條產品，<em>對應不同生產帳。</em></h1><p>先找物種，再看 PSY、FCR、蛋殼、胸肉、育成率與可售苗量；每條產品都回到自身的批次與收益口徑。</p></section><section class="section-products wrap tight"><div class="product-grid">{product_cards}</div></section>{market_taxonomy()}{value_story()}'''
     page("products/index.html", "活力得®六條飼料添加劑產品線｜豬禽牛羊魚蝦", "依物種與生產階段瀏覽活力得®六條產品線、產品數據、影片與經營價值。", listing)
 
     ruminants = f'''<section class="inner-hero cinematic"><div><p class="kicker">反芻動物 / 生產型態</p><h1>牛羊營養，<br><em>從採食到出欄。</em></h1><p>肉牛肉羊的育肥、奶牛奶羊的泌乳，各有不同的日糧、體況與收益口徑。重組蛋白酶與游離硅的複合材料軸心，連接蛋白利用與蹄部、骨架結構。</p><a class="button solid" href="/products/">看物種與產品 ↗</a></div>{hero_video(BRAND_OBJ,'牛羊品牌故事',VIDEO+'/v/brand-v05/',True,'cattle')}</section><section class="tech-panes wrap"><article>{pane_img('rt_meat', '肉牛育肥場牛舍內，肉牛在飼槽前採食', ('rt_meat', 'rt_dairy'))}<span>MEAT / 肉用</span><h2>肉牛・肉羊</h2><p>按同物種和育肥階段追蹤採食、日增重、終重、FCR、肢蹄與出欄價格。</p></article><article>{pane_img('rt_dairy', '奶牛場牛舍內，荷斯坦奶牛在飼槽前採食', ('rt_meat', 'rt_dairy'))}<span>DAIRY / 乳用</span><h2>奶牛・奶山羊</h2><p>將泌乳量、乳成分、體況、採食與肢蹄紀錄分開閱讀，不套用肉用動物的數值。</p></article></section>'''
-    page("products/ruminants.html", "牛羊飼料利用與結構營養｜活力得®", "依肉牛、肉羊、奶牛和奶山羊生產型態閱讀飼料利用、採食、泌乳或出欄指標與本場每投 1 元的回報。", ruminants)
+    page("products/ruminants.html", "牛羊飼料利用與結構營養｜活力得®", "依肉牛、肉羊、奶牛和奶山羊生產型態閱讀飼料利用、採食、泌乳或出欄指標與本場年度效益。", ruminants)
 
     for slug, name, audience, _, _, videos in data.PRODUCTS:
         story = PRODUCT_STORIES[slug]
