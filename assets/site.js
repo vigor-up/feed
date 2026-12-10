@@ -100,7 +100,7 @@ function bindTabs(tablistSelector) {
 bindTabs('.role-tabs');
 bindTabs('.vtab-list');
 
-// 5. Interactive Return Calculator ("每投 1 元賺回多少", TWD / USD, 5 species).
+// 5. Interactive Return Calculator (TWD / USD, 5 species).
 const calcRoot = document.getElementById('return-calc');
 if (calcRoot) {
   const SPECIES_CFG = {
@@ -129,7 +129,7 @@ if (calcRoot) {
       name: '育肥豬（長膘旺）', product: '長膘旺', href: '/products/zhangbiaowang.html', unit: '頭／年',
       minS: 200, maxS: 50000, stepS: 100, defS: 2000,
       priceLabel: '育肥飼料單價（每公斤）：', minP: 12, maxP: 26, stepP: 0.5, defP: 16.5, pUnit: '公斤',
-      basis: '計算依據：長膘旺料肉比 2.75 → 2.0 目標（育肥 30→110kg 省料 56–64 kg，採下限 56 kg）、未消化殘渣 -74%。',
+      basis: '計算依據：長膘旺料肉比 2.8 → 2.0 目標（育肥 30→110kg 省料 56–64 kg，採下限 56 kg）、未消化殘渣 -74%。',
       calcGainTwd: (scale, price) => Math.round(scale * 56 * price),
     },
     sow: {

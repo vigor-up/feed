@@ -1,0 +1,11 @@
+# GitHub Pages(Jekyll)只發布網站檔；建置腳本、內部文件與資料檔不對外送出
+exclude:
+  - README.md
+  - docs/
+  - "*.py"
+  - __pycache__/
+  - en_content.json
+  - media-sources.json
+  - sitemap_dates.json
+  - .gitattributes
+  - .gitignore

@@ -338,7 +338,7 @@ def moat_comparison_section() -> str:
 
 
 def interactive_return_calculator() -> str:
-    """Module A.2: Native interactive return calculator ('每投 1 元賺回多少', zero external deps, TWD/USD)."""
+    """Module A.2: Native interactive return calculator (zero external deps, TWD/USD)."""
     return (
         '<section class="value-section" id="value">'
         '<div class="wrap">'
