@@ -60,7 +60,8 @@ def build(bs) -> list[str]:
 
     def page(path: str, title: str, description: str, body: str, image: str | None = None) -> None:
         rel = path.removesuffix("index.html")
-        en, hant, hans = f"{SITE}/en/{rel}", f"{SITE}/{rel}", f"{SITE}/zh-cn/{rel}"
+        cn_rel = bs.mm.CN_ROUTE_MAP.get(rel, "")
+        en, hant, hans = f"{SITE}/en/{rel}", f"{SITE}/{rel}", f"{VIDEO}/{cn_rel}"
         og_image = bs.og_variant(image or SITE + "/assets/species/sow.webp")
         crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/en/"}]
         if rel:
@@ -75,8 +76,8 @@ def build(bs) -> list[str]:
         html = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                 f'<meta name="referrer" content="same-origin"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}">'
                 f'<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{en}">'
-                f'<link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="zh-Hant" href="{hant}">'
-                f'<link rel="alternate" hreflang="zh-Hans" href="{hans}"><link rel="alternate" hreflang="x-default" href="{hant}">'
+                f'<link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="zh-Hant-TW" href="{hant}">'
+                f'<link rel="alternate" hreflang="zh-Hans-CN" href="{hans}"><link rel="alternate" hreflang="x-default" href="{hant}">'
                 f'<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_TW">'
                 f'<meta property="og:locale:alternate" content="zh_CN"><meta property="og:site_name" content="Huolide®">'
                 f'<meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}">'
@@ -84,6 +85,7 @@ def build(bs) -> list[str]:
                 f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="Huolide® animal nutrition materials">'
                 f'<meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/assets/huolide-36751031.png">'
                 f'<link rel="apple-touch-icon" href="/assets/huolide-36751031.png"><link rel="stylesheet" href="/assets/site.css?v={bs.asset_version("site.css")}">'
+                f'{bs.mm.SPECULATION_RULES}'
                 f'<script src="/assets/responsive-video.js?v={bs.asset_version('responsive-video.js')}" defer></script>'
                 f'<script src="/assets/site.js?v={bs.asset_version("site.js")}" defer></script><script type="application/ld+json">{schema}</script></head>'
                 f'<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/en/" aria-label="Huolide® home">'
@@ -92,7 +94,7 @@ def build(bs) -> list[str]:
                 f'<main id="main">{body}</main><footer><div class="footer-top"><div class="footer-brand"><img src="/assets/huolide-36751031.png" alt="Huolide® logo">'
                 f'<div><strong>Huolide<sup>®</sup></strong><p>A single functional material combining recombinant protease and bioactive free silicon</p></div></div>'
                 f'<div class="footer-links"><a href="/en/technology.html">Technology</a><a href="/en/lipase.html">Recombinant lipase</a><a href="/en/products/">Product lines</a>'
-                f'<a href="{VIDEO}/">Video library</a><a href="{hant}" lang="zh-Hant">繁體中文</a><a href="{hans}" lang="zh-Hans">简体中文</a></div></div>'
+                f'<a href="{hant}" lang="zh-Hant-TW">繁體中文</a><a href="{hans}" lang="zh-Hans-CN" rel="noopener">Mainland China (CN) ↗</a></div></div>'
                 f'<div class="footer-bottom"><span>Huolide® registered trademark · No. 36751031</span><span>Veterinarians · Feed nutritionists · Farm operators</span></div></footer></body></html>')
         out = ROOT / "en" / (path or "index.html")
         out.parent.mkdir(parents=True, exist_ok=True)
