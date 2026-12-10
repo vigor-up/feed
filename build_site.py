@@ -9,12 +9,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
+import shutil
 import sys
 import hashlib
 import subprocess
 
 from opencc import OpenCC
 import site_data as data
+import modern_modules as mm
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://richtrong.com"
@@ -374,20 +376,21 @@ EN_ROUTES = {"", "technology.html", "lipase.html", "products/"} | {f"products/{p
 
 
 def lang_switch(rel: str, current: str) -> str:
-    """EN／繁／简 切換：一律絕對網址（簡體版會把站內 href="/" 改寫成 /zh-cn/，絕對網址不受影響）。"""
+    """EN／繁／简 切換（保留 richtrong.com 的 /zh-cn/ 簡體入口，同時透過跨網域 hreflang 與 v.feed-pet.com 對稱串聯）。"""
     items = ([("en", "EN", "English", f"{SITE}/en/{rel}")] if rel in EN_ROUTES else []) + [
-        ("zh-Hant", "繁", "繁體中文", f"{SITE}/{rel}"),
+        ("zh-Hant-TW", "繁", "繁體中文", f"{SITE}/{rel}"),
         ("zh-Hans", "简", "简体中文", f"{SITE}/zh-cn/{rel}"),
     ]
     cur = ' aria-current="true"'
     return '<span class="lang-switch" role="group" aria-label="Language">' + "".join(
-        f'<a href="{u}" lang="{l}" hreflang="{l}" aria-label="{al}"{cur if l == current else ""}>{t}</a>' for l, t, al, u in items) + "</span>"
+        f'<a href="{u}" lang="{l}" hreflang="{l}" aria-label="{al}"{cur if l.startswith(current) else ""}>{t}</a>' for l, t, al, u in items) + "</span>"
 
 
-def page(path: str, title: str, description: str, body: str, image: str | None = None) -> None:
+def page(path: str, title: str, description: str, body: str, image: str | None = None, extra_graph: list[dict] | None = None) -> None:
     rel = path.removesuffix("index.html")
     canonical = SITE + "/" + rel
-    simplified_url = SITE + "/zh-cn/" + rel
+    cn_rel = mm.CN_ROUTE_MAP.get(rel, "")
+    cn_url = f"{VIDEO}/{cn_rel}"
     en_url = SITE + "/en/" + rel if rel in EN_ROUTES else ""
     alt_en = f'<link rel="alternate" hreflang="en" href="{en_url}">' if en_url else ""
     image = image or SITE + "/assets/species/sow.webp"
@@ -398,28 +401,62 @@ def page(path: str, title: str, description: str, body: str, image: str | None =
     crumbs = [{"@type": "ListItem", "position": 1, "name": "首頁", "item": SITE + "/"}]
     if rel:
         crumbs.append({"@type": "ListItem", "position": 2, "name": title.split("｜")[0], "item": canonical})
-    schema = json.dumps({"@context": "https://schema.org", "@graph": [
-        {"@type": "WebPage", "name": title, "url": canonical, "description": description,
+    graph = [
+        {"@type": "WebPage", "name": title, "url": canonical, "description": description, "inLanguage": "zh-Hant-TW",
          "isPartOf": {"@type": "WebSite", "name": "活力得®", "url": SITE + "/"}},
         {"@type": "Organization", "name": "活力得®", "url": SITE + "/",
          "logo": {"@type": "ImageObject", "url": SITE + "/assets/huolide-36751031.png"},
          "sameAs": [VIDEO + "/"]},
-        {"@type": "WebSite", "name": "活力得®", "url": SITE + "/", "inLanguage": ["zh-Hant", "zh-Hans"]},
-        {"@type": "BreadcrumbList", "itemListElement": crumbs}]}, ensure_ascii=False)
-    html = f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="same-origin"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="zh-Hant" href="{canonical}"><link rel="alternate" hreflang="zh-Hans" href="{simplified_url}">{alt_en}<link rel="alternate" hreflang="x-default" href="{canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="活力得®"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="活力得®動物營養材料"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/assets/huolide-36751031.png"><link rel="apple-touch-icon" href="/assets/huolide-36751031.png"><link rel="stylesheet" href="/assets/site.css?v={asset_version('site.css')}"><script src="/assets/responsive-video.js?v={asset_version('responsive-video.js')}" defer></script><script src="/assets/site.js?v={asset_version('site.js')}" defer></script><script type="application/ld+json">{schema}</script></head><body><a class="skip" href="#main">跳至內容</a><header class="site-header"><a class="brand" href="/" aria-label="活力得®首頁"><img src="/assets/huolide-36751031.png" alt="活力得®註冊圖形商標"><span>活力得<sup>®</sup><small>HUOLIDE · ANIMAL NUTRITION</small></span></a><nav aria-label="主要導覽">{nav}</nav>{lang_switch(rel, "zh-Hant")}<a class="header-action" href="/#value">經營價值 ↗</a></header><main id="main">{body}</main><footer><div class="footer-top"><div class="footer-brand"><img src="/assets/huolide-36751031.png" alt="活力得®圖形商標"><div><strong>活力得<sup>®</sup></strong><p>重組蛋白酶與活性游離硅的單一複合功能材料</p></div></div><div class="footer-links"><a href="/technology.html">材料技術</a><a href="/lipase.html">重組脂肪酶</a><a href="/products/">六條產品線</a><a href="/stories.html">影音故事</a><a href="{VIDEO}/">完整影音館</a><a href="{simplified_url}" lang="zh-Hans">简体中文</a></div></div><div class="footer-bottom"><span>活力得® 註冊商標 · 第 36751031 號</span><span>獸醫師 · 飼料配方師 · 農場經營者</span></div></footer></body></html>'''
+        {"@type": "WebSite", "name": "活力得®", "url": SITE + "/", "inLanguage": ["zh-Hant-TW", "en"]},
+        {"@type": "BreadcrumbList", "itemListElement": crumbs},
+    ]
+    if extra_graph:
+        graph.extend(extra_graph)
+    schema = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    html = (
+        f'<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<meta name="referrer" content="same-origin"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}">'
+        f'<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}">'
+        f'<link rel="alternate" hreflang="zh-Hant-TW" href="{canonical}">'
+        f'<link rel="alternate" hreflang="zh-Hans-CN" href="{cn_url}">{alt_en}'
+        f'<link rel="alternate" hreflang="x-default" href="{canonical}">'
+        f'<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="活力得®">'
+        f'<meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}">'
+        f'<meta property="og:url" content="{canonical}"><meta property="og:image" content="{og_image}"><meta property="og:image:width" content="1200">'
+        f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="活力得®動物營養材料"><meta name="twitter:card" content="summary_large_image">'
+        f'<link rel="icon" type="image/png" href="/assets/huolide-36751031.png"><link rel="apple-touch-icon" href="/assets/huolide-36751031.png">'
+        f'<link rel="stylesheet" href="/assets/site.css?v={asset_version("site.css")}">'
+        f'{mm.SPECULATION_RULES}'
+        f'<script src="/assets/responsive-video.js?v={asset_version("responsive-video.js")}" defer></script>'
+        f'<script src="/assets/site.js?v={asset_version("site.js")}" defer></script>'
+        f'<script type="application/ld+json">{schema}</script></head>'
+        f'<body><a class="skip" href="#main">跳至內容</a>{mm.geo_banner_markup()}'
+        f'<header class="site-header"><a class="brand" href="/" aria-label="活力得®首頁"><img src="/assets/huolide-36751031.png" alt="活力得®註冊圖形商標">'
+        f'<span>活力得<sup>®</sup><small>HUOLIDE · ANIMAL NUTRITION</small></span></a><nav aria-label="主要導覽">{nav}</nav>'
+        f'{lang_switch(rel, "zh-Hant")}<a class="header-action" href="/#value">每投 1 元試算 ↗</a></header>'
+        f'<main id="main">{body}</main>'
+        f'<footer><div class="footer-top"><div class="footer-brand"><img src="/assets/huolide-36751031.png" alt="活力得®圖形商標">'
+        f'<div><strong>活力得<sup>®</sup></strong><p>重組蛋白酶與活性游離硅的單一複合功能材料</p></div></div>'
+        f'<div class="footer-links"><a href="/technology.html">材料技術</a><a href="/lipase.html">重組脂肪酶</a>'
+        f'<a href="/products/">六條產品線</a><a href="/stories.html">影音故事</a>'
+        f'<a href="{VIDEO}/" rel="noopener">中國內地專屬站 ↗</a><a href="{SITE}/zh-cn/{rel}" lang="zh-Hans">简体中文</a></div></div>'
+        f'<div class="footer-bottom"><span>活力得® 註冊商標 · 第 36751031 號</span><span>獸醫師 · 飼料配方師 · 農場經營者</span></div></footer></body></html>'
+    )
     out = ROOT / (path or "index.html")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     PAGE_META[rel] = {"key": body_key(html), "path": str(out.relative_to(ROOT))}
+    # Keep /zh-cn/ simplified portal (12 pages, matching HEAD count; never delete zh-cn/)
+    simplified_url = f"{SITE}/zh-cn/{rel}"
     simplified = TO_SIMPLIFIED.convert(html)
-    simplified = simplified.replace('lang="zh-Hant"', 'lang="zh-Hans"', 1)
+    simplified = simplified.replace('lang="zh-Hant-TW"', 'lang="zh-Hans"', 1)
     simplified = simplified.replace(f'<link rel="canonical" href="{canonical}">', f'<link rel="canonical" href="{simplified_url}">', 1)
     simplified = simplified.replace(f'<meta property="og:url" content="{canonical}">', f'<meta property="og:url" content="{simplified_url}">', 1)
     simplified = simplified.replace('content="zh_TW"', 'content="zh_CN"', 1)
     simplified = simplified.replace(f'"url": "{canonical}"', f'"url": "{simplified_url}"', 1)
     simplified = simplified.replace(f'"item": "{canonical}"', f'"item": "{simplified_url}"', 1)
-    simplified = simplified.replace(f'<a href="{simplified_url}" lang="zh-Hans">简体中文</a>', f'<a href="{canonical}" lang="zh-Hant">繁體中文</a>')
-    simplified = simplified.replace(lang_switch(rel, "zh-Hant").replace("繁", "繁"), lang_switch(rel, "zh-Hans"))
+    simplified = simplified.replace(f'<a href="{simplified_url}" lang="zh-Hans">简体中文</a>', f'<a href="{canonical}" lang="zh-Hant-TW">繁體中文</a>')
+    simplified = simplified.replace(lang_switch(rel, "zh-Hant"), lang_switch(rel, "zh-Hans"))
     simplified = re.sub(r'href="/(?!assets/|zh-cn/|en/)', 'href="/zh-cn/', simplified)
     simplified_out = ROOT / "zh-cn" / (path or "index.html")
     simplified_out.parent.mkdir(parents=True, exist_ok=True)
@@ -467,15 +504,35 @@ def slug_to_number(slug: str) -> int:
 
 
 def build() -> None:
+    today = date.today().isoformat()
+    mm.write_vtt_files(ROOT, data.PRODUCTS)
     product_cards = "".join(product_card(product) for product in data.PRODUCTS)
-    stats = "".join(
-        f'<a href="/products/{slug}.html"><span>{escape(PRODUCT_STORIES[slug]["metric"])}</span><strong>{escape(PRODUCT_STORIES[slug]["value"])}</strong></a>'
-        for slug in ("junzaiwang", "zhangbiaowang", "zujinwang", "baomiaowang")
+    home_video_schema = [{
+        "@type": "VideoObject",
+        "name": "活力得® 品牌主影片｜同樣的料，為什麼隔壁欄賺更多？",
+        "description": "重組蛋白酶（Ser-His-Asp）與活性游離單體硅複合功能材料，9 項發明專利（另追加 2 件）、150 萬頭隻田間使用紀錄。",
+        "thumbnailUrl": f"{SITE}/assets/scenes/brand.webp",
+        "uploadDate": today,
+        "duration": "PT60S",
+        "contentUrl": full_src(BRAND_OBJ, True),
+        "embedUrl": f"{VIDEO}/v/brand-v05/",
+        "hasPart": [
+            {"@type": "Clip", "name": "前 3 秒現場對照提問", "startOffset": 0, "endOffset": 15, "url": f"{SITE}/#top"},
+            {"@type": "Clip", "name": "四大技術護城河與現金回報", "startOffset": 15, "endOffset": 60, "url": f"{SITE}/#moat"},
+        ],
+    }]
+    home = (
+        f'{mm.hero_single_lcp(BRAND_OBJ, MEDIA, VIDEO)}'
+        f'{mm.role_switcher_section()}'
+        f'{mm.moat_comparison_section()}'
+        f'<section class="section-products wrap"><div class="section-head inline"><div><p class="kicker">六條產品線 / 對應六類現場問題</p><h2>看現場問題，<br>找能改變的指標。</h2></div><a class="text-link" href="/products/">依物種瀏覽 ↗</a></div><div class="product-grid">{product_cards}</div><p class="additional-species"><a class="text-link" href="/products/ruminants.html">牛羊與反芻應用 ↗</a></p></section>'
+        f'{mm.species_video_hub(data.PRODUCTS, MEDIA, VIDEO, card_poster)}'
+        f'{mm.interactive_return_calculator()}'
+        f'{mm.consultant_form_section()}'
     )
-    home = f'''{hero_carousel()}<section class="section-products wrap"><div class="section-head inline"><div><p class="kicker">六條產品線 / 對應六類現場問題</p><h2>看現場問題，<br>找能改變的指標。</h2></div><a class="text-link" href="/products/">依物種瀏覽 ↗</a></div><div class="product-grid">{product_cards}</div><p class="additional-species"><a class="text-link" href="/products/ruminants.html">牛羊與反芻應用 ↗</a></p></section><section class="tech-feature"><div class="wrap"><div><p class="kicker">材料技術</p><h2>蛋白質利用 ×<br>結構營養。</h2><p>重組蛋白酶與活性游離硅，連接飼料利用與骨、蹄、殼的結構支持。</p><a class="button outline" href="/technology.html">看技術與製程 ↗</a> <a class="button outline" href="/lipase.html">枯草菌源重組脂肪酶 ↗</a></div>{hero_video('sci-v03-r2', '游離硅與結構營養', VIDEO+'/tech/')}</div></section>{value_story()}'''
-    page("", "活力得®｜重組蛋白酶與游離硅飼料添加劑・產品數據與投入回報", "活力得®動物營養材料：從生產指標、六條產品線與影片，了解母豬、蛋雞、育肥豬、肉雞、魚蝦的生產指標與經營價值。", home)
+    page("", "活力得®｜分子工程 × 現金回報｜重組蛋白酶與游離硅動物營養材料", "活力得®動物營養材料：重組蛋白酶與活性游離單體硅，10 秒看懂分子工藝與每投 1 元現金回報，提供三角色視角與互動試算。", home, extra_graph=home_video_schema)
 
-    tech = f'''<section class="inner-hero cinematic"><div><p class="kicker">材料技術 / 製程 / 品質</p><h1>蛋白質利用，<br><em>連接結構營養。</em></h1><p>活力得®以重組 C 系絲氨酸蛋白酶與游離硅相關組分，構成單一複合功能材料。獸醫師看組織，配方師看日糧，農場主看可售產出與投入。</p></div>{hero_video('sci-v02', '連續流反應器與製程', VIDEO+'/tech/')}</section><section class="tech-panes wrap"><article>{pane_video('triad', 'Ser-His-Asp 三聯體蛋白酶：蛋白複合體組裝')}<span>PROTEASE / 蛋白質利用</span><h2>重組蛋白酶</h2><p>絲氨酸蛋白酶以 Ser–His–Asp 催化三聯體參與蛋白水解，對應小肽與胺基酸供給。</p></article><article>{pane_video('silicon', '有機游離單體硅：螺旋骨架組裝')}<span>SILICON / 結構營養</span><h2>活性游離硅</h2><p>游離硅相關組分連接膠原基質、骨礦化與殼部結構，與蛋白利用放在同一材料軸心。</p></article></section><section class="tech-cta wrap"><p class="kicker">雙酶協同 / 重組脂肪酶</p><h2>枯草菌源重組脂肪酶 × 重組蛋白酶，雙酶協同 1+1≫2。</h2><a class="button solid" href="/lipase.html">看各物種的應用與效益 ↗</a></section><section class="section-videos wrap"><div class="section-head inline"><div><p class="kicker">技術影音</p><h2>把製程和作用路徑看清楚。</h2></div></div><div class="video-grid">{video_card('sci-v02','sci-v02','同一台反應器，為什麼每一批都一樣？')}{video_card('sci-v03-r2','sci-v03-r2','硅不是加了就有用')}{''.join(video_card(s, s, t) for s, t, _, _ in SCI_NEW if s not in SCI_PRODUCT)}</div></section>'''
+    tech = f'''<section class="inner-hero cinematic"><div><p class="kicker">材料技術 / 製程 / 品質</p><h1>蛋白質利用，<br><em>連接結構營養。</em></h1><p>活力得®以重組 C 系絲氨酸蛋白酶與游離硅相關組分，構成單一複合功能材料。獸醫師看組織，配方師看日糧，農場主看可售產出與投入。</p></div>{hero_video('sci-v02', '連續流反應器與製程', VIDEO+'/tech/')}</section>{mm.moat_comparison_section()}<section class="tech-panes wrap"><article>{pane_video('triad', 'Ser-His-Asp 三聯體蛋白酶：蛋白複合體組裝')}<span>PROTEASE / 蛋白質利用</span><h2>重組蛋白酶</h2><p>絲氨酸蛋白酶以 Ser–His–Asp 催化三聯體參與蛋白水解，對應小肽與胺基酸供給。</p></article><article>{pane_video('silicon', '有機游離單體硅：螺旋骨架組裝')}<span>SILICON / 結構營養</span><h2>活性游離硅</h2><p>游離硅相關組分連接膠原基質、骨礦化與殼部結構，與蛋白利用放在同一材料軸心。</p></article></section><section class="tech-cta wrap"><p class="kicker">雙酶協同 / 重組脂肪酶</p><h2>枯草菌源重組脂肪酶 × 重組蛋白酶，雙酶協同 1+1≫2。</h2><a class="button solid" href="/lipase.html">看各物種的應用與效益 ↗</a></section><section class="section-videos wrap"><div class="section-head inline"><div><p class="kicker">技術影音</p><h2>把製程和作用路徑看清楚。</h2></div></div><div class="video-grid">{video_card('sci-v02','sci-v02','同一台反應器，為什麼每一批都一樣？')}{video_card('sci-v03-r2','sci-v03-r2','硅不是加了就有用')}{''.join(video_card(s, s, t) for s, t, _, _ in SCI_NEW if s not in SCI_PRODUCT)}</div></section>'''
     page("technology.html", "活力得®核心技術｜重組蛋白酶與游離硅複合材料", "閱讀活力得®重組 C 系絲氨酸蛋白酶、游離硅材料與連續流製程，並觀看已發布技術影片。", tech)
 
     # 重組脂肪酶頁（2026-12-01）；口徑 SSOT＝ops/dmweb/src/brief_07_lipase_newmaterial.md
@@ -506,8 +563,10 @@ def build() -> None:
         sci_block = (f'<section class="section-videos wrap"><div class="section-head inline"><div><p class="kicker">{escape(name)} / 科普影片 · {len(sci_rows)} 支</p>'
                      f'<h2>一支 30 秒，<br>看懂作用機轉。</h2></div><a class="text-link" href="{VIDEO}/p/{slug}/">在影音館看全部 ↗</a></div>'
                      f'<div class="video-grid">{sci_cards}</div></section>') if sci_rows else ""
-        body = f'''<section class="inner-hero product-hero cinematic"><div><p class="kicker">{escape(audience)} / 活力得®產品線</p><h1>{escape(name)}<em>{escape(story['hook'])}</em></h1><p>看同一批的採食、增重、可售規格與投入；從獸醫評估到配方調整，找到真正留下利潤的環節。</p><div class="hero-actions"><a class="button solid" href="#numbers">看核心數據 ↘</a><a class="button outline" href="#field">看生產指標 ↘</a></div></div>{hero_video(first,name+'產品影片',VIDEO+'/v/'+videos[0][0]+'/')}</section><section class="number-story wrap" id="numbers"><div class="number-big"><p class="kicker">場域數字 / {escape(name)}</p><strong>{escape(story['value'])}</strong><span>{escape(story['unit'])} · {escape(story['metric'])}</span><p>{escape(story['basis'])}</p></div><div class="number-side"><h2>數字背後，<br>是可重算的生產帳。</h2>{side_stats}</div></section><section class="audience-section wrap"><div class="section-head"><p class="kicker">從三個專業視角閱讀</p><h2>同一批數據，<br>對應三種決策。</h2></div><div class="audience-grid"><article>{pane_img('rt_vet_' + slug, ROLE_IMG[slug][0], ('rt_vet_' + slug, 'rt_formulator', 'rt_farmer_' + slug))}<span>VET / 獸醫師</span><p>{escape(story['vet'])}</p></article><article>{pane_img('rt_formulator', '配方師在飼料廠辦公室電腦前調整配方', ('rt_vet_' + slug, 'rt_formulator', 'rt_farmer_' + slug))}<span>FORMULATION / 配方師</span><p>{escape(story['formulator'])}</p></article><article>{pane_img('rt_farmer_' + slug, ROLE_IMG[slug][1], ('rt_vet_' + slug, 'rt_formulator', 'rt_farmer_' + slug))}<span>FARM / 農場主</span><p>{escape(story['farmer'])}</p></article></div></section><section class="field-section wrap" id="field"><div><p class="kicker">田間紀錄 / 比較口徑</p><h2>把優勢寫進<br>同批次紀錄。</h2></div><div class="field-grid">{focus}</div></section><section class="section-videos wrap"><div class="section-head inline"><div><p class="kicker">{escape(name)} / 已發布影音</p><h2>看現場問題，<br>再看材料解法。</h2></div><a class="text-link" href="{VIDEO}/p/{slug}/">完整產品影音頁 ↗</a></div><div class="video-grid">{cards}</div></section>{sci_block}'''
-        page(f"products/{slug}.html", f"{name}｜{audience}生產數據與投入回報｜活力得®", f"{name}對應{audience}。閱讀{story['metric']}、場域比較口徑、獸醫與配方視角，觀看已發布影片與經營價值。", body, f"{SITE}/assets/scenes/p{slug_to_number(slug)}.webp")
+        dossier_html = mm.product_four_part_blocks(slug, name, SCI_MEDIA, MEDIA, VIDEO)
+        extra_nodes = mm.product_extra_schema(slug, name, audience, f"{SITE}/products/{slug}.html", MEDIA, videos, today)
+        body = f'''<section class="inner-hero product-hero cinematic"><div><p class="kicker">{escape(audience)} / 活力得®產品線</p><h1>{escape(name)}<em>{escape(story['hook'])}</em></h1><p>看同一批的採食、增重、可售規格與投入；從獸醫評估到配方調整，找到真正留下利潤的環節。</p><div class="hero-actions"><a class="button solid" href="#dossier">看試驗對照表 ↘</a><a class="button outline" href="#faq">看實務 FAQ ↘</a></div></div>{hero_video(first,name+'產品影片',VIDEO+'/v/'+videos[0][0]+'/')}</section><section class="number-story wrap" id="numbers"><div class="number-big"><p class="kicker">場域數字 / {escape(name)}</p><strong>{escape(story['value'])}</strong><span>{escape(story['unit'])} · {escape(story['metric'])}</span><p>{escape(story['basis'])}</p></div><div class="number-side"><h2>數字背後，<br>是可重算的生產帳。</h2>{side_stats}</div></section>{dossier_html}<section class="audience-section wrap"><div class="section-head"><p class="kicker">從三個專業視角閱讀</p><h2>同一批數據，<br>對應三種決策。</h2></div><div class="audience-grid"><article>{pane_img('rt_vet_' + slug, ROLE_IMG[slug][0], ('rt_vet_' + slug, 'rt_formulator', 'rt_farmer_' + slug))}<span>VET / 獸醫師</span><p>{escape(story['vet'])}</p></article><article>{pane_img('rt_formulator', '配方師在飼料廠辦公室電腦前調整配方', ('rt_vet_' + slug, 'rt_formulator', 'rt_farmer_' + slug))}<span>FORMULATION / 配方師</span><p>{escape(story['formulator'])}</p></article><article>{pane_img('rt_farmer_' + slug, ROLE_IMG[slug][1], ('rt_vet_' + slug, 'rt_formulator', 'rt_farmer_' + slug))}<span>FARM / 農場主</span><p>{escape(story['farmer'])}</p></article></div></section><section class="field-section wrap" id="field"><div><p class="kicker">田間紀錄 / 比較口徑</p><h2>把優勢寫進<br>同批次紀錄。</h2></div><div class="field-grid">{focus}</div></section><section class="section-videos wrap"><div class="section-head inline"><div><p class="kicker">{escape(name)} / 已發布影音</p><h2>看現場問題，<br>再看材料解法。</h2></div><a class="text-link" href="{VIDEO}/p/{slug}/">完整產品影音頁 ↗</a></div><div class="video-grid">{cards}</div></section>{sci_block}'''
+        page(f"products/{slug}.html", f"{name}｜{audience}生產數據與投入回報｜活力得®", f"{name}對應{audience}。閱讀{story['metric']}、場域比較口徑、標準化試驗對照表與實務問答。", body, f"{SITE}/assets/scenes/p{slug_to_number(slug)}.webp", extra_graph=extra_nodes)
 
     featured = [data.PRODUCTS[0][5][0], data.PRODUCTS[1][5][0], data.PRODUCTS[3][5][1], data.PRODUCTS[4][5][2], data.PRODUCTS[5][5][0]]
     stories = f'''<section class="inner-title wrap"><p class="kicker">活力得® / 影音故事</p><h1>每個數字背後，<em>都有一個現場問題。</em></h1><p>從產房、蛋雞舍、育肥場到養殖池，影片以生產問題連接技術與產品。完整版與分段重點都在影音館。</p><a class="button solid" href="{VIDEO}/">進入影音館 ↗</a></section><section class="section-videos wrap"><div class="video-grid">{''.join(video_card(*video) for video in featured)}</div></section>'''
@@ -522,7 +581,6 @@ def build() -> None:
     import build_en
     en_routes = build_en.build(sys.modules[__name__])
     all_routes = routes + [f"zh-cn/{route}" for route in routes] + en_routes
-    today = date.today().isoformat()
     dates = load_sitemap_dates()
     for route in routes:
         meta = PAGE_META.get(route.removesuffix("index.html"), {})
@@ -539,24 +597,20 @@ def build() -> None:
 
     def lastmod(route: str) -> str:
         base = route[len("zh-cn/"):] if route.startswith("zh-cn/") else route
-        if route.startswith("en/"):   # 英文頁 2026-12-04 上線；之後跟隨中文原頁的內容日期
+        if route.startswith("en/"):
             return max(dates.get(route[3:], {}).get("date", today), build_en.LAUNCH)
         return dates.get(base, {}).get("date", today)
 
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{route}</loc><lastmod>{lastmod(route)}</lastmod></url>\n" for route in all_routes) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    mm.write_video_sitemap(ROOT, data.PRODUCTS, BRAND_OBJ, today)
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/video-sitemap.xml\n", encoding="utf-8")
     media_sources = {"source_site": VIDEO + "/", "public_r2_base": MEDIA + "/",
                      "brand": {"watch_page": VIDEO + "/v/brand-v05/", "video": full_src(BRAND_OBJ, True), "preview": f"{MEDIA}/{BRAND_OBJ.removesuffix('-h')}-hero-h.mp4"},
                      "products": [{"slug": slug, "name": name, "source_page": f"{VIDEO}/p/{slug}/",
                                    "videos": [{"watch_page": f"{VIDEO}/v/{video_slug}/", "r2_video": full_src(object_name), "preview": f"{MEDIA}/{object_name}-hero-h.mp4", "poster": f"{VIDEO}/assets/t/{object_name}.jpg", "topic": title}
                                               for video_slug, object_name, title in videos]}
                                   for slug, name, _, _, _, videos in data.PRODUCTS]}
-    home_html = (ROOT / "index.html").read_text(encoding="utf-8")
-    playlist_match = re.search(r'<script type="application/json" id="hero-playlist">(.*?)</script>', home_html, re.S)
-    if not playlist_match:
-        raise ValueError("Homepage hero playlist missing")
-    media_sources["hero_carousel"] = json.loads(playlist_match.group(1))
     (ROOT / "media-sources.json").write_text(json.dumps(media_sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     verify_unique_visible_images(all_routes)
     print(f"BUILD OK pages={len(all_routes)} legacy_redirects={len(data.OLD_ROUTES)} sitemap_urls={len(all_routes)} logo=huolide-36751031.png")
