@@ -425,7 +425,7 @@ def page(path: str, title: str, description: str, body: str, image: str | None =
         f'<meta property="og:url" content="{canonical}"><meta property="og:image" content="{og_image}"><meta property="og:image:width" content="1200">'
         f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="活力得®動物營養材料"><meta name="twitter:card" content="summary_large_image">'
         f'<link rel="icon" type="image/png" href="/assets/huolide-36751031.png"><link rel="apple-touch-icon" href="/assets/huolide-36751031.png">'
-        f'<link rel="stylesheet" href="/assets/site.css?v={asset_version("site.css")}">'
+        f'<link rel="stylesheet" href="/assets/site.css?v={asset_version("site.css")}"><script src="/assets/protect.js?v={asset_version("protect.js")}"></script>'
         f'{mm.SPECULATION_RULES}'
         f'<script src="/assets/responsive-video.js?v={asset_version("responsive-video.js")}" defer></script>'
         f'<script src="/assets/site.js?v={asset_version("site.js")}" defer></script>'

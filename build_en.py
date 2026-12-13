@@ -84,7 +84,7 @@ def build(bs) -> list[str]:
                 f'<meta property="og:url" content="{en}"><meta property="og:image" content="{og_image}"><meta property="og:image:width" content="1200">'
                 f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="Huolide® animal nutrition materials">'
                 f'<meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/assets/huolide-36751031.png">'
-                f'<link rel="apple-touch-icon" href="/assets/huolide-36751031.png"><link rel="stylesheet" href="/assets/site.css?v={bs.asset_version("site.css")}">'
+                f'<link rel="apple-touch-icon" href="/assets/huolide-36751031.png"><link rel="stylesheet" href="/assets/site.css?v={bs.asset_version("site.css")}"><script src="/assets/protect.js?v={bs.asset_version("protect.js")}"></script>'
                 f'{bs.mm.SPECULATION_RULES}'
                 f'<script src="/assets/responsive-video.js?v={bs.asset_version('responsive-video.js')}" defer></script>'
                 f'<script src="/assets/site.js?v={bs.asset_version("site.js")}" defer></script><script type="application/ld+json">{schema}</script></head>'
