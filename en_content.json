@@ -294,7 +294,7 @@
   ],
   "mech": [
    [
-    "01 Emulsification Pathway",
+    "01 Cutting Fats Apart",
     "Recombinant lipase breaks down fats into absorbable small molecules in the intestinal aqueous phase, self-assembling into tiny mixed micelles. This allows fats that would otherwise be excreted intact to penetrate the intestinal wall."
    ],
    [
@@ -311,7 +311,7 @@
     "Finishing Pig",
     "Why do pigs save feed when oil is added?",
     "Standard complete feeds contain only 3.5–4% crude fat. Adding more leads to poor digestion, excretion in feces, and potential diarrhea.",
-    "Recombinant lipase emulsifies fats into micelles, enabling full digestion even at 7% crude fat. Excess energy is directly converted into muscle growth; the protease system mitigates stress.",
+    "Recombinant lipase hydrolyzes fats into fatty acids that assemble into micelles, enabling full digestion even at 7% crude fat. Excess energy is directly converted into muscle growth; the protease system mitigates stress.",
     "Field trial: Crude fat increased from 3.5–4% to 7%; FCR approx. 1.9.",
     "/products/zhangbiaowang.html"
    ],
@@ -327,7 +327,7 @@
     "Weaned Piglet",
     "Who failed to digest the oil in day-3 post-weaning greasy stools?",
     "Piglets have insufficient bile salt secretion, leading to undigested fat excretion and fatty diarrhea that weakens the entire pen.",
-    "Lipase compensates for the piglet's lack of emulsification capacity, ensuring fats are broken down and absorbed in the small intestine.",
+    "Lipase makes up for the piglet's limited fat digestion, ensuring fats are broken down and absorbed in the small intestine.",
     "Reduces diarrhea and lag growth, resulting in more uniform weaning weights across the pen.",
     "/products/junzaiwang.html"
    ],
@@ -351,7 +351,7 @@
     "Whiteleg Shrimp",
     "Shrimp have no gallbladder; how do they digest oil?",
     "Shrimp lack bile acids. Fish oil is expensive, and switching to vegetable oils often causes hepatopancreas whitening and atrophy.",
-    "Lipase compensates for the shrimp's lack of emulsification capacity, making vegetable oils usable; the protease system accelerates lipid transport in the hepatopancreas.",
+    "Lipase hydrolyzes vegetable oils into fatty acids directly, making vegetable oils usable; the protease system accelerates lipid transport in the hepatopancreas.",
     "Partial replacement of fish oil with vegetable oil results in fuller hepatopancreas and higher survival rates.",
     "/products/baomiaowang.html"
    ],
@@ -504,7 +504,7 @@
    "sci-v20",
    "Why is half the oil in feed excreted?",
    [
-    "Lipid emulsification · Micelle boats",
+    "Cutting fats apart · Micelle boats",
     "Dual enzyme synergy · Absorption efficiency increased 3–5 times"
    ]
   ],
