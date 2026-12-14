@@ -296,13 +296,14 @@ SCI_NEW = [
     ("sci-v31", "三文魚的肉，為什麼紅得不均勻？", "獸醫營養", ["天然色素包進超微膠粒", "魚肉紅度更均勻"]),
     ("sci-v33", "蝦吃一顆料要兩小時，營養為什麼先溶掉了？", "獸醫營養", ["泡水幾個小時依然成形", "營養留在料裡"]),
     ("sci-v32", "羅非魚肚子裡的油，是誰多餵的？", "獸醫營養", ["少餵油 多長肉", "腹脂率下降"]),
+    ("sci-v34", "脂肪酶和乳化剂，差在打散还是剪开？", "兽医营养", ["水解甘油三酯酯键 · 微胶粒吸收", "打散油滴 vs 剪开油脂"]),
 ]
 # 科普片歸產品線（總監 2026-11-22：新片別都堆在技術頁；與 v.feed-pet site_config.sci_videos.product 同口徑）
 SCI_PRODUCT = {"sci-v10": "zhangbiaowang", "sci-v12": "zujinwang", "sci-v13": "zhangbiaowang", "sci-v16": "zujinwang", "sci-v17": "keliwang", "sci-v18": "keliwang", "sci-v19": "keliwang", "sci-v21": "junzaiwang", "sci-v22": "baomiaowang", "sci-v24": "baomiaowang", "sci-v23": "zujinwang", "sci-v25": "zhangbiaowang", "sci-v26": "keliwang", "sci-v30": "baomiaowang", "sci-v28": "baomiaowang", "sci-v29": "baomiaowang", "sci-v31": "baomiaowang", "sci-v33": "baomiaowang", "sci-v32": "baomiaowang"}
 SCI_WATCH = {"sci-v01", "sci-v02", "sci-v03-r2", "sci-mech-r2"} | {s[0] for s in SCI_NEW}
 # 2026-11-18 讀音修正後科普片換新音軌:R2 媒體檔不可覆寫,改用新檔名;影音館觀看頁同名(舊網址 301)。
 # 卡片圖仍以原代號命名,這裡只換媒體/觀看頁名稱。
-SCI_MEDIA = {"sci-v32": "sci-v32-r4", "sci-v33": "sci-v33-r6", "sci-v31": "sci-v31-r6", "sci-v29": "sci-v29-r5", "sci-v28": "sci-v28-r4", "sci-v30": "sci-v30-r2", "sci-v27": "sci-v27", "sci-v26": "sci-v26", "sci-v25": "sci-v25-r2", "sci-v23": "sci-v23-r3", "sci-v24": "sci-v24-r2", "sci-v22": "sci-v22-r3", "sci-v21": "sci-v21-r4", "sci-v20": "sci-v20-r2", "sci-v19": "sci-v19-r3", "sci-v18": "sci-v18-r2", "sci-v17": "sci-v17-r3", "sci-v16": "sci-v16", "sci-v13": "sci-v13-r2", "sci-v12": "sci-v12-r3", "sci-v11": "sci-v11-r5", "sci-v10": "sci-v10-r4", "sci-v09": "sci-v09", "sci-v01": "sci-v01-r3", "sci-v02": "sci-v02-r3", "sci-v03-r2": "sci-v03-r4", "sci-mech-r2": "sci-mech-r3",
+SCI_MEDIA = {"sci-v34": "sci-v34", "sci-v32": "sci-v32-r4", "sci-v33": "sci-v33-r6", "sci-v31": "sci-v31-r6", "sci-v29": "sci-v29-r5", "sci-v28": "sci-v28-r4", "sci-v30": "sci-v30-r2", "sci-v27": "sci-v27", "sci-v26": "sci-v26", "sci-v25": "sci-v25-r2", "sci-v23": "sci-v23-r3", "sci-v24": "sci-v24-r2", "sci-v22": "sci-v22-r3", "sci-v21": "sci-v21-r4", "sci-v20": "sci-v20-r2", "sci-v19": "sci-v19-r3", "sci-v18": "sci-v18-r2", "sci-v17": "sci-v17-r3", "sci-v16": "sci-v16", "sci-v13": "sci-v13-r2", "sci-v12": "sci-v12-r3", "sci-v11": "sci-v11-r5", "sci-v10": "sci-v10-r4", "sci-v09": "sci-v09", "sci-v01": "sci-v01-r3", "sci-v02": "sci-v02-r3", "sci-v03-r2": "sci-v03-r4", "sci-mech-r2": "sci-mech-r3",
              "sci-v04": "sci-v04-r3", "sci-v05": "sci-v05-r5", "sci-v06": "sci-v06-r3", "sci-v07": "sci-v07-r3", "sci-v08-r2": "sci-v08-r4"}
 SCI_REV = {v: k for k, v in SCI_MEDIA.items()}
 BRAND_OBJ = "brand-v05-v10-h"
