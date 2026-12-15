@@ -37,6 +37,19 @@
 | `exec-5cf6beec-0d69-4648-a627-0ca0f101c805.png` | 雞胸肉與雞隻比例失真 |
 | `exec-9e7ac513-8224-412d-af17-27104ecb34bf.png` | 豬舍過度乾淨，強弱仔體型差異失真 |
 
+### 2026-12-16（WEB-I1 全面汰換）
+
+以下六張舊圖已移至 `D:\LLM\_archive\richtrong-image-rejects-20261216`，並以訂閱制 GPT Image 2.5 重新生成替換（來源標記 `origin=generated`，見 `assets/cards/provenance.json`）：
+
+| 原資產路徑 | 汰換原因 |
+| --- | --- |
+| `assets/cards/sci-v10.webp` | 3D 積木條形圖配簡體烘焙字與懸浮粉紅球，缺乏原料廠專業感 |
+| `assets/cards/sci-v11.webp` | 黑底發光藍彩 3D 分子球，屬脫離現場的科技套路 |
+| `assets/cards/sci-v12.webp` | 黑底發光黃彩 3D 分子球，屬脫離現場的科技套路 |
+| `assets/cards/sci-v17.webp` | 白桌面破蛋殼配金屬打蛋器，像廚房料理照而非蛋雞品管現場 |
+| `assets/cards/sci-v20.webp` | 家用不鏽鋼茶壺倒油進燒杯，不符源頭原料廠專業形象 |
+| `assets/img/rt_formulator.webp` | 豬舍內直接擺放電腦桌與小紙袋，場景拼接不自然 |
+
 ## 網站使用方式
 
 `build_site.py` 的 `poster_style()` 對照 R2 影片物件名稱選首頁輪播場景圖；`video_card()` 用每支影片獨立的 `assets/cards/{video_slug}.webp`。所有新圖以 WebP 儲存於本 repo，隨 GitHub Pages 版本發佈。生成來源清單僅供素材追溯，不放入公開頁面的視覺文案。更換圖時同步更新 JSON 清單、此規則及 PG RAG 索引。

@@ -1,0 +1,50 @@
+{
+  "sci-v10.webp": {
+    "origin": "generated",
+    "tool": "GPT Image 2.5 (Codex subscription)",
+    "sha256": "a27d8f7b8cafb4d7551a9c097f11494d2d9209157d7f79f019178686ac7211f3",
+    "archived_old": "D:\\LLM\\_archive\\richtrong-image-rejects-20261216\\assets\\cards\\sci-v10.webp",
+    "reason": "替換3D積木條形圖＋簡體烘焙字為寫實育肥豬舍採食現場",
+    "updated": "2026-12-16"
+  },
+  "sci-v11.webp": {
+    "origin": "generated",
+    "tool": "GPT Image 2.5 (Codex subscription)",
+    "sha256": "779a60e487dc3572059d6796a729c98e06b38afa55873c93a9dcee28d3aac289",
+    "archived_old": "D:\\LLM\\_archive\\richtrong-image-rejects-20261216\\assets\\cards\\sci-v11.webp",
+    "reason": "替換黑底發光藍彩3D分子球為工業品管檯矽酸原液與不鏽鋼反應槽",
+    "updated": "2026-12-16"
+  },
+  "sci-v12.webp": {
+    "origin": "generated",
+    "tool": "GPT Image 2.5 (Codex subscription)",
+    "sha256": "a094a33546a3d5c83d54e207015e08ce25c1c0285cb4c6d0c79b91157c3ac6a4",
+    "archived_old": "D:\\LLM\\_archive\\richtrong-image-rejects-20261216\\assets\\cards\\sci-v12.webp",
+    "reason": "替換黑底發光黃彩3D分子球為白羽肉雞舍自然採食寫實現場",
+    "updated": "2026-12-16"
+  },
+  "sci-v17.webp": {
+    "origin": "generated",
+    "tool": "GPT Image 2.5 (Codex subscription)",
+    "sha256": "9595c898c75e84236bc66046594d313984173a36def22cefe74b3841c2e8ca63",
+    "archived_old": "D:\\LLM\\_archive\\richtrong-image-rejects-20261216\\assets\\cards\\sci-v17.webp",
+    "reason": "替換廚房破蛋殼＋打蛋器為蛋雞場集蛋品檢手部實景",
+    "updated": "2026-12-16"
+  },
+  "sci-v20.webp": {
+    "origin": "generated",
+    "tool": "GPT Image 2.5 (Codex subscription)",
+    "sha256": "ba9f1fa107b70250f966c862d5e5d3e67ca046164231f4a1fcc07c5bdfed1b2c",
+    "archived_old": "D:\\LLM\\_archive\\richtrong-image-rejects-20261216\\assets\\cards\\sci-v20.webp",
+    "reason": "替換家用不鏽鋼茶壺倒油為飼料廠工業量杯與油脂品管檯",
+    "updated": "2026-12-16"
+  },
+  "rt_formulator.webp": {
+    "origin": "generated",
+    "tool": "GPT Image 2.5 (Codex subscription)",
+    "sha256": "62204dcf134b191066138c4466b9142ac82f00a4be52333131b7c300fbbb3f2a",
+    "archived_old": "D:\\LLM\\_archive\\richtrong-image-rejects-20261216\\assets\\img\\rt_formulator.webp",
+    "reason": "替換豬舍內擺電腦桌不自然拼貼為飼料廠配方室背影與25kg素面牛皮紙原料袋",
+    "updated": "2026-12-16"
+  }
+}
