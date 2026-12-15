@@ -104,7 +104,7 @@ PRODUCT_STORIES = {
         "value": "+12–15%", "unit": "厚度", "metric": "蛋殼厚度的比較值",
         "basis": "蛋雞蛋殼對照；厚度、破損率與產蛋率分開記錄。",
         "source": "2026 活力得家禽線簡報 D5・第 6–7 頁",
-        "secondary": [("3% → 1.5%", "破損率"), ("+2.8%", "產蛋率")],
+        "secondary": [("8.42% → 3.96%", "破損率"), ("+2.8%", "產蛋率")],
         "vet": "查看產蛋後期骨骼與蛋殼結構，區分營養壓力和管理因素。",
         "formulator": "把蛋白利用、鈣磷與游離硅結構路徑放在同一日糧框架檢視。",
         "farmer": "按商品蛋分級、破損與高峰期日數核算可售蛋量。",
@@ -369,7 +369,7 @@ def hero_carousel() -> str:
 
 
 def value_story() -> str:
-    return '''<section class="value-section" id="value"><div class="wrap"><div class="value-intro"><p class="kicker">經營價值 / 年度可售增量</p><h2>看可售量、料效與規格，<br>就看見利潤空間。</h2><p>從同批次的產出與飼料投入，找出每個生產階段最值得改善的數字。</p></div><div class="value-grid"><a href="/products/keliwang.html"><span>商品蛋 / 可售量</span><strong>3% → 1.5%</strong><p>破損率變化，直接影響可售蛋數。</p></a><a href="/products/zujinwang.html"><span>肉雞 / 可售部位</span><strong>+15.24%</strong><p>比較同品系及出欄規格，按可售胸肉重量記錄。</p></a><a href="/products/baomiaowang.html"><span>水產 / 苗期育成</span><strong>60% → 80%</strong><p>按同物種、同苗期與同密度，比較放苗量與可售尾數。</p></a></div></div></section>'''
+    return '''<section class="value-section" id="value"><div class="wrap"><div class="value-intro"><p class="kicker">經營價值 / 年度可售增量</p><h2>看可售量、料效與規格，<br>就看見利潤空間。</h2><p>從同批次的產出與飼料投入，找出每個生產階段最值得改善的數字。</p></div><div class="value-grid"><a href="/products/keliwang.html"><span>商品蛋 / 可售量</span><strong>8.42% → 3.96%</strong><p>破損率變化，直接影響可售蛋數。</p></a><a href="/products/zujinwang.html"><span>肉雞 / 可售部位</span><strong>+15.24%</strong><p>比較同品系及出欄規格，按可售胸肉重量記錄。</p></a><a href="/products/baomiaowang.html"><span>水產 / 苗期育成</span><strong>60% → 80%</strong><p>按同物種、同苗期與同密度，比較放苗量與可售尾數。</p></a></div></div></section>'''
 
 
 # 2026-12-04 英文核心頁（總監：預設語言＝繁體中文，英文頁只做英文搜尋 SEO；x-default 指繁體）。有英文版的路由才掛 hreflang en
@@ -513,7 +513,7 @@ def build() -> None:
         "name": "活力得® 品牌主影片｜同樣的料，為什麼隔壁欄賺更多？",
         "description": "重組蛋白酶（Ser-His-Asp）與活性游離單體硅複合功能材料，9 項發明專利（另追加 2 件）、150 萬頭隻田間使用紀錄。",
         "thumbnailUrl": f"{SITE}/assets/scenes/brand.webp",
-        "uploadDate": today,
+        "uploadDate": f"{today}T00:00:00+08:00",
         "duration": "PT60S",
         "contentUrl": full_src(BRAND_OBJ, True),
         "embedUrl": f"{VIDEO}/v/brand-v05/",
@@ -613,6 +613,28 @@ def build() -> None:
                                               for video_slug, object_name, title in videos]}
                                   for slug, name, _, _, _, videos in data.PRODUCTS]}
     (ROOT / "media-sources.json").write_text(json.dumps(media_sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # 防下載與防取用層（比照 v.feed-pet.com web/build_site.py）：全站 HTML 的 <video> 補 nodownload + 攔截右鍵/拖曳/複製
+    PROTECT = (
+        '<style id="hld-protect">body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}'
+        'img,video{-webkit-user-drag:none;user-drag:none}input,textarea,select{-webkit-user-select:text;user-select:text}</style>'
+        '<script>(function(){var d=document,s=function(e){e.preventDefault()};'
+        'd.addEventListener("contextmenu",s);d.addEventListener("dragstart",function(e){if(e.target.closest&&e.target.closest("img,video,a"))s(e)});'
+        'd.addEventListener("copy",function(e){var t=e.target;if(!(t&&t.closest&&t.closest("input,textarea")))s(e)});d.addEventListener("cut",s);'
+        'd.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k=="s"||k=="u"))s(e)})})();</script>'
+    )
+    for html_path in ROOT.rglob("*.html"):
+        if "node_modules" in html_path.parts or "docs" in html_path.parts or ".git" in html_path.parts:
+            continue
+        txt = html_path.read_text(encoding="utf-8", errors="replace")
+        txt2 = re.sub(
+            r"<video(?![^>]*controlsList)",
+            '<video controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false"',
+            txt,
+        )
+        if 'id="hld-protect"' not in txt2 and "</head>" in txt2:
+            txt2 = txt2.replace("</head>", PROTECT + "</head>", 1)
+        if txt2 != txt:
+            html_path.write_text(txt2, encoding="utf-8")
     verify_unique_visible_images(all_routes)
     print(f"BUILD OK pages={len(all_routes)} legacy_redirects={len(data.OLD_ROUTES)} sitemap_urls={len(all_routes)} logo=huolide-36751031.png")
 

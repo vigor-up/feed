@@ -35,7 +35,7 @@ ROLE_VIEWS = [
         "eyebrow": "經營視角 · 現金流與損耗挽回",
         "headline": "把流失在破損、弱仔與高料肉比的利潤，留在自己場裡。",
         "cards": [
-            ("蛋殼破損率", "3% → 1.5%", "殼力旺提升蛋殼厚度 +12–15%、產蛋率 +2.8%，減少破殼折價。", "/products/keliwang.html"),
+            ("蛋殼破損率", "8.42% → 3.96%", "殼力旺提升蛋殼厚度 +12–15%、產蛋率 +2.8%，減少破殼折價。", "/products/keliwang.html"),
             ("幼蝦苗期育成", "60% → 80%+", "保苗旺提升幼蝦苗期育成率至 80%+，午仔魚存活提升 +40%。", "/products/baomiaowang.html"),
             ("母豬年產斷奶", "PSY 21–22 → >28", "均仔旺支援離乳重 10kg、斷奶 24–48h 發情，放大每胎可售頭數。", "/products/junzaiwang.html"),
         ],
@@ -136,9 +136,9 @@ PRODUCT_DOSSIER = {
         ],
     },
     "keliwang": {
-        "summary": "蛋雞進入產蛋高峰後期，常見蛋殼變薄、破殼與軟殼蛋比例上升，直接侵蝕每箱可售蛋數。殼力旺結合重組蛋白酶與活性游離單體硅，加強鈣質與蛋殼膜膠原基質結合，於田間紀錄中使蛋殼厚度提升 12–15%、破損率從 3% 降至 1.5%、產蛋率提升 2.8%。",
+        "summary": "蛋雞進入產蛋高峰後期，常見蛋殼變薄、破殼與軟殼蛋比例上升，直接侵蝕每箱可售蛋數。殼力旺結合重組蛋白酶與活性游離單體硅，加強鈣質與蛋殼膜膠原基質結合，於田間紀錄中使蛋殼厚度提升 12–15%、破損率從 8.42% 降至 3.96%、產蛋率提升 2.8%。",
         "table_rows": [
-            ("產蛋高峰至後期蛋雞", "玉米—豆粕—石粉基礎日糧", "蛋殼破損率約 3.0%", "破損率降至 1.5%", "商業蛋雞舍同批次對照"),
+            ("產蛋高峰至後期蛋雞", "玉米—豆粕—石粉基礎日糧", "蛋殼破損率約 8.42%", "破損率降至 3.96%", "商業蛋雞舍同批次對照"),
             ("蛋殼結構厚度", "相同鈣磷比例日糧", "基準蛋殼厚度", "蛋殼厚度 +12–15%", "蛋殼強度與厚度抽測"),
             ("產蛋率表現", "常規產蛋期管理", "產蛋曲線正常衰減", "產蛋率 +2.8%", "六縣市田間使用紀錄"),
         ],
@@ -259,7 +259,7 @@ def hero_single_lcp(brand_obj: str, media_base: str, video_base: str) -> str:
         '</video>'
         '<div class="hero-subtitle-hook" id="hero-hook-caption" aria-live="polite">'
         '<span class="hook-badge">前 3 秒關鍵提問</span>'
-        '<strong id="hero-hook-text">破蛋率從 3% 降到 1.5%，一年多賣多少顆蛋？</strong>'
+        '<strong id="hero-hook-text">破蛋率從 8.42% 降到 3.96%，一年多賣多少顆蛋？</strong>'
         '</div>'
         '</div>'
         '<div class="hero-copy wrap">'
@@ -345,7 +345,7 @@ def interactive_return_calculator() -> str:
         '<div class="value-intro">'
         '<p class="kicker">經營價值 · 年度可售增量</p>'
         '<h2>輸入自家飼養規模，<br>即時算清年度可售增量。</h2>'
-        '<p>依田間基準數據（破損率 3% → 1.5%、胸肉 +15.24%、幼蝦育成 60% → 80%+、育肥料肉比 2.0 目標、母豬 PSY &gt;28）即時換算，一鍵帶入數據預約技術顧問。</p>'
+        '<p>依田間基準數據（破損率 8.42% → 3.96%、胸肉 +15.24%、幼蝦育成 60% → 80%+、育肥料肉比 2.0 目標、母豬 PSY &gt;28）即時換算，一鍵帶入數據預約技術顧問。</p>'
         '</div>'
         '<div class="calc-shell" id="return-calc" data-default-currency="TWD">'
         '<div class="calc-controls">'
@@ -369,7 +369,7 @@ def interactive_return_calculator() -> str:
         '<span id="calc-price-label">當地雞蛋／出欄單價：<strong id="calc-price-val">NT$ 4.2 / 顆</strong></span>'
         '<input id="calc-price" type="range" min="2" max="10" step="0.1" value="4.2">'
         '</label>'
-        '<p class="calc-basis" id="calc-basis">計算依據：殼力旺破損率由 3% 降至 1.5%（挽回 1.5% 破殼蛋），按年產 300 顆蛋估算可售增量。</p>'
+        '<p class="calc-basis" id="calc-basis">計算依據：殼力旺破損率由 8.42% 降至 3.96%（挽回 4.46 個百分點破殼蛋），按年產 300 顆蛋估算可售增量。</p>'
         '</div>'
         '<div class="calc-output" aria-live="polite">'
         '<span class="calc-out-kicker">可售增量估計（年度）</span>'
@@ -531,21 +531,20 @@ def product_extra_schema(slug: str, name: str, audience: str, canonical: str, me
         return []
     first_slug, first_obj, first_title = videos[0]
     nodes = [
+        # 不用 Product：Google 產品摘要要求 offers／review／aggregateRating，而官網禁標價、不可捏造評價
         {
-            "@type": "Product",
+            "@type": "WebPage",
             "name": f"活力得® {name}",
-            "brand": {"@type": "Brand", "name": "活力得®"},
-            "category": f"動物營養飼料添加劑 / {audience}",
             "description": d["summary"],
             "url": canonical,
-            "image": f"{SITE}/assets/cards/{first_slug}.jpg",
+            "publisher": {"@type": "Organization", "name": "活力得®"},
         },
         {
             "@type": "VideoObject",
             "name": f"{name}｜{first_title}",
             "description": d["summary"],
             "thumbnailUrl": f"{SITE}/assets/cards/{first_slug}.jpg",
-            "uploadDate": today,
+            "uploadDate": f"{today}T00:00:00+08:00",
             "duration": "PT45S",
             "contentUrl": f"{media_base}/{first_obj}-h.mp4",
             "embedUrl": f"{VIDEO}/v/{first_slug}/",
@@ -572,7 +571,7 @@ def write_vtt_files(root: Path, products: list) -> None:
     brand_zh = (
         "WEBVTT\n\n"
         "00:00:00.000 --> 00:00:03.500\n"
-        "破蛋率從 3% 降到 1.5%，一年多賣多少顆蛋？\n\n"
+        "破蛋率從 8.42% 降到 3.96%，一年多賣多少顆蛋？\n\n"
         "00:00:03.500 --> 00:00:09.000\n"
         "同樣一批飼料，差距在於蛋白質利用率與組織結構支持。\n\n"
         "00:00:09.000 --> 00:00:16.000\n"
