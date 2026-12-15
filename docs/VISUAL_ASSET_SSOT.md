@@ -39,7 +39,7 @@
 
 ### 2026-12-16（WEB-I1 全面汰換）
 
-以下六張舊圖已移至 `D:\LLM\_archive\richtrong-image-rejects-20261216`，並以訂閱制 GPT Image 2.5 重新生成替換（來源標記 `origin=generated`，見 `assets/cards/provenance.json`）：
+以下六張舊圖已移至 `D:\LLM\_archive\richtrong-image-rejects-20261216`，並以訂閱制 GPT Image 2.5 重新生成替換（來源標記 `origin=generated`，內部紀錄見 `V2_PILOT\web\provenance\cards_web_i1_20261216.json`，不進本 repo）：
 
 | 原資產路徑 | 汰換原因 |
 | --- | --- |
