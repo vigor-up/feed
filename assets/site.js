@@ -108,8 +108,9 @@ if (calcRoot) {
       name: '蛋雞（殼力旺）', product: '殼力旺', href: '/products/keliwang.html', unit: '羽',
       minS: 1000, maxS: 200000, stepS: 1000, defS: 50000,
       priceLabel: '雞蛋單價（每顆）：', minP: 2, maxP: 10, stepP: 0.1, defP: 4.2, pUnit: '顆',
-      basis: '計算依據：殼力旺破損率由 3% 降至 1.5%（挽回 1.5% 破殼蛋），按年產 300 顆蛋估算可售增量。',
-      calcGainTwd: (scale, price) => Math.round(scale * 300 * 0.015 * price),
+      basis: '計算依據：殼力旺破損率由 8.42% 降至 3.96%（挽回 4.46 個百分點破殼蛋），按年產 300 顆蛋估算可售增量。',
+      // 8.42% - 3.96% = 4.46 個百分點 (0.0446)
+      calcGainTwd: (scale, price) => Math.round(scale * 300 * 0.0446 * price),
     },
     broiler: {
       name: '肉雞（足斤旺）', product: '足斤旺', href: '/products/zujinwang.html', unit: '羽／年',
