@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from datetime import date
+from functools import cache
+from xml.etree import ElementTree
 from collections import Counter
 from html import escape
 from html.parser import HTMLParser
@@ -23,19 +25,34 @@ SITE = "https://richtrong.com"
 VIDEO = "https://v.feed-pet.com"
 MEDIA = "https://media.feed-pet.com"
 
-# 2026-12-05：v.feed-pet.com 把真簡體影片頁搬到 /zh-hans/s/<slug>/，原址 301。
-# 這裡直接指新址，避免使用者與爬蟲多吃一跳。
-HANS_SLUGS = {
-    "sci-v10-r3", "sci-v11-r4", "sci-v12-r3", "sci-v13-r2", "sci-v16", "sci-v17-r2",
-    "sci-v18", "sci-v19-r2", "sci-v20-r2", "sci-v21-r2", "sci-v22-r2", "sci-v23-r2",
-    "sci-v24-r2", "sci-v25", "sci-v26", "sci-v27", "sci-v28-r3", "sci-v29-r3",
-    "sci-v30-r2", "sci-v31-r3", "sci-v32-r3", "sci-v33-r3",
-}
+
+@cache
+def published_slugs() -> dict[str, str]:
+    """本機設定可能已升版，僅採用影音館 sitemap 已發布的版本。"""
+    xml = subprocess.check_output(["curl", "-4fsS", "--max-time", "20", f"{VIDEO}/sitemap.xml"])
+    published = {loc.text for loc in ElementTree.fromstring(xml).findall("./{*}url/{*}loc")}
+    config = ROOT.parents[2] / "ops/agent_training/v2_motion/web/site_config.json"
+    if not config.is_file():
+        return {re.sub(r"-r\d+$", "", slug): slug for url in published
+                if url and url.startswith(f"{VIDEO}/s/sci-")
+                for slug in [url.rstrip("/").split("/")[-1]]}
+    slugs = {}
+    for item in json.loads(config.read_text(encoding="utf-8"))["sci_videos"]:
+        for slug in [item["slug"], *item.get("prev_slugs", [])]:
+            if f"{VIDEO}/s/{slug}/" in published:
+                slugs[re.sub(r"-r\d+$", "", slug)] = slug
+                break
+    return slugs
 
 
-def sci_watch(slug: str) -> str:
-    """科普片觀看頁網址。已搬到簡體區的走 /zh-hans/s/<slug>/。"""
-    return f"{VIDEO}/{'zh-hans/' if slug in HANS_SLUGS else ''}s/{slug}/"
+def sci_slug(name: str) -> str:
+    """觀看頁與縮圖跟隨影音館，MP4 和本機海報保留各自版本。"""
+    return published_slugs()[re.sub(r"-r\d+$", "", name)]
+
+
+def sci_watch(name: str) -> str:
+    return f"{VIDEO}/s/{sci_slug(name)}/"
+
 
 TO_SIMPLIFIED = OpenCC("t2s")
 
@@ -252,7 +269,7 @@ def full_src(object_name: str, brand: bool = False) -> str:
 
 def play_attrs(object_name: str, watch: str, title: str, brand: bool = False) -> str:
     if object_name.startswith("sci-"):
-        file = "t/" + SCI_MEDIA.get(object_name, object_name)
+        file = "t/" + sci_slug(object_name)
     else:
         file = "p/" + (BRAND_OBJ if brand else object_name + "-h")
     return (f' data-full="{full_src(object_name, brand)}" data-watch="{watch}" '
@@ -322,7 +339,7 @@ def card_poster(video_slug: str, object_name: str) -> str:
 
 
 def video_card(video_slug: str, object_name: str, title: str) -> str:
-    watch = (sci_watch(SCI_MEDIA.get(video_slug, video_slug)) if video_slug in SCI_WATCH else f"{VIDEO}/tech/") if video_slug.startswith("sci-") else f"{VIDEO}/v/{video_slug}/"
+    watch = (sci_watch(video_slug) if video_slug in SCI_WATCH else f"{VIDEO}/tech/") if video_slug.startswith("sci-") else f"{VIDEO}/v/{video_slug}/"
     poster = card_poster(video_slug, object_name)
     if not (ROOT / poster.lstrip("/")).is_file():
         raise FileNotFoundError(f"Missing GPT Image card art: {poster}")
@@ -338,7 +355,7 @@ def hero_carousel() -> str:
     }
     clips = [
         *[{"id":s, "object":SCI_MEDIA[s], "title":t, "category":c, "priority":True, "points":pts, "src":f"{MEDIA}/{SCI_MEDIA[s]}.mp4",
-           "watch":sci_watch(SCI_MEDIA[s])} for s, t, c, pts in [
+           "watch":sci_watch(s)} for s, t, c, pts in [
             ("sci-v02", "每一批，都從製程穩定開始", "製程研發・技術壁壘", ["批次穩定，從製程控制開始", "重組蛋白酶 × 活性游離硅"]),
             ("sci-v03-r2", "游離硅，從原料到結構營養", "科普・材料技術", ["游離硅，連接結構營養", "骨・蹄・殼，回到生產指標"]),
             ("sci-v01", "看懂重組蛋白酶的作用路徑", "科普・生物機轉", ["重組蛋白酶，聚焦蛋白質利用", "從作用路徑，看到日糧效率"]),
@@ -564,7 +581,7 @@ def build() -> None:
         sci_block = (f'<section class="section-videos wrap"><div class="section-head inline"><div><p class="kicker">{escape(name)} / 科普影片 · {len(sci_rows)} 支</p>'
                      f'<h2>一支 30 秒，<br>看懂作用機轉。</h2></div><a class="text-link" href="{VIDEO}/p/{slug}/">在影音館看全部 ↗</a></div>'
                      f'<div class="video-grid">{sci_cards}</div></section>') if sci_rows else ""
-        dossier_html = mm.product_four_part_blocks(slug, name, SCI_MEDIA, MEDIA, VIDEO)
+        dossier_html = mm.product_four_part_blocks(slug, name, SCI_MEDIA, MEDIA, sci_watch)
         extra_nodes = mm.product_extra_schema(slug, name, audience, f"{SITE}/products/{slug}.html", MEDIA, videos, today)
         body = f'''<section class="inner-hero product-hero cinematic"><div><p class="kicker">{escape(audience)} / 活力得®產品線</p><h1>{escape(name)}<em>{escape(story['hook'])}</em></h1><p>看同一批的採食、增重、可售規格與投入；從獸醫評估到配方調整，找到真正留下利潤的環節。</p><div class="hero-actions"><a class="button solid" href="#dossier">看試驗對照表 ↘</a><a class="button outline" href="#faq">看實務 FAQ ↘</a></div></div>{hero_video(first,name+'產品影片',VIDEO+'/v/'+videos[0][0]+'/')}</section><section class="number-story wrap" id="numbers"><div class="number-big"><p class="kicker">場域數字 / {escape(name)}</p><strong>{escape(story['value'])}</strong><span>{escape(story['unit'])} · {escape(story['metric'])}</span><p>{escape(story['basis'])}</p></div><div class="number-side"><h2>數字背後，<br>是可重算的生產帳。</h2>{side_stats}</div></section>{dossier_html}<section class="audience-section wrap"><div class="section-head"><p class="kicker">從三個專業視角閱讀</p><h2>同一批數據，<br>對應三種決策。</h2></div><div class="audience-grid"><article>{pane_img('rt_vet_' + slug, ROLE_IMG[slug][0], ('rt_vet_' + slug, 'rt_formulator', 'rt_farmer_' + slug))}<span>VET / 獸醫師</span><p>{escape(story['vet'])}</p></article><article>{pane_img('rt_formulator', '配方師在飼料廠辦公室電腦前調整配方', ('rt_vet_' + slug, 'rt_formulator', 'rt_farmer_' + slug))}<span>FORMULATION / 配方師</span><p>{escape(story['formulator'])}</p></article><article>{pane_img('rt_farmer_' + slug, ROLE_IMG[slug][1], ('rt_vet_' + slug, 'rt_formulator', 'rt_farmer_' + slug))}<span>FARM / 農場主</span><p>{escape(story['farmer'])}</p></article></div></section><section class="field-section wrap" id="field"><div><p class="kicker">田間紀錄 / 比較口徑</p><h2>把優勢寫進<br>同批次紀錄。</h2></div><div class="field-grid">{focus}</div></section><section class="section-videos wrap"><div class="section-head inline"><div><p class="kicker">{escape(name)} / 已發布影音</p><h2>看現場問題，<br>再看材料解法。</h2></div><a class="text-link" href="{VIDEO}/p/{slug}/">完整產品影音頁 ↗</a></div><div class="video-grid">{cards}</div></section>{sci_block}'''
         page(f"products/{slug}.html", f"{name}｜{audience}生產數據與投入回報｜活力得®", f"{name}對應{audience}。閱讀{story['metric']}、場域比較口徑、標準化試驗對照表與實務問答。", body, f"{SITE}/assets/scenes/p{slug_to_number(slug)}.webp", extra_graph=extra_nodes)

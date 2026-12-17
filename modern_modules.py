@@ -475,7 +475,7 @@ def consultant_form_section() -> str:
     )
 
 
-def product_four_part_blocks(slug: str, name: str, sci_media_map: dict, media_base: str, video_base: str) -> str:
+def product_four_part_blocks(slug: str, name: str, sci_media_map: dict, media_base: str, sci_watch) -> str:
     """Module B.3: Four-part high-density product page (Summary, Standardized Trial Table, 3D Mech Dialog, Native FAQ)."""
     d = PRODUCT_DOSSIER.get(slug)
     if not d:
@@ -488,7 +488,7 @@ def product_four_part_blocks(slug: str, name: str, sci_media_map: dict, media_ba
     mv_slug, mv_obj, mv_title = d["mech_video"]
     mv_mp4 = f"{media_base}/{sci_media_map.get(mv_slug, mv_obj)}.mp4"
     mv_poster = f"/assets/cards/{mv_slug}.jpg"
-    mv_watch = f"{video_base}/s/{sci_media_map.get(mv_slug, mv_obj)}/"
+    mv_watch = sci_watch(mv_slug)
     faqs_html = "".join(
         f'<details class="faq-item"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
         for q, a in d["faqs"]
