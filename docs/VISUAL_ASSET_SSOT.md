@@ -52,4 +52,4 @@
 
 ## 網站使用方式
 
-`build_site.py` 的 `poster_style()` 對照 R2 影片物件名稱選首頁輪播場景圖；`video_card()` 用每支影片獨立的 `assets/cards/{video_slug}.webp`。所有新圖以 WebP 儲存於本 repo，隨 GitHub Pages 版本發佈。生成來源清單僅供素材追溯，不放入公開頁面的視覺文案。更換圖時同步更新 JSON 清單、此規則及 PG RAG 索引。
+`ui.card_image()` 取 `assets/cards/{影片}.webp`，裁成 16:9 後寫入 `assets/cards/w960/`；檔名帶來源雜湊，換圖就會換網址。沒有卡片圖的新片先用影音館封面。產品主圖為 `assets/scenes/*-hero-800.webp` 與 `*-hero-1280.webp`。更換圖時同步更新 JSON 清單與此規則。

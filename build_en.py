@@ -1,204 +1,131 @@
-"""English core pages for richtrong.com (2026-12-04; director: default language is Traditional Chinese, English pages exist for English-language search; x-default = zh-Hant).
+"""英文頁（/en/），與中文頁一對一。文案在 en_content.json 與本檔；影片由同一份目錄帶入。
 
-Scope (minimal change): home, technology, lipase, products index and the six product pages under /en/.
-Layout reuses the Chinese site's CSS classes and images; copy comes from en_content.json
-(data strings drafted by the local model and reviewed; page copy written in this file).
-Trade-secret code names apply in English too (public_copy_lint / script_gate BAN).
+新片還沒有英文標題時，英文頁先不放該片，並在建置訊息列出；補進 FILM_TITLES 即會出現。
 """
 from __future__ import annotations
 
 import json
+import re
 from html import escape
 from pathlib import Path
 
-LAUNCH = "2026-12-04"
+import ui
+
 ROOT = Path(__file__).resolve().parent
-TECH_TITLES = {"sci-v02": "Why is every batch from the same reactor identical?", "sci-v03-r2": "Silicon only works in the right form"}
+FILM_TITLES = {
+    "brand-v05": "Same feed. Why does the next pen earn more?",
+    "sci-v01": "Both are called protease. Why the gap in efficiency?", "sci-v02": "Why is every batch from the same reactor identical?",
+    "sci-v03": "Silicon only works in the right form", "sci-mech": "Antinutrients, eggshell and collagen: the mode of action",
+    "sci-v34": "Lipase or emulsifier: cut the fat, or just scatter it?",
+}
+COMPARE = [
+    {"title": "Shear variation in process", "note": "Even shear keeps the enzyme folded, so activity holds from batch to batch.", "ours": "<5%", "ours_label": "Continuous Taylor-vortex reactor", "other": ">40%", "other_label": "Conventional stirred batch tank"},
+    {"title": "Protein hydrolysis rate", "note": "Cuts antinutritional factors in soybean meal into absorbable small peptides.", "ours": "10⁷–10¹⁰×", "ours_label": "Ser-His-Asp triad protease", "other": "1×", "other_label": "Uncatalysed hydrolysis"},
+    {"title": "Available monomeric silicon", "note": "Supports collagen cross-linking and bone, hoof and shell mineralization.", "ours": "≥80%", "ours_label": "Bioactive free silicon", "other": "Poor", "other_label": "Inorganic or polymerized silicon"},
+    {"title": "HPLC batch variance", "note": "Every batch is released against its chromatographic fingerprint.", "ours": "2.3%", "ours_label": "Tested batch by batch", "other": "Untracked", "other_label": "Typical blended additives"},
+]
+COMPARE_COPY = {"h2": "Both are feed additives.<br>The process sets them apart.", "cols": ("Measure", "Huolide®", "Conventional"), "link": ("Reactor and process", "/en/technology.html")}
+CALC = {"h2": "Enter your herd or flock size.<br>See the extra you could sell.", "p": "Based on field data. Move the sliders for scale and price to see the annual gain.", "species_label": "Species", "currency_label": "Currency",
+        "species": [("layer", "Layers"), ("broiler", "Broilers"), ("shrimp", "Shrimp"), ("pig", "Finishing pigs"), ("sow", "Sows")], "currency": [("USD", "USD"), ("TWD", "TWD")],
+        "scale": "Scale", "out": "Estimated annual gain"}
+EN_RESULT = {"junzaiwang": "PSY from 21–22 to over 28 and weaning weight above 10 kg", "keliwang": "eggshell breakage down from 8.42% to 3.96% and laying rate up 2.8%",
+             "duoluanzhuang": "a fertilization target of 85% or higher for marine broodstock", "zhangbiaowang": "a feed conversion target of 2.0 and 74% less undigested residue",
+             "zujinwang": "breast yield up 15.24% and market weight up 3.4–3.9%", "baomiaowang": "juvenile shrimp survival from 60% to 80%"}
+NOTE = "Narration is in Chinese; titles are in English."
 
 
-def build(bs) -> list[str]:
-    data, SITE, VIDEO, MEDIA = bs.data, bs.SITE, bs.VIDEO, bs.MEDIA
+def build(bs) -> None:
+    data = bs.data
     C = json.loads((ROOT / "en_content.json").read_text(encoding="utf-8"))
-    P = {p["slug"]: p for p in C["products"]}
-    ST, FF = C["stories"], C["field_focus"]
-    SCI = {k: (t, tags) for k, t, tags in C["sci"]}
-    out_routes: list[str] = []
-
-    def en_title(slug: str) -> str:
-        return SCI.get(slug, (TECH_TITLES.get(slug, slug),))[0]
-
-    def hero_video(object_name: str, label: str, watch: str, brand: bool = False) -> str:
-        preview = f"{MEDIA}/{bs.BRAND_OBJ.removesuffix('-h')}-hero-h.mp4" if brand else f"{MEDIA}/{object_name}-hero-h.mp4"
-        return (f'<div class="film-stage"{bs.play_attrs(object_name, watch, label, brand)}><button class="film-play" type="button" aria-label="Play video: {escape(label, quote=True)}">▶</button>'
-                f'<video class="motion-preview hero-film" muted loop playsinline preload="none" '
-                f'style="{bs.poster_style(object_name, brand)}" data-preview="{preview}" aria-label="{escape(label, quote=True)}"></video>'
-                f'<div class="film-bar"><span>Huolide® · Video library</span><a href="{watch}">Watch full video <span aria-hidden="true">↗</span></a></div></div>')
-
-    def video_card(video_slug: str, title: str) -> str:
-        if video_slug.startswith("sci-"):
-            watch = bs.sci_watch(video_slug) if video_slug in bs.SCI_WATCH else f"{VIDEO}/tech/"
-        else:
-            watch = f"{VIDEO}/v/{video_slug}/"
-        obj = video_slug if video_slug.startswith("sci-") else next((v[1] for p in data.PRODUCTS for v in p[5] if v[0] == video_slug), video_slug)
-        poster = bs.card_poster(video_slug, obj)
-        if not (ROOT / poster.lstrip("/")).is_file():
-            raise FileNotFoundError(f"Missing card art: {poster}")
-
-        return (f'<article class="video-card"><a class="video-thumb" href="{watch}"{bs.play_attrs(obj, watch, title)} aria-label="Watch video: {escape(title, quote=True)}">'
-                f'<img src="{poster}" alt="{escape(title, quote=True)}" loading="lazy" decoding="async"><span class="play">▶</span></a>'
-                f'<div class="video-meta"><h3>{escape(title)}</h3><a href="{watch}">Key points ↗</a></div></article>')
-
-    def product_card(slug: str) -> str:
-        p, s, st = P[slug], ST[slug], bs.PRODUCT_STORIES[slug]
-        first = next(x for x in data.PRODUCTS if x[0] == slug)[5][0][1]
-        vals = s.get("secondary_values") or [n for n, _ in st["secondary"]]
-        bullets = "".join(f'<li>{escape(lab)}: {escape(val)}</li>' for val, lab in zip(vals, s["secondary"]))
-        return (f'<a class="product-card" href="/en/products/{slug}.html"><div class="product-film"><video class="motion-preview" muted loop playsinline preload="none" '
-                f'style="{bs.poster_style(first)}" data-preview="{MEDIA}/{first}-hero-h.mp4" aria-hidden="true"></video><span class="product-index">{escape(p["audience"])}</span></div>'
-                f'<div class="product-card-copy"><div><h3>{escape(p["name"])}</h3><p>{escape(s["hook"])}</p><ul class="product-bullets">{bullets}</ul></div>'
-                f'<div class="product-stat"><strong>{escape(st["value"])}</strong><span>{escape(s["unit"])} · {escape(s["metric"])}</span></div></div></a>')
-
-    def page(path: str, title: str, description: str, body: str, image: str | None = None) -> None:
-        rel = path.removesuffix("index.html")
-        cn_rel = bs.mm.CN_ROUTE_MAP.get(rel, "")
-        en, hant, hans = f"{SITE}/en/{rel}", f"{SITE}/{rel}", f"{VIDEO}/{cn_rel}"
-        og_image = bs.og_variant(image or SITE + "/assets/species/sow.webp")
-        crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/en/"}]
-        if rel:
-            crumbs.append({"@type": "ListItem", "position": 2, "name": title.split("|")[0].strip(), "item": en})
-        schema = json.dumps({"@context": "https://schema.org", "@graph": [
-            {"@type": "WebPage", "name": title, "url": en, "description": description, "inLanguage": "en",
-             "isPartOf": {"@type": "WebSite", "name": "Huolide®", "url": SITE + "/en/"}},
-            {"@type": "Organization", "name": "Huolide®", "alternateName": "活力得®", "url": SITE + "/",
-             "logo": {"@type": "ImageObject", "url": SITE + "/assets/huolide-36751031.png"}, "sameAs": [VIDEO + "/"]},
-            {"@type": "BreadcrumbList", "itemListElement": crumbs}]}, ensure_ascii=False)
-        nav = '<a href="/en/">Home</a><a href="/en/technology.html">Technology</a><a href="/en/lipase.html">Recombinant lipase</a><a href="/en/products/">Product lines</a>'
-        html = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-                f'<meta name="referrer" content="same-origin"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}">'
-                f'<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{en}">'
-                f'<link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="zh-Hant-TW" href="{hant}">'
-                f'<link rel="alternate" hreflang="zh-Hans-CN" href="{hans}"><link rel="alternate" hreflang="x-default" href="{hant}">'
-                f'<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_TW">'
-                f'<meta property="og:locale:alternate" content="zh_CN"><meta property="og:site_name" content="Huolide®">'
-                f'<meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}">'
-                f'<meta property="og:url" content="{en}"><meta property="og:image" content="{og_image}"><meta property="og:image:width" content="1200">'
-                f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="Huolide® animal nutrition materials">'
-                f'<meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/assets/huolide-36751031.png">'
-                f'<link rel="apple-touch-icon" href="/assets/huolide-36751031.png"><link rel="stylesheet" href="/assets/site.css?v={bs.asset_version("site.css")}"><script src="/assets/protect.js?v={bs.asset_version("protect.js")}"></script>'
-                f'{bs.mm.SPECULATION_RULES}'
-                f'<script src="/assets/responsive-video.js?v={bs.asset_version('responsive-video.js')}" defer></script>'
-                f'<script src="/assets/site.js?v={bs.asset_version("site.js")}" defer></script><script type="application/ld+json">{schema}</script></head>'
-                f'<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/en/" aria-label="Huolide® home">'
-                f'<img src="/assets/huolide-36751031.png" alt="Huolide® registered logo"><span>Huolide<sup>®</sup><small>活力得 · ANIMAL NUTRITION</small></span></a>'
-                f'<nav aria-label="Main navigation">{nav}</nav>{bs.lang_switch(rel, "en")}<a class="header-action" href="{VIDEO}/">Video library ↗</a></header>'
-                f'<main id="main">{body}</main><footer><div class="footer-top"><div class="footer-brand"><img src="/assets/huolide-36751031.png" alt="Huolide® logo">'
-                f'<div><strong>Huolide<sup>®</sup></strong><p>A single functional material combining recombinant protease and bioactive free silicon</p></div></div>'
-                f'<div class="footer-links"><a href="/en/technology.html">Technology</a><a href="/en/lipase.html">Recombinant lipase</a><a href="/en/products/">Product lines</a>'
-                f'<a href="{hant}" lang="zh-Hant-TW">繁體中文</a><a href="{hans}" lang="zh-Hans-CN" rel="noopener">Mainland China (CN) ↗</a></div></div>'
-                f'<div class="footer-bottom"><span>Huolide® registered trademark · No. 36751031</span><span>Veterinarians · Feed nutritionists · Farm operators</span></div></footer></body></html>')
-        out = ROOT / "en" / (path or "index.html")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(html, encoding="utf-8")
-        out_routes.append("en/" + rel)
-
-    note = '<p class="kicker" style="margin-top:14px">Video narration is in Chinese; titles and key points are shown in English.</p>'
-
-    # Home
-    cards = "".join(product_card(p[0]) for p in data.PRODUCTS)
-    home = (f'<section class="inner-hero cinematic"><div><p class="kicker">Huolide® · Animal nutrition materials</p><h1>Feed that turns into<br><em>meat, eggs and seedstock.</em></h1>'
-            f'<p>Huolide® combines recombinant protease and bioactive free silicon in one functional material, now joined by a Bacillus-derived recombinant lipase. '
-            f'Six product lines answer the production numbers that matter on sow, layer, finishing pig, broiler and aquaculture farms.</p>'
-            f'<div class="hero-actions"><a class="button solid" href="#products">Explore the six product lines ↘</a><a class="button outline" href="{VIDEO}/">Watch the video library ↗</a></div></div>'
-            f'{hero_video(bs.BRAND_OBJ, "Huolide® brand film", VIDEO + "/v/brand-v05/", brand=True)}</section>'
-            f'<section class="section-products wrap" id="products"><div class="section-head inline"><div><p class="kicker">Six product lines / six field problems</p>'
-            f'<h2>Start from the field problem,<br>find the metric that moves.</h2></div><a class="text-link" href="/en/products/">Browse by species ↗</a></div>'
-            f'<div class="product-grid">{cards}</div></section>'
-            f'<section class="tech-feature"><div class="wrap"><div><p class="kicker">Material technology</p><h2>Protein utilization ×<br>structural nutrition.</h2>'
-            f'<p>Recombinant protease and bioactive free silicon link feed efficiency with bone, hoof and shell structure.</p>'
-            f'<a class="button outline" href="/en/technology.html">Technology and process ↗</a> <a class="button outline" href="/en/lipase.html">Bacillus-derived recombinant lipase ↗</a></div>'
-            f'{hero_video("sci-v03-r2", "Free silicon and structural nutrition", VIDEO + "/tech/")}</div></section>')
-    page("index.html", "Huolide® | Recombinant protease and free-silicon feed additives for swine, poultry and aquaculture",
-         "Huolide® animal nutrition materials: recombinant protease, bioactive free silicon and recombinant lipase. Six product lines with field data for sows, layers, finishing pigs, broilers, fish and shrimp.", home)
-
-    # Technology
-    tvids = "".join(video_card(s, en_title(s)) for s in ("sci-v02", "sci-v03-r2")) + "".join(
-        video_card(s, en_title(s)) for s, _, _, _ in bs.SCI_NEW if s not in bs.SCI_PRODUCT)
-    tech = (f'<section class="inner-hero cinematic"><div><p class="kicker">Material technology / process / quality</p><h1>Protein utilization,<br><em>linked to structural nutrition.</em></h1>'
-            f'<p>Huolide® pairs a recombinant C-family serine protease with free-silicon components in a single functional material. Veterinarians look at tissue, '
-            f'nutritionists at the diet, farm owners at saleable output and cost.</p></div>{hero_video("sci-v02", "Continuous-flow reactor and process", VIDEO + "/tech/")}</section>'
-            f'<section class="tech-panes wrap"><article>{bs.pane_video("triad", "Ser-His-Asp catalytic triad protease")}<span>PROTEASE / Protein utilization</span><h2>Recombinant protease</h2>'
-            f'<p>The serine protease hydrolyses protein through its Ser–His–Asp catalytic triad, supplying small peptides and amino acids.</p></article>'
-            f'<article>{bs.pane_video("silicon", "Free silicon helical framework")}<span>SILICON / Structural nutrition</span><h2>Bioactive free silicon</h2>'
-            f'<p>Free-silicon components connect the collagen matrix, bone mineralization and shell structure, on the same material axis as protein utilization.</p></article></section>'
-            f'<section class="tech-cta wrap"><p class="kicker">Dual-enzyme synergy / recombinant lipase</p><h2>Bacillus-derived recombinant lipase × recombinant protease: 1+1≫2.</h2>'
-            f'<a class="button solid" href="/en/lipase.html">Applications and results by species ↗</a></section>'
-            f'<section class="section-videos wrap"><div class="section-head inline"><div><p class="kicker">Technology videos</p><h2>See the process<br>and the mode of action.</h2>{note}</div></div>'
-            f'<div class="video-grid">{tvids}</div></section>')
-    page("technology.html", "Huolide® technology | Recombinant protease and free-silicon composite material",
-         "How Huolide® combines a recombinant C-family serine protease, bioactive free silicon and a continuous-flow process, with technology videos.", tech)
-
-    # Lipase
-    L = C["lipase"]
-    zh2en = {f"/products/{p[0]}.html": f"/en/products/{p[0]}.html" for p in data.PRODUCTS}
-    stats = "".join(f'<div><strong>{escape(n)}</strong><span>{escape(t)}</span></div>' for n, t in L["stats"])
-    mech = "".join(f'<article><strong>{escape(h)}</strong><p>{escape(t)}</p></article>' for h, t in L["mech"])
-    species = "".join(
-        f'<article><span>{escape(sp)}</span><h3>{escape(hook)}</h3><dl><dt>Field problem</dt><dd>{escape(pain)}</dd><dt>Mode of action</dt><dd>{escape(m)}</dd>'
-        f'<dt>Business result</dt><dd><b>{escape(roi)}</b></dd></dl><a class="text-link" href="{zh2en.get(link, link)}">Matching product line ↗</a></article>'
-        for (sp, hook, pain, m, roi, _), (_, _, _, _, _, link) in zip(L["species"], data.LIPASE_SPECIES))
-    views = "".join(f'<article><strong>{escape(r)}</strong><p>{escape(t)}</p></article>' for r, t in L["views"])
-    lipase = (f'<section class="inner-hero cinematic"><div><p class="kicker">Bacillus-derived recombinant lipase</p><h1>Oil added —<br><em>but absorbed?</em></h1>'
-              f'<p>High-energy diets carry plenty of oil, yet sows still lose backfat, shrimp hepatopancreas still turns pale and broilers still eat without gaining. '
-              f'Huolide® adds a Bacillus-derived recombinant lipase that works with recombinant protease: one opens the absorption route for fat, the other carries '
-              f'nutrients and anti-stress effects into the body.</p><div class="hero-actions"><a class="button solid" href="#synergy">The 1+1≫2 mechanism ↘</a>'
-              f'<a class="button outline" href="#species">Applications by species ↘</a></div></div>{hero_video("sci-v02", "Proprietary process and quality release", VIDEO + "/lipase/")}</section>'
-              f'<section class="number-story wrap" id="synergy"><div class="number-big"><p class="kicker">Dual-enzyme synergy / recombinant lipase × recombinant protease</p>'
-              f'<strong>1+1≫2</strong><span>Not two enzymes added together — one lets the other in.</span></div><div class="number-side"><h2>Field results,<br>by the numbers.</h2>{stats}</div></section>'
-              f'<section class="field-section wrap"><div><p class="kicker">Mode of action</p><h2>Three steps<br>from oil to growth.</h2></div><div class="field-grid">{mech}</div></section>'
-              f'<section class="lip-species wrap" id="species"><div class="section-head"><p class="kicker">Swine · poultry · aquaculture</p><h2>Every species<br>is stuck on the same oil.</h2></div>'
-              f'<div class="lip-grid">{species}</div></section>'
-              f'<section class="field-section wrap"><div><p class="kicker">Three professional views</p><h2>One dual-enzyme system,<br>three decisions.</h2></div>'
-              f'<div class="field-grid">{views}</div></section>')
-    page("lipase.html", "Bacillus-derived recombinant lipase | Dual-enzyme synergy 1+1≫2 | Huolide®",
-         "Huolide® Bacillus-derived recombinant lipase with recombinant protease: higher-fat diets that are digested, sow backfat retained, fewer oily stools in piglets, plant oil replacing fish oil for whiteleg shrimp.", lipase)
-
-    # Products index
-    listing = (f'<section class="inner-title wrap"><p class="kicker">By species and production stage</p><h1>Six product lines,<br><em>six production ledgers.</em></h1>'
-               f'<p>Find the species, then read PSY, FCR, eggshell, breast meat, survival and saleable fry for each line.</p></section>'
-               f'<section class="section-products wrap tight"><div class="product-grid">{cards}</div></section>')
-    page("products/index.html", "Huolide® product lines | Feed additives for swine, poultry, fish and shrimp",
-         "Browse the six Huolide® product lines by species and production stage, with field data, videos and business value.", listing)
-
-    # Product pages
-    roles = (("VET / Veterinarian", "vet"), ("FORMULATION / Nutritionist", "formulator"), ("FARM / Farm owner", "farmer"))
+    P, ST, FF = {p["slug"]: p for p in C["products"]}, C["stories"], C["field_focus"]
+    titles = dict(FILM_TITLES)
+    titles |= {re.sub(r"-r\d+$", "", k): t for k, t, _ in C["sci"]}
     for slug, _, _, _, _, videos in data.PRODUCTS:
-        p, s, st = P[slug], ST[slug], bs.PRODUCT_STORIES[slug]
-        sec_vals = s.get("secondary_values") or [n for n, _ in st["secondary"]]
-        side = "".join(f'<div><strong>{escape(n)}</strong><span>{escape(lab)}</span></div>' for n, lab in zip(sec_vals, s["secondary"]))
-        focus = "".join(f'<article><strong>{escape(a)}</strong><p>{escape(b)}</p></article>' for a, b in FF[slug])
-        imgs = C["role_img"][slug]
-        group = ("rt_vet_" + slug, "rt_formulator", "rt_farmer_" + slug)
-        panes = "".join(f'<article>{bs.pane_img(name, alt, group)}<span>{escape(label)}</span><p>{escape(s[key])}</p></article>'
-                        for (label, key), name, alt in zip(roles, group, (imgs[0], "Feed nutritionist adjusting a formula", imgs[1])))
-        pv = "".join(video_card(v[0], t) for v, t in zip(videos, p["videos"]))
-        sci = [(k, en_title(k)) for k, _, _, _ in reversed(bs.SCI_NEW) if bs.SCI_PRODUCT.get(k) == slug]
-        sci_block = (f'<section class="section-videos wrap"><div class="section-head inline"><div><p class="kicker">{escape(p["name"])} / Science videos · {len(sci)}</p>'
-                     f'<h2>30 seconds each,<br>mode of action explained.</h2></div><a class="text-link" href="{VIDEO}/p/{slug}/">All videos ↗</a></div>'
-                     f'<div class="video-grid">{"".join(video_card(k, t) for k, t in sci)}</div></section>') if sci else ""
-        body = (f'<section class="inner-hero product-hero cinematic"><div><p class="kicker">{escape(p["audience"])} / Huolide® product line</p>'
-                f'<h1>{escape(p["name"])}<em>{escape(s["hook"])}</em></h1><p>{escape(p["desc"])} Follow intake, gain, saleable size and cost in the same batch — '
-                f'from veterinary assessment to diet adjustment.</p><div class="hero-actions"><a class="button solid" href="#numbers">Key numbers ↘</a>'
-                f'<a class="button outline" href="#field">Production metrics ↘</a></div></div>{hero_video(videos[0][1], p["name"] + " product video", VIDEO + "/v/" + videos[0][0] + "/")}</section>'
-                f'<section class="number-story wrap" id="numbers"><div class="number-big"><p class="kicker">Field numbers / {escape(p["name"])}</p><strong>{escape(st["value"])}</strong>'
-                f'<span>{escape(s["unit"])} · {escape(s["metric"])}</span><p>{escape(s["basis"])}</p></div><div class="number-side"><h2>Behind the number,<br>a ledger you can recompute.</h2>{side}</div></section>'
-                f'<section class="audience-section wrap"><div class="section-head"><p class="kicker">Three professional views</p><h2>One data set,<br>three decisions.</h2></div>'
-                f'<div class="audience-grid">{panes}</div></section>'
-                f'<section class="field-section wrap" id="field"><div><p class="kicker">Field records / comparison basis</p><h2>Write the advantage<br>into the same batch record.</h2></div>'
-                f'<div class="field-grid">{focus}</div></section>'
-                f'<section class="section-videos wrap"><div class="section-head inline"><div><p class="kicker">{escape(p["name"])} / Product videos</p>'
-                f'<h2>The field problem first,<br>then the material solution.</h2>{note}</div><a class="text-link" href="{VIDEO}/p/{slug}/">Product video page ↗</a></div>'
-                f'<div class="video-grid">{pv}</div></section>{sci_block}')
-        page(f"products/{slug}.html", f"{p['name']} | {p['audience']}: production data and return on input | Huolide®",
-             f"{p['name']} for {p['audience'].lower()}: {s['metric']} {st['value']}, field records from veterinary, nutritionist and farm views, with product and science videos.",
-             body, f"{SITE}/assets/scenes/p{bs.slug_to_number(slug)}.webp")
-    return out_routes
+        titles |= {v[0]: t for v, t in zip(videos, P[slug]["videos"])}
+    waiting = [k for k in bs.CATALOG if k not in titles]
+    if waiting:
+        print(f"EN 尚無英文標題，英文頁暫不放：{waiting}")
+    title = lambda f: titles.get(f["id"])
+    names = {s: P[s]["name"] for s in ui.PRODUCT_KEYS}
+    short = {s: n.split(" (")[0] for s, n in names.items()}
+    sec = lambda s: list(zip(ST[s].get("secondary_values") or [n for n, _ in bs.PRODUCT_STORIES[s]["secondary"]], ST[s]["secondary"]))
+    cn_page = bs.page
+
+    def page(rel, t, d, body, **kw):
+        cn_page(rel, "en", t, d, body, names=names, **kw)
+
+    cards = "".join(bs.product_card(s, "en", names[s], P[s]["audience"], ST[s]["hook"], bs.PRODUCT_STORIES[s]["value"], ST[s]["metric"], sec(s)) for s in ui.PRODUCT_KEYS)
+    brand = bs.CATALOG["brand-v05"]
+    reel_src = [f for f in bs.reel_films() if title(f)]
+    reel = [{"film": f, "title": title(f), "name": short[f["product"]], "audience": P[f["product"]]["audience"], "img": ui.card_image(f)[0], "href": f"/en/products/{f['product']}.html"} for f in reel_src]
+    latest = bs.latest_films({f["id"] for f in reel_src}, titled=title)
+    home = ui.hero(reel, brand, {
+        "h1": "Same feed.<br>Better margin.", "lead": "Huolide® combines recombinant protease and bioactive free silicon in one animal nutrition material, turning feed into meat, eggs and seedstock you can sell.",
+        "brand_title": titles["brand-v05"], "brand_btn": "Brand film", "second": ("Estimate annual gain", "#value"),
+        "metrics": [("21–22 → >28", "PSY, pigs weaned per sow per year"), ("8.42% → 3.96%", "Eggshell breakage"), ("+15.24%", "Broiler breast yield"), ("60% → 80%", "Juvenile shrimp survival")]}, "en")
+    home += f'<section class="wrap block" id="products">{bs.head("Six product lines,<br>one for each field problem", ("Browse by species", "/en/products/"))}<div class="product-grid">{cards}</div></section>'
+    home += f'<section class="latest"><div class="wrap">{bs.head("Latest films", ("All films", "/en/stories.html"), NOTE)}</div>{ui.rail([ui.film_card(f, title(f), "en", short[f["product"]] if f["product"] else "Technology") for f in latest], "Latest films")}</section>'
+    home += ui.compare(COMPARE, COMPARE_COPY) + ui.calculator(CALC, "USD", "/en/")
+    page("", "Huolide® feed additives for swine, poultry and aquaculture", "Huolide® pairs recombinant protease with bioactive free silicon. Field data and films for pigs, poultry, fish and shrimp.", home, og="sow",
+         graph=[ui.video_node(brand, titles["brand-v05"], "How recombinant protease and bioactive free silicon turn feed into saleable output.", "en")])
+
+    tf = [f for f in bs.tech_films() if title(f)]
+    tech = bs.inner_hero("Protein utilization,<br>linked to structure.", "A recombinant C-family serine protease cuts protein into absorbable peptides. Bioactive free silicon supports bone, hoof and shell. Both work in a single material.", ui.stage(tf[0], title(tf[0]), bs.scene("science"), "en"))
+    tech += (f'<section class="wrap block pair"><article>{bs.pane_video("triad", "Structure of the Ser-His-Asp triad protease")}<h2>Recombinant protease</h2><p>The serine protease hydrolyses protein through its Ser–His–Asp catalytic triad, supplying small peptides and amino acids.</p></article>'
+             f'<article>{bs.pane_video("silicon", "Free monomeric silicon and helical framework")}<h2>Bioactive free silicon</h2><p>Free-silicon components connect the collagen matrix, bone mineralization and shell structure, on the same material axis as protein utilization.</p></article></section>')
+    tech += ui.compare(COMPARE, {**COMPARE_COPY, "link": None})
+    tech += (f'<section class="wrap block">{bs.head("The process and the<br>mode of action", None, NOTE)}{ui.wall([ui.film_card(f, title(f), "en") for f in tf[1:]])}</section>'
+             f'<section class="banner"><div class="wrap"><h2>Add recombinant lipase<br>and 1+1≫2.</h2><a class="button solid" href="/en/lipase.html">Applications and results by species</a></div></section>')
+    page("technology.html", "Protease, free silicon and continuous-flow technology | Huolide®", "Inside Huolide®: a Ser-His-Asp triad protease, over 80% available monomeric silicon, and a continuous-flow reactor with 2.3% HPLC batch variance.", tech, og="sow",
+         graph=[ui.video_node(tf[0], title(tf[0]), "Continuous-flow reactor and batch consistency.", "en")])
+
+    L = C["lipase"]
+    stats = "".join(f'<div><strong class="num">{escape(n)}</strong><span>{escape(t)}</span></div>' for n, t in L["stats"])
+    mech = "".join(f"<article><strong>{escape(h)}</strong><p>{escape(t)}</p></article>" for h, t in L["mech"])
+    species = "".join(
+        f'<article><span>{escape(sp)}</span><h3>{escape(hook)}</h3><dl><dt>Field problem</dt><dd>{escape(pain)}</dd><dt>Mode of action</dt><dd>{escape(m)}</dd><dt>Business result</dt><dd><b>{escape(gain)}</b></dd></dl>'
+        f'<a class="text-link" href="/en{link}">Matching product line</a></article>' for (sp, hook, pain, m, gain, _), (*_, link) in zip(L["species"], data.LIPASE_SPECIES))
+    views = "".join(f"<article><strong>{escape(r)}</strong><p>{escape(t)}</p></article>" for r, t in L["views"])
+    lf = bs.CATALOG["sci-v20"]
+    lipase = bs.inner_hero("Oil added.<br>But absorbed?", "High-energy diets carry plenty of oil, yet sows still lose backfat and broilers still eat without gaining. A Bacillus-derived recombinant lipase works with recombinant protease: one opens the absorption route for fat, the other carries nutrients in.",
+                           ui.stage(lf, title(lf), ui.card_image(lf)[0], "en"), '<a class="button solid" href="#synergy">The 1+1≫2 mechanism</a><a class="button outline" href="#species">By species</a>')
+    lipase += (f'<section class="number-story wrap" id="synergy"><div class="number-big"><strong>1+1≫2</strong><span>Not two enzymes added together. One lets the other in.</span></div><div class="number-side"><h2>Field results,<br>by the numbers.</h2>{stats}</div></section>'
+               f'<section class="field-section wrap"><div><h2>Three steps<br>from oil to growth.</h2></div><div class="field-grid">{mech}</div></section>'
+               f'<section class="lip-species wrap" id="species"><div class="section-head"><h2>Every species<br>is stuck on the same oil.</h2></div><div class="lip-grid">{species}</div></section>'
+               f'<section class="field-section wrap"><div><h2>One dual-enzyme system,<br>three decisions.</h2></div><div class="field-grid">{views}</div></section>')
+    page("lipase.html", "Recombinant lipase and dual-enzyme synergy | Huolide®", "Recombinant lipase plus protease: finishing diets at 7% crude fat with FCR near 1.9, and plant oil replacing part of the fish oil for shrimp.", lipase, og="sow",
+         graph=[ui.video_node(lf, title(lf), "How lipase hydrolyses fat into absorbable micelles.", "en")])
+
+    page("products/", "Six feed additive product lines by species | Huolide®", "Compare six Huolide® product lines by species, with field data on PSY, eggshell breakage, feed conversion, breast yield and survival.",
+         f'<section class="page-title wrap"><h1>Six product lines, six production ledgers.</h1><p class="lead">Find your species, then read PSY, feed conversion, eggshell, breast yield and survival. Each line comes with field data and films.</p></section><section class="wrap block tight"><div class="product-grid">{cards}</div></section>', og="cattle",
+         graph=[{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "name": names[s], "url": bs.url(f"products/{s}.html", "en")} for i, s in enumerate(ui.PRODUCT_KEYS, 1)]}])
+
+    trail = [("Product lines", "products/")]
+    rf = bs.CATALOG["sci-v13"]
+    page("products/ruminants.html", "Ruminant nutrition | Beef, dairy, sheep and goats | Huolide®", "Huolide® for beef cattle, sheep, dairy cows and dairy goats: follow intake, daily gain, milk components and hoof condition by production type.",
+         bs.inner_hero("Ruminant nutrition,<br>from intake to market.", "Beef cattle and sheep are judged on finishing, dairy cows and goats on milk. Recombinant protease and bioactive free silicon support protein use, hooves and frame in both.", ui.stage(rf, title(rf), ui.card_image(rf)[0], "en"), '<a class="button solid" href="/en/products/">All product lines</a>')
+         + f'<section class="wrap block pair"><article>{bs.pane_img("rt_meat", "Beef cattle feeding at the bunk in a finishing barn")}<h2>Beef cattle and sheep</h2><p>Track intake, daily gain, final weight, feed conversion, hoof condition and market price by species and finishing stage.</p></article>'
+         f'<article>{bs.pane_img("rt_dairy", "Holstein cows feeding at the bunk in a dairy barn")}<h2>Dairy cows and goats</h2><p>Read milk yield, milk components, body condition, intake and hoof records separately from meat animals.</p></article></section>', og="cattle", trail=trail,
+         graph=[ui.video_node(rf, title(rf), "Intake, frame and gain in cattle and sheep.", "en")])
+
+    roles = (("Veterinarian", "vet"), ("Nutritionist", "formulator"), ("Farm owner", "farmer"))
+    for i, slug in enumerate(ui.PRODUCT_KEYS, 1):
+        p, s, st, imgs = P[slug], ST[slug], bs.PRODUCT_STORIES[slug], C["role_img"][slug]
+        lead = bs.films_for(slug, False)[0]
+        group = (f"rt_vet_{slug}", "rt_formulator", f"rt_farmer_{slug}")
+        views = "".join(f'<article>{bs.pane_img(n, alt, group)}<h3>{r}</h3><p>{escape(s[k])}</p></article>' for (r, k), n, alt in zip(roles, group, (imgs[0], "Feed nutritionist adjusting a formula", imgs[1])))
+        focus = "".join(f"<div><dt>{escape(a)}</dt><dd>{escape(b)}</dd></div>" for a, b in FF[slug])
+        body = bs.inner_hero(f'<small>{escape(p["audience"])}</small>{escape(p["name"])}', escape(s["hook"]), ui.stage(lead, title(lead) or p["name"], bs.scene(i), "en"), '<a class="button solid" href="#numbers">Key numbers</a><a class="button outline" href="#record">What to record</a>')
+        body += bs.number_story(st["value"], s["unit"], s["metric"], s["basis"], sec(slug)).replace("（", " (").replace("）", ") ")
+        body += f'<section class="wrap block">{bs.head("Three professional views")}<div class="views">{views}</div></section>'
+        body += bs.walls(slug, "en", title, f"{short[slug]} films", "Science films", "Full film page")
+        body += f'<section class="record" id="record"><div class="wrap split"><h2>Same batch,<br>three records.</h2><dl>{focus}</dl></div></section>' + bs.neighbours(slug, "en", names)
+        page(f"products/{slug}.html", f"{p['name']} | {p['audience']} | Huolide®", f"{short[slug]} feed additive for {p['audience'].lower()}: {EN_RESULT[slug]}. See field data and films.", body, og=f"p{i}", trail=trail,
+             graph=[ui.video_node(lead, f"{p['name']}: {title(lead) or ''}", s["hook"], "en")])
+
+    ordered = {s: [f for f in bs.films_for(s, False) + bs.films_for(s, True) if title(f)] for s in ui.PRODUCT_KEYS}
+    jump = "".join(f'<li><a href="#{s}">{escape(short[s])}<small>{escape(P[s]["audience"])}</small></a></li>' for s in ui.PRODUCT_KEYS) + '<li><a href="#tech">Technology<small>Process</small></a></li>'
+    lib = "".join(f'<section class="wrap block" id="{s}">{bs.head(f"{escape(short[s])}<small>{escape(P[s]["audience"])}</small>", ("Product data", f"/en/products/{s}.html"))}{ui.wall([ui.film_card(f, title(f), "en") for f in fs])}</section>' for s, fs in ordered.items())
+    lib += f'<section class="wrap block" id="tech">{bs.head("Technology<small>Process and mode of action</small>", ("Technology", "/en/technology.html"))}{ui.wall([ui.film_card(f, title(f), "en") for f in tf])}</section>'
+    page("stories.html", "Films | Swine, poultry and aquaculture nutrition in 30 seconds | Huolide®", f"{sum(map(len, ordered.values())) + len(tf)} short Huolide® films on sows, layers, finishing pigs, broilers, fish, shrimp and process technology, from field problem to mode of action.",
+         f'<section class="page-title wrap"><h1>One field problem, explained in 30 seconds.</h1><p class="lead">{NOTE}</p><ul class="jump">{jump}</ul></section>{lib}', og="sow")

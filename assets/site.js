@@ -1,314 +1,308 @@
-// Modern Web Guidance compliant client interactions for richtrong.com (zero external deps).
+// richtrong.com 互動：無外部相依，未啟用腳本時內容與連結仍可用。
 'use strict';
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const previews = [...document.querySelectorAll('video.motion-preview[data-preview]')];
+const en = document.documentElement.lang === 'en';
+const say = (zh, english) => (en ? english : zh);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const saving = navigator.connection?.saveData === true;
+const mayPlay = () => !reduced.matches && !saving && !document.hidden;
+let motionPaused = false;
 
-// 1. Lazy load ambient previews only when near viewport.
-if (!reducedMotion.matches && 'IntersectionObserver' in window && previews.length) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const video = entry.target;
-      if (entry.isIntersecting && !document.hidden) {
-        if (!video.src) video.src = video.dataset.preview;
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
+/* 影片只播開頭實拍段（data-clip 秒數），播到後從頭循環 */
+function clipLoop(video) {
+  const end = Number(video.dataset.clip);
+  if (!end) return;
+  video.addEventListener('timeupdate', () => { if (video.currentTime >= end) video.currentTime = 0; });
+}
+function start(video, src) {
+  if (!video.src) video.src = src;
+  video.play().then(() => video.classList.add('is-on')).catch(() => {});
+}
+function stop(video) { video.pause(); }
+
+/* 1. 進入畫面自動播放 */
+const previews = [...document.querySelectorAll('video.motion-preview')];
+previews.forEach(clipLoop);
+if ('IntersectionObserver' in window) {
+  const inView = new Set();
+  const sync = () => previews.forEach((v) => (inView.has(v) && mayPlay() && !motionPaused ? start(v, v.dataset.preview) : stop(v)));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+    sync();
+  }, { threshold: 0.4 });
+  previews.forEach((v) => io.observe(v));
+  document.addEventListener('visibilitychange', sync);
+}
+
+/* 2. 卡片：滑鼠移入或鍵盤聚焦時預覽；觸控裝置播放最靠近畫面中央的一張 */
+const cards = [...document.querySelectorAll('video[data-hover]')];
+cards.forEach(clipLoop);
+let active = null;
+const activate = (video) => {
+  if (active === video) return;
+  if (active) { stop(active); active.classList.remove('is-on'); }
+  active = video;
+  if (video && mayPlay()) start(video, video.dataset.hover);
+};
+if (matchMedia('(hover: hover)').matches) {
+  cards.forEach((v) => {
+    const card = v.closest('a');
+    card.addEventListener('pointerenter', () => activate(v));
+    card.addEventListener('pointerleave', () => activate(null));
+    card.addEventListener('focus', () => activate(v));
+    card.addEventListener('blur', () => activate(null));
+  });
+} else if (cards.length) {
+  const pick = () => {
+    const cx = innerWidth / 2, cy = innerHeight / 2;
+    let best = null, near = innerHeight * 0.32;
+    cards.forEach((v) => {
+      const r = v.getBoundingClientRect();
+      if (!r.width || r.right < 0 || r.left > innerWidth) return;
+      const d = Math.hypot((r.left + r.width / 2 - cx) * 1.2, r.top + r.height / 2 - cy);
+      if (d < near) { near = d; best = v; }
+    });
+    activate(best);
+  };
+  let timer;
+  const later = () => { clearTimeout(timer); timer = setTimeout(pick, 220); };
+  addEventListener('scroll', later, { passive: true });
+  document.querySelectorAll('.rail').forEach((r) => r.addEventListener('scroll', later, { passive: true }));
+}
+
+/* 3. 首頁主視覺：六條產品線的最新影片輪播 */
+const reel = document.getElementById('reel');
+if (reel) {
+  const video = document.getElementById('reel-video');
+  const img = document.getElementById('reel-img');
+  const link = document.getElementById('reel-link');
+  const title = document.getElementById('reel-title');
+  const pause = document.getElementById('reel-pause');
+  const tabs = [...document.querySelectorAll('.reel-tab')];
+  const clip = Number(reel.dataset.clip);
+  let index = 0, visible = true;
+  const running = () => mayPlay() && !motionPaused && visible;
+  const label = () => { pause.textContent = running() || (!motionPaused && !reduced.matches && !saving) ? say('暫停播放', 'Pause') : say('播放影片', 'Play'); };
+  const load = () => {
+    video.classList.remove('is-on');
+    if (!running()) { video.removeAttribute('src'); return; }
+    video.src = tabs[index].dataset.preview;
+    video.play().then(() => video.classList.add('is-on')).catch(() => {});
+  };
+  const show = (i) => {
+    index = (i + tabs.length) % tabs.length;
+    const tab = tabs[index];
+    tabs.forEach((t) => { t.removeAttribute('aria-current'); t.style.removeProperty('--p'); });
+    tab.setAttribute('aria-current', 'true');
+    video.classList.remove('is-on');
+    img.removeAttribute('srcset');
+    img.src = tab.dataset.img;
+    img.alt = tab.dataset.title;
+    title.textContent = tab.dataset.title;
+    link.href = tab.dataset.watch;
+    Object.assign(link.dataset, { full: tab.dataset.full, watch: tab.dataset.watch, title: tab.dataset.title, fullPoster: tab.dataset.fullPoster });
+    load();
+  };
+  video.addEventListener('timeupdate', () => {
+    tabs[index].style.setProperty('--p', Math.min(1, video.currentTime / clip));
+    if (video.currentTime >= clip) show(index + 1);
+  });
+  video.addEventListener('error', () => { if (video.getAttribute('src') && running()) setTimeout(() => show(index + 1), 4000); });
+  tabs.forEach((tab, i) => tab.addEventListener('click', (e) => { e.stopPropagation(); show(i); }));
+  const resume = () => { if (running()) { if (video.getAttribute('src')) video.play().catch(() => {}); else load(); } else video.pause(); };
+  pause.addEventListener('click', () => {
+    if (reduced.matches || saving) { openFilm(link); return; }
+    motionPaused = !motionPaused;
+    label(); resume();
+    if (motionPaused) previews.forEach(stop);
+  });
+  document.addEventListener('visibilitychange', resume);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; resume(); }, { threshold: 0.2 }).observe(reel);
+  label();
+  if (document.readyState === 'complete') load(); else addEventListener('load', load, { once: true });
+}
+
+/* 4. 導覽列：放得下就展開，放不下收進選單 */
+const bar = document.querySelector('.bar');
+const menu = document.getElementById('site-menu');
+if (bar && menu) {
+  const fit = () => {
+    menu.removeAttribute('popover'); // 浮層狀態不佔寬度，先還原成一般清單再量
+    document.documentElement.classList.add('nav-wide');
+    const wide = bar.scrollWidth <= bar.clientWidth && innerWidth >= 760;
+    document.documentElement.classList.toggle('nav-wide', wide);
+    if (!wide) menu.setAttribute('popover', 'auto');
+  };
+  fit();
+  let w = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; fit(); } });
+}
+
+/* 5. 分頁切換 */
+document.querySelectorAll('[role="tablist"]').forEach((list) => {
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const select = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.tabIndex = i ? -1 : 0;
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1 + tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      select(tabs[next % tabs.length], true);
+    });
+  });
+});
+
+/* 6. 年度可售增量試算 */
+const calc = document.getElementById('return-calc');
+if (calc) {
+  const S = {
+    layer: { p: ['殼力旺', 'Keliwang'], href: 'products/keliwang.html', unit: ['羽', 'hens'], s: [1000, 200000, 1000, 50000], price: ['雞蛋單價', 'Egg price'], per: ['顆', 'egg'], v: [2, 10, 0.1, 4.2],
+      basis: ['破損率由 8.42% 降到 3.96%，每羽一年 300 顆蛋。', 'Breakage falls from 8.42% to 3.96%, at 300 eggs per hen per year.'], gain: (n, p) => n * 300 * 0.0446 * p },
+    broiler: { p: ['足斤旺', 'Zujinwang'], href: 'products/zujinwang.html', unit: ['羽／年', 'birds a year'], s: [5000, 500000, 5000, 100000], price: ['毛雞單價', 'Live price'], per: ['公斤', 'kg'], v: [45, 110, 1, 68],
+      basis: ['出欄體重增加 3.4%，每羽 2.2 公斤。', 'Market weight up 3.4%, at 2.2 kg per bird.'], gain: (n, p) => n * 2.2 * 0.034 * p },
+    shrimp: { p: ['保苗旺', 'Baomiaowang'], href: 'products/baomiaowang.html', unit: ['萬尾', '× 10,000 shrimp'], s: [10, 1000, 10, 100], price: ['池邊單價', 'Pond-side price'], per: ['公斤', 'kg'], v: [180, 420, 5, 260],
+      basis: ['育成率由 60% 提升到 80%，每尾 15 公克。', 'Survival rises from 60% to 80%, at 15 g per shrimp.'], gain: (n, p) => n * 10000 * 0.2 * 0.015 * p },
+    pig: { p: ['長膘旺', 'Zhangbiaowang'], href: 'products/zhangbiaowang.html', unit: ['頭／年', 'pigs a year'], s: [200, 50000, 100, 2000], price: ['育肥料單價', 'Feed price'], per: ['公斤', 'kg'], v: [12, 26, 0.5, 16.5],
+      basis: ['料肉比由 2.8 降到目標 2.0，每頭省料 56 公斤。', 'FCR from 2.8 to the 2.0 target, saving 56 kg of feed per pig.'], gain: (n, p) => n * 56 * p },
+    sow: { p: ['均仔旺', 'Junzaiwang'], href: 'products/junzaiwang.html', unit: ['頭母豬', 'sows'], s: [50, 5000, 10, 300], price: ['斷奶仔豬單價', 'Weaned pig price'], per: ['頭', 'pig'], v: [1500, 4000, 50, 2400],
+      basis: ['每頭母豬每年多斷奶 6 頭仔豬。', 'Six more pigs weaned per sow per year.'], gain: (n, p) => n * 6 * p },
+  };
+  const L = (pair) => pair[en ? 1 : 0];
+  const USD = 32;
+  const $ = (id) => document.getElementById(id);
+  const scale = $('calc-scale'), price = $('calc-price');
+  let sp = 'layer', cur = calc.dataset.defaultCurrency;
+  const money = (twd, digits = 0) => (cur === 'USD' ? `US$ ${(twd / USD).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}` : `NT$ ${twd.toLocaleString('en-US', { maximumFractionDigits: digits ? 1 : 0 })}`);
+  const amount = () => `${Number(scale.value).toLocaleString('en-US')} ${L(S[sp].unit)}`;
+  const render = () => {
+    const c = S[sp];
+    $('calc-scale-val').textContent = amount();
+    $('calc-price-label').textContent = L(c.price);
+    $('calc-price-val').textContent = `${money(Number(price.value), 2)} / ${L(c.per)}`;
+    $('calc-gain').textContent = money(c.gain(Number(scale.value), Number(price.value)));
+    $('calc-basis').textContent = L(c.basis);
+    const link = $('calc-product-link');
+    link.textContent = say(`看${c.p[0]}的田間對照`, `See ${c.p[1]} field data`);
+    link.href = calc.dataset.base + c.href;
+    [scale, price].forEach((r) => r.style.setProperty('--v', (r.value - r.min) / (r.max - r.min)));
+  };
+  const press = (sel, key, value) => calc.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[key] === value)));
+  const species = (key) => {
+    sp = key;
+    [[scale, S[sp].s], [price, S[sp].v]].forEach(([el, [min, max, step, value]]) => Object.assign(el, { min, max, step, value }));
+    press('.calc-sp', 'sp', key);
+    render();
+  };
+  calc.querySelectorAll('.calc-sp').forEach((b) => b.addEventListener('click', () => species(b.dataset.sp)));
+  calc.querySelectorAll('.calc-cur').forEach((b) => b.addEventListener('click', () => { cur = b.dataset.cur; press('.calc-cur', 'cur', cur); render(); }));
+  [scale, price].forEach((r) => r.addEventListener('input', render));
+  $('calc-prefill')?.addEventListener('click', () => {
+    const field = $('r-species');
+    field.value = `${calc.querySelector('.calc-sp[aria-pressed="true"]').textContent} ${amount()}`;
+    $('consult').scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' });
+    field.focus({ preventScroll: true });
+  });
+  species('layer');
+}
+
+/* 7. 需求單：只在瀏覽器內整理，不送出任何資料 */
+const request = document.getElementById('request-form');
+if (request) {
+  const status = document.getElementById('request-status');
+  const text = () => {
+    const d = new FormData(request);
+    return `活力得技術諮詢需求單\n牧場或飼料廠：${d.get('org')}\n物種與規模：${d.get('species')}\n想改善的指標：${d.get('goal')}`;
+  };
+  const ready = () => {
+    request.classList.add('checked');
+    const bad = request.querySelector(':invalid');
+    if (!bad) return true;
+    status.textContent = '請先填完三個欄位。';
+    bad.focus();
+    return false;
+  };
+  document.getElementById('request-copy').addEventListener('click', async () => {
+    if (!ready()) return;
+    try {
+      await navigator.clipboard.writeText(text());
+      status.textContent = '已複製，可直接貼給您的技術顧問。';
+    } catch {
+      status.textContent = '這個瀏覽器不允許複製，請截圖後傳給您的技術顧問。';
     }
-  }, { threshold: 0.18, rootMargin: '100px 0px' });
-  previews.forEach((video) => observer.observe(video));
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) previews.forEach((video) => video.pause());
   });
-}
-
-// 2. Progressive enhancement fallback for declarative Invoker Commands (commandfor / command).
-if (!('commandForElement' in HTMLButtonElement.prototype)) {
-  document.addEventListener('click', (event) => {
-    const btn = event.target.closest('button[commandfor][command]');
-    if (!btn) return;
-    const target = document.getElementById(btn.getAttribute('commandfor'));
-    if (!target) return;
-    const cmd = btn.getAttribute('command');
-    if (cmd === 'close' && typeof target.close === 'function') target.close();
-    else if (cmd === 'show-modal' && typeof target.showModal === 'function') target.showModal();
-    else if (cmd === 'toggle-popover' && typeof target.togglePopover === 'function') target.togglePopover();
-    else if (cmd === 'hide-popover' && typeof target.hidePopover === 'function') target.hidePopover();
-    else if (cmd === 'show-popover' && typeof target.showPopover === 'function') target.showPopover();
-  });
-}
-
-// 3. Single-poster LCP Hero: on-demand video stream + mute/sound toggle.
-const heroVideo = document.getElementById('hero-main-video');
-const heroSoundBtn = document.getElementById('hero-sound-toggle');
-if (heroVideo && heroSoundBtn) {
-  let active = false;
-  heroSoundBtn.addEventListener('click', () => {
-    active = !active;
-    heroSoundBtn.setAttribute('aria-pressed', String(active));
-    if (active) {
-      if (!heroVideo.src && heroVideo.dataset.src) {
-        heroVideo.src = heroVideo.dataset.src;
-        heroVideo.load();
-      }
-      heroVideo.muted = false;
-      heroVideo.classList.add('is-playing');
-      heroVideo.play().catch(() => {
-        heroVideo.muted = true;
-        heroVideo.play().catch(() => {});
-      });
-      heroSoundBtn.textContent = '🔊 旁白播放中 · 切回靜音';
-    } else {
-      heroVideo.muted = true;
-      heroVideo.pause();
-      heroSoundBtn.textContent = '🔇 靜音預覽 · 開啟旁白';
-    }
-  });
-}
-
-// 4. Accessible Tabs helper (Role Switcher + Species Video Hub).
-function bindTabs(tablistSelector) {
-  document.querySelectorAll(tablistSelector).forEach((tablist) => {
-    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-    const activate = (tab, moveFocus) => {
-      tabs.forEach((t) => {
-        const selected = t === tab;
-        t.setAttribute('aria-selected', String(selected));
-        t.tabIndex = selected ? 0 : -1;
-        const panel = document.getElementById(t.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !selected;
-      });
-      if (moveFocus) tab.focus();
-    };
-    tabs.forEach((tab, idx) => {
-      tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
-      tab.addEventListener('click', () => activate(tab, false));
-      tab.addEventListener('keydown', (e) => {
-        let next = idx;
-        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') next = 0;
-        else if (e.key === 'End') next = tabs.length - 1;
-        else return;
-        e.preventDefault();
-        activate(tabs[next], true);
-      });
-    });
-  });
-}
-bindTabs('.role-tabs');
-bindTabs('.vtab-list');
-
-// 5. Interactive Return Calculator (TWD / USD, 5 species).
-const calcRoot = document.getElementById('return-calc');
-if (calcRoot) {
-  const SPECIES_CFG = {
-    layer: {
-      name: '蛋雞（殼力旺）', product: '殼力旺', href: '/products/keliwang.html', unit: '羽',
-      minS: 1000, maxS: 200000, stepS: 1000, defS: 50000,
-      priceLabel: '雞蛋單價（每顆）：', minP: 2, maxP: 10, stepP: 0.1, defP: 4.2, pUnit: '顆',
-      basis: '計算依據：殼力旺破損率由 8.42% 降至 3.96%（挽回 4.46 個百分點破殼蛋），按年產 300 顆蛋估算可售增量。',
-      // 8.42% - 3.96% = 4.46 個百分點 (0.0446)
-      calcGainTwd: (scale, price) => Math.round(scale * 300 * 0.0446 * price),
-    },
-    broiler: {
-      name: '肉雞（足斤旺）', product: '足斤旺', href: '/products/zujinwang.html', unit: '羽／年',
-      minS: 5000, maxS: 500000, stepS: 5000, defS: 100000,
-      priceLabel: '毛雞出欄單價（每公斤）：', minP: 45, maxP: 110, stepP: 1, defP: 68, pUnit: '公斤',
-      basis: '計算依據：足斤旺出欄體重 +3.4–3.9%（採保守下限 3.4%）、胸肉 +15.24%、料肉比改善 2.5–3.2%，估算可售增量。',
-      calcGainTwd: (scale, price) => Math.round(scale * 2.2 * 0.034 * price),
-    },
-    shrimp: {
-      name: '養殖蝦（保苗旺）', product: '保苗旺', href: '/products/baomiaowang.html', unit: '萬尾',
-      minS: 10, maxS: 1000, stepS: 10, defS: 100,
-      priceLabel: '成蝦池邊單價（每公斤）：', minP: 180, maxP: 420, stepP: 5, defP: 260, pUnit: '公斤',
-      basis: '計算依據：保苗旺幼蝦育成率由 60% 拉升至 80%+（提升 20% 存活率），估算可售增量。',
-      calcGainTwd: (scale, price) => Math.round(scale * 10000 * 0.20 * 0.015 * price),
-    },
-    pig: {
-      name: '育肥豬（長膘旺）', product: '長膘旺', href: '/products/zhangbiaowang.html', unit: '頭／年',
-      minS: 200, maxS: 50000, stepS: 100, defS: 2000,
-      priceLabel: '育肥飼料單價（每公斤）：', minP: 12, maxP: 26, stepP: 0.5, defP: 16.5, pUnit: '公斤',
-      basis: '計算依據：長膘旺料肉比 2.8 → 2.0 目標（育肥 30→110kg 省料 56–64 kg，採下限 56 kg）、未消化殘渣 -74%。',
-      calcGainTwd: (scale, price) => Math.round(scale * 56 * price),
-    },
-    sow: {
-      name: '母豬（均仔旺）', product: '均仔旺', href: '/products/junzaiwang.html', unit: '頭母豬',
-      minS: 50, maxS: 5000, stepS: 10, defS: 300,
-      priceLabel: '斷奶仔豬單價（每頭）：', minP: 1500, maxP: 4000, stepS: 50, defP: 2400, pUnit: '頭',
-      basis: '計算依據：均仔旺母豬 PSY 21–22 → >28、每頭母豬年多斷奶 6–7 頭仔豬（採下限 6 頭）、離乳重 >10.0kg。',
-      calcGainTwd: (scale, price) => Math.round(scale * 6 * price),
-    },
-  };
-  const USD_RATE = 32;
-  let curSp = 'layer';
-  let curCurrency = calcRoot.dataset.defaultCurrency || 'TWD';
-
-  const scaleEl = document.getElementById('calc-scale');
-  const priceEl = document.getElementById('calc-price');
-  const scaleValEl = document.getElementById('calc-scale-val');
-  const priceLblEl = document.getElementById('calc-price-label');
-  const basisEl = document.getElementById('calc-basis');
-  const gainEl = document.getElementById('calc-gain');
-  const prodEl = document.getElementById('calc-product');
-  const linkEl = document.getElementById('calc-product-link');
-
-  const formatMoney = (twd) => {
-    if (curCurrency === 'USD') return `US$ ${Math.round(twd / USD_RATE).toLocaleString('en-US')}`;
-    return `NT$ ${Math.round(twd).toLocaleString('en-US')}`;
-  };
-
-  const renderCalc = () => {
-    const cfg = SPECIES_CFG[curSp];
-    const scale = Number(scaleEl.value);
-    const price = Number(priceEl.value);
-    scaleValEl.textContent = `${scale.toLocaleString('en-US')} ${cfg.unit}`;
-    const displayPrice = curCurrency === 'USD' ? `US$ ${(price / USD_RATE).toFixed(2)}` : `NT$ ${price}`;
-    priceLblEl.innerHTML = `${cfg.priceLabel}<strong>${displayPrice} / ${cfg.pUnit}</strong>`;
-    basisEl.textContent = cfg.basis;
-    gainEl.textContent = formatMoney(cfg.calcGainTwd(scale, price));
-    prodEl.textContent = cfg.product;
-    linkEl.href = cfg.href;
-  };
-
-  const applySpecies = (sp) => {
-    curSp = sp;
-    const cfg = SPECIES_CFG[sp];
-    scaleEl.min = cfg.minS; scaleEl.max = cfg.maxS; scaleEl.step = cfg.stepS; scaleEl.value = cfg.defS;
-    priceEl.min = cfg.minP; priceEl.max = cfg.maxP; priceEl.step = cfg.stepP; priceEl.value = cfg.defP;
-    calcRoot.querySelectorAll('.calc-sp').forEach((b) => {
-      const on = b.dataset.sp === sp;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    renderCalc();
-  };
-
-  calcRoot.querySelectorAll('.calc-sp').forEach((btn) => btn.addEventListener('click', () => applySpecies(btn.dataset.sp)));
-  calcRoot.querySelectorAll('.calc-cur').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      curCurrency = btn.dataset.cur;
-      calcRoot.querySelectorAll('.calc-cur').forEach((b) => {
-        const on = b.dataset.cur === curCurrency;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
-      renderCalc();
-    });
-  });
-  scaleEl.addEventListener('input', renderCalc);
-  priceEl.addEventListener('input', renderCalc);
-
-  const prefillBtn = document.getElementById('calc-prefill');
-  if (prefillBtn) {
-    prefillBtn.addEventListener('click', () => {
-      const cfg = SPECIES_CFG[curSp];
-      const input = document.getElementById('c-species');
-      if (input) {
-        input.value = `${cfg.name}｜規模 ${Number(scaleEl.value).toLocaleString('en-US')} ${cfg.unit}｜預估年增 ${gainEl.textContent}`;
-        input.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
-        input.focus();
-      }
-    });
-  }
-  applySpecies('layer');
-}
-
-// 6. Technical consultant form validation (native :user-invalid + accessible status).
-const consultForm = document.getElementById('consult-form');
-if (consultForm) {
-  const statusEl = document.getElementById('consult-status');
-  consultForm.addEventListener('submit', (e) => {
+  request.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!consultForm.checkValidity()) {
-      const firstInvalid = consultForm.querySelector(':invalid');
-      firstInvalid?.focus();
-      if (statusEl) statusEl.textContent = '請先補齊標示 * 的必填欄位。';
-      return;
-    }
-    if (statusEl) {
-      statusEl.textContent = '已記錄您的場域規模與聯絡方式，活力得® 技術顧問將於 1 個工作日內與您聯繫。';
-    }
-    consultForm.reset();
+    const mail = request.querySelector('[data-mail]')?.dataset.mail;
+    if (mail && ready()) location.href = `mailto:${mail}?subject=${encodeURIComponent('活力得技術諮詢')}&body=${encodeURIComponent(text())}`;
   });
 }
 
-// 7. Native <dialog closedby="any"> video player with declarative close & focus restoration.
-if (typeof HTMLDialogElement === 'function') {
-  const en = document.documentElement.lang === 'en';
-  const dialog = document.createElement('dialog');
-  dialog.id = 'video-dialog';
-  dialog.className = 'video-dialog';
-  dialog.setAttribute('closedby', 'any');
-  dialog.setAttribute('aria-label', en ? 'Video player' : '影片播放器');
-  dialog.innerHTML =
-    `<button class="video-dialog-close" type="button" commandfor="video-dialog" command="close" aria-label="${en ? 'Close video' : '關閉影片'}">×</button>` +
-    '<video controls playsinline preload="auto"></video>' +
-    '<a class="video-dialog-link" rel="noopener"></a>';
-  document.body.append(dialog);
-
-  const player = dialog.querySelector('video');
-  const link = dialog.querySelector('.video-dialog-link');
-  const playback = typeof window.bindResponsiveVideo === 'function' ? window.bindResponsiveVideo(player, dialog) : null;
-  let lastTrigger = null;
-
-  // Guarded fallback for browsers that do not yet support closedby="any".
-  if (!('closedBy' in HTMLDialogElement.prototype)) {
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
+/* 8. 影片播放器 */
+let dialog, player, playback, opener;
+function openFilm(trigger) {
+  if (!dialog) {
+    dialog = document.createElement('dialog');
+    dialog.className = 'player';
+    dialog.setAttribute('closedby', 'any');
+    dialog.innerHTML = `<div class="player-bar"><p></p><a rel="noopener"></a><form method="dialog"><button class="player-close">${say('關閉', 'Close')}</button></form></div><video controls playsinline preload="auto"></video>`;
+    document.body.append(dialog);
+    player = dialog.querySelector('video');
+    playback = window.bindResponsiveVideo?.(player, dialog);
+    if (!('closedBy' in HTMLDialogElement.prototype)) dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => {
+      if (playback) playback.clear(); else { player.pause(); player.removeAttribute('src'); }
+      opener?.focus();
+      document.dispatchEvent(new Event('visibilitychange'));
     });
   }
-
-  dialog.addEventListener('close', () => {
-    if (playback) playback.clear();
-    else { player.pause(); player.removeAttribute('src'); }
-    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
-  });
-
-  document.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-full]');
-    if (!trigger || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    lastTrigger = trigger;
-    previews.forEach((video) => video.pause());
-    if (playback) {
-      playback.select({
-        landscape: { src: trigger.dataset.full, poster: trigger.dataset.fullPoster },
-        portrait: { src: trigger.dataset.fullPortrait, poster: trigger.dataset.fullPortraitPoster },
-      });
-    } else {
-      player.src = trigger.dataset.full;
-    }
-    player.querySelectorAll('track').forEach((t) => t.remove());
-    if (trigger.dataset.vtt) {
-      const track = document.createElement('track');
-      track.kind = 'captions';
-      track.srclang = en ? 'en' : 'zh-Hant';
-      track.label = en ? 'Captions' : '繁體中文字幕';
-      track.src = trigger.dataset.vtt;
-      track.default = true;
-      player.append(track);
-    }
-    player.setAttribute('aria-label', trigger.dataset.title || '');
-    link.href = trigger.dataset.watch || trigger.getAttribute('href') || '';
-    link.textContent = en ? 'Open full page ↗' : '前往完整頁面 ↗';
-    dialog.showModal();
-    player.muted = false;
-    player.play().catch(() => { player.muted = true; player.play().catch(() => {}); });
-  });
+  opener = trigger;
+  const d = trigger.dataset;
+  previews.forEach(stop);
+  document.getElementById('reel-video')?.pause();
+  activate(null);
+  dialog.setAttribute('aria-label', d.title);
+  dialog.querySelector('p').textContent = d.title;
+  const link = dialog.querySelector('a');
+  link.href = d.watch;
+  link.textContent = say('影片頁面', 'Video page');
+  if (playback) playback.select({ landscape: { src: d.full, poster: d.fullPoster }, portrait: {} });
+  else Object.assign(player, { src: d.full, poster: d.fullPoster });
+  dialog.showModal();
+  player.muted = false;
+  player.play().catch(() => { player.muted = true; player.play().catch(() => {}); });
 }
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-full]');
+  if (!trigger || trigger.classList.contains('reel-tab') || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || typeof HTMLDialogElement !== 'function') return;
+  e.preventDefault();
+  openFilm(trigger);
+});
 
-// 8. Gentle non-blocking Geo-IP / locale suggestion banner for Mainland China visitors.
-const geoBanner = document.getElementById('geo-banner');
-if (geoBanner && typeof geoBanner.showPopover === 'function') {
-  const navLang = (navigator.language || '').toLowerCase();
-  const dismissed = sessionStorage.getItem('rt_geo_dismissed') === '1';
-  if ((navLang === 'zh-cn' || navLang === 'zh-hans') && !dismissed) {
-    geoBanner.showPopover();
+/* 9. 語言：依瀏覽器語言提示一次，不強制轉址 */
+const suggest = document.getElementById('suggest');
+if (suggest) {
+  const key = 'hld-lang-hint';
+  const lang = (navigator.language || '').toLowerCase();
+  const want = /^zh-(cn|sg|hans)/.test(lang) ? 'zh-hans' : lang.startsWith('zh') ? '' : 'en';
+  let seen = false;
+  try { seen = localStorage.getItem(key) === '1'; } catch { /* 無痕模式 */ }
+  const remember = () => { try { localStorage.setItem(key, '1'); } catch { /* 無痕模式 */ } };
+  if (want && !seen) {
+    suggest.querySelectorAll('a').forEach((a) => { a.hidden = a.dataset.for !== want; a.addEventListener('click', remember); });
+    suggest.hidden = false;
+    suggest.querySelector('button').addEventListener('click', () => { suggest.hidden = true; remember(); });
   }
-  const stayBtn = geoBanner.querySelector('.geo-stay');
-  if (stayBtn) {
-    stayBtn.addEventListener('click', () => sessionStorage.setItem('rt_geo_dismissed', '1'));
-  }
+  document.querySelectorAll('.lang-switch a').forEach((a) => a.addEventListener('click', remember));
 }
+/* 切換語言時保留目前段落 */
+document.querySelectorAll('.lang-switch a').forEach((a) => a.addEventListener('click', () => { if (location.hash) a.hash = location.hash; }));
