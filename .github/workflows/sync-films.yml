@@ -1,0 +1,32 @@
+# 每天讀影音館目錄；影片有新增或換版才重建主站並發布，沒有變動就不動作。
+name: Sync films
+on:
+  schedule:
+    - cron: "0 20 * * *"   # 台灣時間 04:00
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: sync-films
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - name: Read the published film catalogue
+        run: python -X utf8 media_catalog.py
+      - name: Rebuild and publish when the catalogue changed
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          if git diff --quiet -- media_catalog.json; then echo "No film changes"; exit 0; fi
+          python -X utf8 build_site.py --offline
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Sync films from the video library"
+          git push
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"

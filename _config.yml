@@ -9,3 +9,5 @@ exclude:
   - sitemap_dates.json
   - .gitattributes
   - .gitignore
+  - media_catalog.json
+  - requirements.txt
