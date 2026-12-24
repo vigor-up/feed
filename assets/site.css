@@ -329,6 +329,7 @@ footer{background:var(--deep);color:#d5e3e4}
 .foot-brand img{width:5rem;background:#fff;border-radius:var(--r);padding:.4rem}
 .foot-brand strong{display:block;color:#fff;font-size:1.4rem;line-height:1.4}
 .foot-brand p{max-width:22em}
+.foot-mail{display:block;width:fit-content;margin-top:.6rem;padding:.35rem 0;color:var(--mint);font-weight:600;text-decoration:underline;text-underline-offset:.3em}
 .foot li a{display:inline-block;padding:.35rem 0}
 .foot li a:hover{color:#fff;text-decoration:underline;text-underline-offset:.3em}
 .foot-end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.25rem 2rem;border-top:1px solid var(--line-dark)}

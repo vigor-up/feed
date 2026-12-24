@@ -219,6 +219,7 @@ if (calc) {
 const request = document.getElementById('request-form');
 if (request) {
   const status = document.getElementById('request-status');
+  const { mail } = request.querySelector('[data-mail]').dataset;
   const text = () => {
     const d = new FormData(request);
     return `活力得技術諮詢需求單\n牧場或飼料廠：${d.get('org')}\n物種與規模：${d.get('species')}\n想改善的指標：${d.get('goal')}`;
@@ -235,15 +236,16 @@ if (request) {
     if (!ready()) return;
     try {
       await navigator.clipboard.writeText(text());
-      status.textContent = '已複製，可直接貼給您的技術顧問。';
+      status.textContent = `已複製，可貼進郵件寄到 ${mail}。`;
     } catch {
-      status.textContent = '這個瀏覽器不允許複製，請截圖後傳給您的技術顧問。';
+      status.textContent = `這個瀏覽器不允許複製，請改用寄信按鈕，或來信 ${mail}。`;
     }
   });
   request.addEventListener('submit', (e) => {
     e.preventDefault();
-    const mail = request.querySelector('[data-mail]')?.dataset.mail;
-    if (mail && ready()) location.href = `mailto:${mail}?subject=${encodeURIComponent('活力得技術諮詢')}&body=${encodeURIComponent(text())}`;
+    if (!ready()) return;
+    status.textContent = `正在開啟您的郵件 App；若沒有反應，請複製需求單寄到 ${mail}。`;
+    location.href = `mailto:${mail}?subject=${encodeURIComponent('活力得技術諮詢')}&body=${encodeURIComponent(text())}`;
   });
 }
 

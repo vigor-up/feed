@@ -219,6 +219,7 @@ if (calc) {
 const request = document.getElementById('request-form');
 if (request) {
   const status = document.getElementById('request-status');
+  const { mail } = request.querySelector('[data-mail]').dataset;
   const text = () => {
     const d = new FormData(request);
     return `活力得技术咨询需求单\n牧场或饲料厂：${d.get('org')}\n物种与规模：${d.get('species')}\n想改善的指标：${d.get('goal')}`;
@@ -235,15 +236,16 @@ if (request) {
     if (!ready()) return;
     try {
       await navigator.clipboard.writeText(text());
-      status.textContent = '已复制，可直接贴给您的技术顾问。';
+      status.textContent = `已复制，可贴进邮件寄到 ${mail}。`;
     } catch {
-      status.textContent = '这个浏览器不允许复制，请截图后传给您的技术顾问。';
+      status.textContent = `这个浏览器不允许复制，请改用寄信按钮，或来信 ${mail}。`;
     }
   });
   request.addEventListener('submit', (e) => {
     e.preventDefault();
-    const mail = request.querySelector('[data-mail]')?.dataset.mail;
-    if (mail && ready()) location.href = `mailto:${mail}?subject=${encodeURIComponent('活力得技术咨询')}&body=${encodeURIComponent(text())}`;
+    if (!ready()) return;
+    status.textContent = `正在开启您的邮件 App；若没有反应，请复制需求单寄到 ${mail}。`;
+    location.href = `mailto:${mail}?subject=${encodeURIComponent('活力得技术咨询')}&body=${encodeURIComponent(text())}`;
   });
 }
 

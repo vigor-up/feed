@@ -27,6 +27,6 @@ python -X utf8 build_site.py            # 先讀影音館最新目錄
 python -X utf8 build_site.py --offline  # 沿用上次目錄
 ```
 
-諮詢信箱：在 `site_data.py` 設定 `CONTACT_EMAIL` 後，需求單會多一顆寄信按鈕；未設定時只提供複製。
+諮詢信箱：`site_data.py` 的 `CONTACT_EMAIL`，用於需求單寄信鈕、頁尾與結構化資料。寄信鈕會開啟訪客自己的郵件程式，本站不收集或傳送表單資料。
 
 首頁影片規則見 [首頁影片 SSOT](docs/HERO_CAROUSEL_SSOT.md)，圖片採用與拒用規則見 [視覺素材 SSOT](docs/VISUAL_ASSET_SSOT.md)。`main` 分支推送會更新 GitHub Pages。
