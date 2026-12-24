@@ -270,7 +270,7 @@ def _write(rel, lang, out_lang, title, description, body, og, names, graph, trai
     if rel:
         crumbs.append((re.split(r"[｜|]", title)[0].strip(), canonical))
     nodes = [
-        {"@type": "Organization", "@id": SITE + "/#org", "name": brand, "alternateName": "活力得®" if lang == "en" else "Huolide®", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": LOGO}, "sameAs": [VIDEO + "/"]},
+        {"@type": "Organization", "@id": SITE + "/#org", "name": brand, "alternateName": "活力得®" if lang == "en" else "Huolide®", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": LOGO}, "email": data.CONTACT_EMAIL, "sameAs": [VIDEO + "/"]},
         {"@type": "WebSite", "@id": url("", out_lang) + "#site", "name": brand, "url": url("", out_lang), "inLanguage": code, "publisher": {"@id": SITE + "/#org"}},
         {"@type": "WebPage", "@id": canonical + "#page", "name": title, "url": canonical, "description": description, "inLanguage": code,
          "isPartOf": {"@id": url("", out_lang) + "#site"}, "primaryImageOfPage": og_variant(og), "breadcrumb": {"@id": canonical + "#crumbs"}},
@@ -307,7 +307,7 @@ def _write(rel, lang, out_lang, title, description, body, og, names, graph, trai
         f'<nav class="site-nav" aria-label="{conv(c["navlabel"])}"><button type="button" class="menu-button" popovertarget="site-menu">{conv(c["menu"])}</button><ul id="site-menu" popover>{nav}</ul></nav>'
         f'{lang_switch(rel, out_lang)}<a class="header-action" href="{action}">{conv(c["action"][0])}</a></div></header>\n'
         f'<main id="main">{crumb_html}{localize(conv(ui.clean(body)))}</main>\n'
-        f'<footer><div class="wrap foot"><div class="foot-brand"><img src="/assets/logo-192.webp" alt="" width="192" height="161" loading="lazy"><p><strong>{c["brand"]}<sup>®</sup></strong>{conv(c["tag"])}</p></div>'
+        f'<footer><div class="wrap foot"><div class="foot-brand"><img src="/assets/logo-192.webp" alt="" width="192" height="161" loading="lazy"><p><strong>{c["brand"]}<sup>®</sup></strong>{conv(c["tag"])}<a class="foot-mail" href="mailto:{data.CONTACT_EMAIL}">{data.CONTACT_EMAIL}</a></p></div>'
         f'<div><h2>{conv(c["products"])}</h2><ul>{plinks}</ul></div><div><h2>{conv(c["learn"])}</h2><ul>{nav}<li><a href="{VIDEO}/" hreflang="zh-Hans-CN" rel="noopener">{conv(c["cn"])}</a></li></ul></div></div>'
         f'<div class="wrap foot-end"><span>{conv(c["mark"])}</span>{lang_switch(rel, out_lang)}</div></footer>\n</body>\n</html>\n')
     out = ROOT / {"zh": "", "hans": "zh-cn", "en": "en"}[out_lang] / (rel + "index.html" if rel == "" or rel.endswith("/") else rel)
@@ -405,14 +405,14 @@ def roles_section() -> str:
 
 
 def request_section() -> str:
-    """需求單：在瀏覽器內整理成文字供複製；site_data.CONTACT_EMAIL 填入後，多一顆直接寄信鈕。"""
-    mail = getattr(data, "CONTACT_EMAIL", "")
-    send = f'<button type="submit" class="button solid" data-mail="{ui.q(mail)}">用電子郵件寄出</button>' if mail else ""
-    return (f'<section class="request" id="consult"><div class="wrap split"><div><h2>把場裡的條件<br>整理成一張需求單。</h2><p class="lead">填好物種、規模和想改善的指標，複製後交給您的活力得技術顧問，對方就能直接回覆添加比例與追蹤方式。</p></div>'
+    """需求單：在瀏覽器內整理成文字供複製；寄信鈕會開啟訪客自己的郵件程式，收件人為 site_data.CONTACT_EMAIL。"""
+    mail = data.CONTACT_EMAIL
+    send = f'<button type="submit" class="button solid" data-mail="{ui.q(mail)}">用電子郵件寄出</button>'
+    return (f'<section class="request" id="consult"><div class="wrap split"><div><h2>把場裡的條件<br>整理成一張需求單。</h2><p class="lead">填好物種、規模和想改善的指標，寄到 <a class="text-link" href="mailto:{mail}">{mail}</a>，技術顧問就能直接回覆添加比例與追蹤方式。</p></div>'
             f'<form id="request-form" novalidate><label for="r-org">牧場或飼料廠</label><input id="r-org" name="org" autocomplete="organization" required>'
             f'<label for="r-species">物種與規模</label><input id="r-species" name="species" required placeholder="例如：蛋雞 50,000 羽">'
             f'<label for="r-goal">想改善的指標</label><textarea id="r-goal" name="goal" rows="3" required placeholder="例如：破損率、料肉比、離乳重"></textarea>'
-            f'<div class="actions"><button type="button" class="button solid" id="request-copy">複製需求單</button>{send}</div><p id="request-status" role="status"></p></form></div></section>')
+            f'<div class="actions">{send}<button type="button" class="button outline" id="request-copy">複製需求單</button></div><p id="request-status" role="status"></p></form></div></section>')
 
 
 def market_taxonomy() -> str:
