@@ -13,7 +13,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 import hashlib
 import json
-import os
 import re
 import subprocess
 import sys
@@ -145,10 +144,8 @@ SCI_TITLES = {re.sub(r"-r\d+$", "", s): t for s, t, _, _ in SCI_NEW} | {
 SCI_TITLES["sci-v34"] = "脂肪酶和乳化劑，差在打散還是剪開？"
 FILM_TITLES = {"p5-v04": "豆粕蛋白被浪費？蛋白酶剪開抗營養因子", "brand-v05": "同樣的料，為什麼隔壁欄賺更多？"}
 HANS, HANT = OpenCC("t2s"), OpenCC("s2tw")
-# 新版品牌層已上線的頁面（網址, 語言）；其餘頁面審核通過後改成 None＝全部套用。環境變數 BRAND_ALL=1 可先產生全站審核版
-BRAND_PAGES: set[tuple[str, str]] | None = {("", "zh")}
-if os.environ.get("BRAND_ALL"):
-    BRAND_PAGES = None
+# 品牌層套用範圍：None＝全站；要只留部分頁面時改成 {(網址, 語言), …}
+BRAND_PAGES: set[tuple[str, str]] | None = None
 
 
 def branded(rel: str, lang: str) -> bool:

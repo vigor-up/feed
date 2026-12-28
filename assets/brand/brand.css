@@ -3,8 +3,9 @@
    標題與數字同一套字（未來熒黑窄體粗體，SIL OFL 1.1，只含頁面用到的字）；琥珀色只給自家數字與播放進度 */
 @font-face{font-family:"HLD SC";src:url(hld-sc.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"HLD TC";src:url(hld-tc.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"HLD TX";src:url(hld-tx.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"HLD fallback";src:local("PingFang SC"),local("PingFang TC"),local("Microsoft YaHei"),local("Microsoft JhengHei"),local("Noto Sans CJK SC");size-adjust:90%}
-:root{--num:"HLD TC","HLD fallback",sans-serif;--display:var(--num)}
+:root{--num:"HLD TC","HLD TX","HLD fallback",sans-serif;--display:var(--num)}
 :root:lang(zh-Hans){--num:"HLD SC","HLD fallback","PingFang SC","Microsoft YaHei",sans-serif}
 ::selection{background:var(--mint);color:var(--deep)}
 h1,h2,.d{font-family:var(--display);font-weight:700;letter-spacing:.01em}

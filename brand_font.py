@@ -47,13 +47,24 @@ def build(kind: str, pages: list[str]) -> None:
         p.feed(html)
         chars |= p.chars
     chars -= {"\n", "\r", "\t"}
+    missing = _write(kind, chars, kind)
+    if kind == "TC" and missing:
+        # 繁體字體少了「值、清、真」等幾個字，改由同一套字的簡體版補
+        missing = _write("SC", set(missing), "TX")
+    if missing:
+        print(f"FONT {kind} 字體沒有：{missing}")
+
+
+def _write(source: str, chars: set[str], name: str) -> list[str]:
     o = subset.Options()
     o.flavor, o.hinting, o.layout_features = "woff2", False, ["kern", "palt", "locl", "tnum", "ccmp"]
-    font = subset.load_font(str(ROOT / f"fonts/GlowSans{kind}-Condensed-Bold.woff2"), o)
+    o.desubroutinize = name == "TX"
+    font = subset.load_font(str(ROOT / f"fonts/GlowSans{source}-Condensed-Bold.woff2"), o)
     missing = sorted(c for c in chars if ord(c) not in font.getBestCmap())
     s = subset.Subsetter(o)
     s.populate(text="".join(sorted(chars)))
     s.subset(font)
-    out = ROOT / f"assets/brand/hld-{kind.lower()}.woff2"
+    out = ROOT / f"assets/brand/hld-{name.lower()}.woff2"
     subset.save_font(font, str(out), o)
-    print(f"FONT {kind} 字數={len(chars)} {out.stat().st_size // 1024} KB" + (f" 字體沒有：{missing}" if missing else ""))
+    print(f"FONT {name} 字數={len(chars) - len(missing)} {out.stat().st_size // 1024} KB")
+    return missing

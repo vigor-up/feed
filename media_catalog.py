@@ -79,7 +79,9 @@ def refresh() -> list[dict]:
         lists = list(pool.map(lambda p: _get(f"{VIDEO}/p/{p}/"), PRODUCTS))
     films = [f for f, good in zip(films, ok) if good]
     for product, html in zip(PRODUCTS, lists):
-        linked = set(re.findall(r"/s/(sci-[\w-]+)/", html))
+        # 只看產品頁的科普影片區；機轉說明也會連到共用的技術片，不能算進產品
+        block = re.search(r'id="science".*?</section>', html, re.S)
+        linked = set(re.findall(r"/s/(sci-[\w-]+)/", block.group(0) if block else ""))
         for f in films:
             if f["watch"].rstrip("/").rsplit("/", 1)[-1] in linked:
                 f["product"] = product
