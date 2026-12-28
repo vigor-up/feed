@@ -24,7 +24,8 @@ COMPARE = [
     {"title": "Available monomeric silicon", "note": "Supports collagen cross-linking and bone, hoof and shell mineralization.", "ours": "≥80%", "ours_label": "Bioactive free silicon", "other": "Poor", "other_label": "Inorganic or polymerized silicon"},
     {"title": "HPLC batch variance", "note": "Every batch is released against its chromatographic fingerprint.", "ours": "2.3%", "ours_label": "Tested batch by batch", "other": "Untracked", "other_label": "Typical blended additives"},
 ]
-COMPARE_COPY = {"h2": "Both are feed additives.<br>The process sets them apart.", "cols": ("Measure", "Huolide®", "Conventional"), "link": ("Reactor and process", "/en/technology.html")}
+COMPARE_COPY = {"h2": "Both are feed additives.<br>The process sets them apart.", "cols": ("Measure", "Huolide®", "Conventional"), "link": ("Reactor and process", "/en/technology.html"),
+                "alts": ("Vortices inside the continuous Taylor-vortex reactor", "Protease molecule with its catalytic centre in amber", "Dense trabecular bone", "Liquid chromatography trace")}
 CALC = {"h2": "Enter your herd or flock size.<br>See the extra you could sell.", "p": "Based on field data. Move the sliders for scale and price to see the annual gain.", "species_label": "Species", "currency_label": "Currency",
         "species": [("layer", "Layers"), ("broiler", "Broilers"), ("shrimp", "Shrimp"), ("pig", "Finishing pigs"), ("sow", "Sows")], "currency": [("USD", "USD"), ("TWD", "TWD")],
         "scale": "Scale", "out": "Estimated annual gain"}
@@ -65,7 +66,7 @@ def build(bs) -> None:
         "metrics": [("21–22 → >28", "PSY, pigs weaned per sow per year"), ("8.42% → 3.96%", "Eggshell breakage"), ("+15.24%", "Broiler breast yield"), ("60% → 80%", "Juvenile shrimp survival")]}, "en")
     home += f'<section class="wrap block" id="products">{bs.head("Six product lines,<br>one for each field problem", ("Browse by species", "/en/products/"))}<div class="product-grid">{cards}</div></section>'
     home += f'<section class="latest"><div class="wrap">{bs.head("Latest films", ("All films", "/en/stories.html"), NOTE)}</div>{ui.rail([ui.film_card(f, title(f), "en", short[f["product"]] if f["product"] else "Technology") for f in latest], "Latest films")}</section>'
-    home += ui.compare(COMPARE, COMPARE_COPY) + ui.calculator(CALC, "USD", "/en/")
+    home += bs.tech_block("", "en", COMPARE, COMPARE_COPY) + ui.calculator(CALC, "USD", "/en/")
     page("", "Huolide® feed additives for swine, poultry and aquaculture", "Huolide® pairs recombinant protease with bioactive free silicon. Field data and films for pigs, poultry, fish and shrimp.", home, og="sow",
          graph=[ui.video_node(brand, titles["brand-v05"], "How recombinant protease and bioactive free silicon turn feed into saleable output.", "en")])
 
@@ -73,7 +74,7 @@ def build(bs) -> None:
     tech = bs.inner_hero("Protein utilization,<br>linked to structure.", "A recombinant C-family serine protease cuts protein into absorbable peptides. Bioactive free silicon supports bone, hoof and shell. Both work in a single material.", ui.stage(tf[0], title(tf[0]), bs.scene("science"), "en"))
     tech += (f'<section class="wrap block pair"><article>{bs.pane_video("triad", "Structure of the Ser-His-Asp triad protease")}<h2>Recombinant protease</h2><p>The serine protease hydrolyses protein through its Ser–His–Asp catalytic triad, supplying small peptides and amino acids.</p></article>'
              f'<article>{bs.pane_video("silicon", "Free monomeric silicon and helical framework")}<h2>Bioactive free silicon</h2><p>Free-silicon components connect the collagen matrix, bone mineralization and shell structure, on the same material axis as protein utilization.</p></article></section>')
-    tech += ui.compare(COMPARE, {**COMPARE_COPY, "link": None})
+    tech += bs.tech_block("technology.html", "en", COMPARE, {**COMPARE_COPY, "link": None})
     tech += (f'<section class="wrap block">{bs.head("The process and the<br>mode of action", None, NOTE)}{ui.wall([ui.film_card(f, title(f), "en") for f in tf[1:]])}</section>'
              f'<section class="banner"><div class="wrap"><h2>Add recombinant lipase<br>and 1+1≫2.</h2><a class="button solid" href="/en/lipase.html">Applications and results by species</a></div></section>')
     page("technology.html", "Protease, free silicon and continuous-flow technology | Huolide®", "Inside Huolide®: a Ser-His-Asp triad protease, over 80% available monomeric silicon, and a continuous-flow reactor with 2.3% HPLC batch variance.", tech, og="sow",

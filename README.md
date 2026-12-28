@@ -13,6 +13,7 @@
 | `ui.py` | 共用版面元件 |
 | `media_catalog.py` | 讀影音館 sitemap 與頁面資料，寫成 `media_catalog.json` |
 | `site_data.py`、`modern_modules.py`、`en_content.json` | 文案與產品數據 |
+| `assets/brand/`、`brand_font.py`、`fonts/` | 與影音館共用的品牌層：`brand.css`、技術對照配圖、標題字體（未來熒黑，SIL OFL 1.1；每次建置只取頁面用到的字）。套用範圍見 `build_site.py` 的 `BRAND_PAGES` |
 | `assets/site.css`、`assets/site.js` | 樣式與互動（`site.hans.js` 由建置產生，勿手改） |
 
 ## 影片自動帶入

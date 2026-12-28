@@ -118,6 +118,25 @@ def compare(rows: list[dict], copy: dict) -> str:
             f'<table class="compare-table"><thead><tr><th scope="col">{copy["cols"][0]}</th><th scope="col">{copy["cols"][1]}</th><th scope="col">{copy["cols"][2]}</th></tr></thead><tbody>{body}</tbody></table></div></section>')
 
 
+KAT = "10<sup>7</sup>–10<sup>10</sup>×"  # 標題字體沒有上標數字，改用標記
+
+
+def proofs(rows: list[dict], copy: dict) -> str:
+    """技術對照：第一項配反應器大圖，其餘三項並排；圖為自製渲染，在 assets/brand/。"""
+    def img(name: str, widths: tuple, size: tuple, sizes: str, alt: str) -> str:
+        src = lambda w: f"/assets/brand/{name}-{w}.webp"
+        return (f'<img src="{src(widths[-1])}" srcset="{", ".join(f"{src(w)} {w}w" for w in widths)}" width="{size[0]}" height="{size[1]}" sizes="{sizes}" alt="{q(alt)}" loading="lazy" decoding="async">')
+    def item(r: dict, picture: str, lead: bool = False) -> str:
+        return (f'<article class="proof{" lead-proof" if lead else ""}">{picture}<div><h3>{escape(r["title"])}</h3><p class="why">{escape(r["note"])}</p><div class="vs">'
+                f'<div class="ours"><strong class="num">{escape(r["ours"])}</strong><span>{escape(r["ours_label"])}</span></div>'
+                f'<div class="old"><strong class="num">{escape(r["other"])}</strong><span>{escape(r["other_label"])}</span></div></div></div></article>')
+    alt = copy["alts"]
+    first = item(rows[0], img("reactor", (800, 1280, 1920), (1920, 1080), "100vw", alt[0]), True)
+    rest = "".join(item(r, img(n, (480, 960), (960, 540), "(min-width:760px) 31vw, 100vw", a)) for r, n, a in zip(rows[1:], ("enzyme", "bone", "hplc"), alt[1:]))
+    link = f'<a class="text-link" href="{copy["link"][1]}">{escape(copy["link"][0])}</a>' if copy.get("link") else ""
+    return (f'<section class="proofs" id="moat"><div class="wrap"><div class="section-head"><div><h2>{copy["h2"]}</h2></div>{link}</div>{first}<div class="proof-set">{rest}</div></div></section>')
+
+
 def calculator(copy: dict, currency: str, home: str) -> str:
     sp = "".join(f'<button type="button" class="calc-sp" data-sp="{k}" aria-pressed="{"true" if i == 0 else "false"}">{escape(v)}</button>' for i, (k, v) in enumerate(copy["species"]))
     cur = "".join(f'<button type="button" class="calc-cur" data-cur="{k}" aria-pressed="{"true" if k == currency else "false"}">{escape(v)}</button>' for k, v in copy["currency"])

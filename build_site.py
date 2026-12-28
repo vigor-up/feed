@@ -13,11 +13,13 @@ from html.parser import HTMLParser
 from pathlib import Path
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
 
 from opencc import OpenCC
+import brand_font
 import media_catalog
 import modern_modules as mm
 import site_data as data
@@ -143,11 +145,26 @@ SCI_TITLES = {re.sub(r"-r\d+$", "", s): t for s, t, _, _ in SCI_NEW} | {
 SCI_TITLES["sci-v34"] = "脂肪酶和乳化劑，差在打散還是剪開？"
 FILM_TITLES = {"p5-v04": "豆粕蛋白被浪費？蛋白酶剪開抗營養因子", "brand-v05": "同樣的料，為什麼隔壁欄賺更多？"}
 HANS, HANT = OpenCC("t2s"), OpenCC("s2tw")
+# 新版品牌層已上線的頁面（網址, 語言）；其餘頁面審核通過後改成 None＝全部套用。環境變數 BRAND_ALL=1 可先產生全站審核版
+BRAND_PAGES: set[tuple[str, str]] | None = {("", "zh")}
+if os.environ.get("BRAND_ALL"):
+    BRAND_PAGES = None
+
+
+def branded(rel: str, lang: str) -> bool:
+    return BRAND_PAGES is None or (rel, lang) in BRAND_PAGES
+
+
+def tech_block(rel: str, lang: str, rows: list[dict], copy: dict) -> str:
+    """技術對照區：新版頁面用配圖版，其餘沿用表格。zh 的內容同時供繁體與簡體頁使用，由 _write 依頁面挑選。"""
+    return f"<!--table-->{ui.compare(rows, copy)}<!--/table--><!--proofs-->{ui.proofs(rows, copy)}<!--/proofs-->"
+
+
 # 兩岸用詞：左＝繁體頁寫法，右＝簡體頁寫法（轉成簡體字之後替換）
 CN_TERMS = [("吴郭鱼", "罗非鱼"), ("奈米", "纳米"), ("机转", "机理"), ("离乳", "断奶"), ("影音馆", "视频馆"), ("影音", "视频"), ("影片", "视频"),
             ("胺基酸", "氨基酸"), ("饲料转换率", "饲料转化率"), ("电宰", "屠宰"), ("鲑鱼", "三文鱼"), ("网路", "网络"),
             ("计画", "计划"), ("资讯", "信息"), ("电子信箱", "电子邮箱"), ("萤幕", "屏幕")]
-TW_TERMS = [("羅非魚", "吳郭魚"), ("四指馬鲅（午仔魚）", "午仔魚"), ("四指馬鮁（午仔魚）", "午仔魚"), ("三文魚", "鮭魚"), ("納米", "奈米"), ("斷奶重", "離乳重"),
+TW_TERMS = [("遊離", "游離"), ("羅非魚", "吳郭魚"), ("四指馬鲅（午仔魚）", "午仔魚"), ("四指馬鮁（午仔魚）", "午仔魚"), ("三文魚", "鮭魚"), ("納米", "奈米"), ("斷奶重", "離乳重"),
             ("視頻", "影片"), ("裏", "裡"), ("遊不動", "游不動"), ("飼料轉化率", "飼料轉換率")]
 
 CATALOG: dict[str, dict] = {}
@@ -288,6 +305,14 @@ def _write(rel, lang, out_lang, title, description, body, og, names, graph, trai
         suggest = (f'<div class="suggest" id="suggest" hidden><a data-for="zh-hans" lang="zh-Hans" href="{url(rel, "hans").removeprefix(SITE)}">切换到简体中文</a>'
                    f'<a data-for="en" lang="en" href="{url(rel, "en").removeprefix(SITE)}">View this page in English</a><button type="button" aria-label="關閉語言提示">×</button></div>')
     js = "site.hans.js" if out_lang == "hans" else "site.js"
+    new = branded(rel, out_lang)
+    drop = "table" if new else "proofs"
+    body = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", body, flags=re.S)
+    body = re.sub(r"<!--/?(?:table|proofs)-->", "", body)
+    if new:
+        body = re.sub(r">([^<]*)10⁷–10¹⁰×", lambda m: f">{m[1]}{ui.KAT}", body)
+    font = "sc" if out_lang == "hans" else "tc"
+    brand_css = f'<link rel="preload" href="/assets/brand/hld-{font}.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="{asset("brand/brand.css")}">\n' if new else ""
     action = c["action"][1] if rel == "" else home + c["action"][1]
     html = (
         f'<!doctype html>\n<html lang="{html_lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
@@ -299,7 +324,7 @@ def _write(rel, lang, out_lang, title, description, body, og, names, graph, trai
         f'<meta property="og:url" content="{canonical}">\n<meta property="og:image" content="{og_variant(og)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
         f'<meta property="og:image:alt" content="{conv(ui.q(re.split("[｜|]", title)[0].strip()))}">\n<meta name="twitter:card" content="summary_large_image">\n'
         f'<link rel="icon" type="image/webp" href="/assets/logo-192.webp">\n<link rel="apple-touch-icon" href="/assets/huolide-36751031.png">\n'
-        f'<link rel="preconnect" href="{MEDIA}">\n<link rel="stylesheet" href="{asset("site.css")}">\n'
+        f'<link rel="preconnect" href="{MEDIA}">\n<link rel="stylesheet" href="{asset("site.css")}">\n{brand_css}'
         f'<script src="{asset("protect.js")}" defer></script>\n<script src="{asset("responsive-video.js")}" defer></script>\n<script src="{asset(js)}" defer></script>\n'
         f'{mm.SPECULATION_RULES}\n<script type="application/ld+json">{schema}</script>\n</head>\n<body>\n'
         f'<a class="skip" href="#main">{conv(c["skip"])}</a>\n{suggest}'
@@ -387,7 +412,8 @@ COMPARE_ZH = [
     {"title": "可利用單體硅", "note": "支持膠原交聯與骨、蹄、蛋殼、蝦殼礦化。", "ours": "≥80%", "ours_label": "活性游離單體硅", "other": "難吸收", "other_label": "無機硅、聚合態硅易聚合"},
     {"title": "HPLC 批間差", "note": "每批依層析指紋放行，配方師算得準。", "ours": "2.3%", "ours_label": "逐批檢驗放行", "other": "難追蹤", "other_label": "一般複合添加劑"},
 ]
-COMPARE_COPY = {"h2": "同樣叫添加劑，<br>差在製程和分子。", "cols": ("比較項目", "活力得®", "傳統做法"), "link": ("看反應器與製程", "/technology.html")}
+COMPARE_COPY = {"h2": "同樣叫添加劑，<br>差在製程和分子。", "cols": ("比較項目", "活力得®", "傳統做法"), "link": ("看反應器與製程", "/technology.html"),
+                "alts": ("連續流泰勒渦流反應器內的渦流", "蛋白酶分子，催化中心以琥珀色標示", "緻密的骨小梁結構", "高效液相層析圖譜")}
 CALC_ZH = {"h2": "輸入飼養規模，<br>算出一年多賣多少。", "p": "用田間數據換算：拉動規模與單價，立即看到年度可售增量。", "species_label": "選擇養殖物種", "currency_label": "顯示幣別",
            "species": [("layer", "蛋雞"), ("broiler", "肉雞"), ("shrimp", "養殖蝦"), ("pig", "育肥豬"), ("sow", "母豬")], "currency": [("TWD", "新台幣"), ("USD", "美元")],
            "scale": "飼養規模", "out": "年度可售增量估計", "prefill": "帶入需求單"}
@@ -492,7 +518,7 @@ def build(offline: bool = False) -> None:
         "metrics": [("21–22 → >28", "母豬 PSY，每年每頭斷奶仔豬"), ("8.42% → 3.96%", "蛋殼破損率"), ("+15.24%", "肉雞胸肉產量"), ("60% → 80%", "幼蝦育成率")]}, "zh")
     home += f'<section class="wrap block">{head("對準現場問題的<br>六條產品線", ("依物種找產品", "/products/"))}<div class="product-grid">{cards}</div></section>'
     home += f'<section class="latest"><div class="wrap">{head("最新影片", ("看全部影片", "/stories.html"))}</div>{ui.rail([ui.film_card(f, film_title(f), "zh", NAMES[f["product"]][0] if f["product"] else "技術") for f in latest], "最新影片")}</section>'
-    home += ui.compare(COMPARE_ZH, COMPARE_COPY) + roles_section() + ui.calculator(CALC_ZH, "TWD", "/") + request_section()
+    home += tech_block("", "zh", COMPARE_ZH, COMPARE_COPY) + roles_section() + ui.calculator(CALC_ZH, "TWD", "/") + request_section()
     page("", "zh", "活力得®動物營養材料｜重組蛋白酶與活性游離硅，豬禽水產飼料添加劑", "活力得®以重組蛋白酶與活性游離硅，改善母豬 PSY、蛋殼破損率、肉雞胸肉與蝦苗育成率。看六條產品線的田間數據與影片，並試算年度可售增量。", home, og="sow",
          graph=[ui.video_node(brand, "活力得®品牌影片｜" + FILM_TITLES["brand-v05"], "重組蛋白酶與活性游離硅如何把飼料轉成可售產出。", "zh")])
 
@@ -502,7 +528,7 @@ def build(offline: bool = False) -> None:
     tech = inner_hero("蛋白質利用，<br>連接結構營養。", "重組 C 系絲氨酸蛋白酶負責把蛋白質切成可吸收的小肽，活性游離硅支持骨、蹄、殼的結構。兩者做在同一個材料裡。", ui.stage(first, film_title(first), scene("science"), "zh"))
     tech += (f'<section class="wrap block pair"><article>{pane_video("triad", "Ser-His-Asp 三聯體蛋白酶的立體結構")}<h2>重組蛋白酶</h2><p>絲氨酸蛋白酶以 Ser–His–Asp 催化三聯體參與蛋白水解，對應小肽與胺基酸供給。</p></article>'
              f'<article>{pane_video("silicon", "有機游離單體硅與螺旋骨架")}<h2>活性游離硅</h2><p>游離硅相關組分連接膠原基質、骨礦化與殼部結構，與蛋白利用放在同一材料軸心。</p></article></section>')
-    tech += ui.compare(COMPARE_ZH, {**COMPARE_COPY, "link": None})
+    tech += tech_block("technology.html", "zh", COMPARE_ZH, {**COMPARE_COPY, "link": None})
     tech += (f'<section class="wrap block">{head("把製程和作用路徑<br>看清楚")}{ui.wall([ui.film_card(f, film_title(f), "zh") for f in tf[1:]])}</section>'
              f'<section class="banner"><div class="wrap"><h2>再加上重組脂肪酶，<br>雙酶協同 1+1≫2。</h2><a class="button solid" href="/lipase.html">看各物種的應用與效益</a></div></section>')
     page("technology.html", "zh", "核心技術｜重組蛋白酶、活性游離硅與連續流製程｜活力得®", "活力得®核心技術：Ser-His-Asp 三聯體蛋白酶、80% 以上可利用單體硅、剪切變異小於 5% 的連續流反應器，HPLC 批間差 2.3%。附製程與作用機轉影片。", tech, og="sow",
@@ -573,10 +599,19 @@ def build(offline: bool = False) -> None:
     missing = [u for r in STRUCTURE for u in (url(r, "zh"), url(r, "hans"), url(r, "en")) if u not in PAGE_META]
     if missing:
         raise SystemExit(f"缺頁：{missing}")
+    build_fonts()
     write_sitemaps()
     write_media_sources()
     verify_unique_visible_images()
     print(f"BUILD OK pages={len(PAGE_META)} films={len(CATALOG)}")
+
+
+def build_fonts() -> None:
+    for kind, langs in (("TC", ("zh", "en")), ("SC", ("hans",))):
+        pages = [(ROOT / {"zh": "", "hans": "zh-cn", "en": "en"}[k] / (r + "index.html" if r == "" or r.endswith("/") else r)).read_text(encoding="utf-8")
+                 for r in STRUCTURE for k in langs if branded(r, k)]
+        if pages:
+            brand_font.build(kind, pages)
 
 
 def write_sitemaps() -> None:
