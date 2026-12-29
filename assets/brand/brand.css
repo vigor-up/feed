@@ -15,7 +15,7 @@ h1,h2,.d{font-family:var(--display);font-weight:700;letter-spacing:.01em}
 h1{font-size:clamp(2.75rem,1.4rem + 4.6vw,6rem);line-height:1.08}
 h2{font-size:clamp(2.05rem,1.4rem + 2.3vw,3.75rem);line-height:1.16}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
-@supports not selector(:popover-open){.menu-button,#site-menu{display:none}.nav-wide #site-menu{display:flex}}
+@supports not selector(:popover-open){.menu-button{display:none}:root:not(.nav-wide) .bar{flex-wrap:wrap}#site-menu{display:flex}#site-menu[popover]{position:static;flex-wrap:wrap;gap:0 .25rem;width:100%;padding:0;border:0;box-shadow:none}#site-menu[popover] a{padding:.6rem .7rem;font-size:1rem}}
 
 /* 頁首與首屏同一片深色，商標反白 */
 .site-header{background:var(--deep);color:#fff;border-bottom-color:var(--line-dark)}

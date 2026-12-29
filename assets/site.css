@@ -79,7 +79,7 @@ h1 small{margin:0 0 .75rem;color:var(--mint);font-size:1.05rem}
 .nav-wide .menu-button{display:none}
 .nav-wide #site-menu{display:flex}
 .lang-switch{display:flex;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
-.lang-switch a{min-width:2.6rem;min-height:2.6rem;display:grid;place-items:center;font-weight:600;font-size:.95rem}
+.lang-switch a{min-width:2.6rem;min-height:2.75rem;display:grid;place-items:center;font-weight:600;font-size:.95rem}
 .lang-switch a+a{border-left:1px solid var(--line)}
 .lang-switch a:hover{background:var(--paper)}
 .lang-switch a[aria-current]{background:var(--deep);color:#fff}
@@ -193,7 +193,7 @@ h1 small{margin:0 0 .75rem;color:var(--mint);font-size:1.05rem}
 .chips button{min-height:2.75rem;padding:.4rem 1.1rem;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;font-weight:600}
 .chips button:hover{border-color:var(--teal)}
 .chips button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
-.chips.small button{min-height:2.5rem;padding:.2rem .9rem;font-size:.95rem}
+.chips.small button{min-height:2.75rem;padding:.2rem .9rem;font-size:.95rem}
 .calc-field{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.4rem 1rem;font-weight:600}
 .calc-field output{font-size:1.4rem}
 .calc-field input{grid-column:1/-1}
