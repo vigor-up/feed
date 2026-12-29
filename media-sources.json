@@ -3,8 +3,8 @@
   "public_r2_base": "https://media.feed-pet.com/",
   "brand": {
     "watch_page": "https://v.feed-pet.com/v/brand-v05/",
-    "video": "https://media.feed-pet.com/brand-v05-v10m3-h.mp4",
-    "preview": "https://media.feed-pet.com/brand-v05-v10m3-hero-h.mp4"
+    "video": "https://media.feed-pet.com/brand-v05-v10m4-h.mp4",
+    "preview": "https://media.feed-pet.com/brand-v05-v10m4-hero-h.mp4"
   },
   "products": [
     {
@@ -112,8 +112,8 @@
         },
         {
           "watch_page": "https://v.feed-pet.com/v/p3-v04/",
-          "r2_video": "https://media.feed-pet.com/p3-v04-v6m2-h.mp4",
-          "preview": "https://media.feed-pet.com/p3-v04-v6m2-hero-h.mp4",
+          "r2_video": "https://media.feed-pet.com/p3-v04-v6m3-h.mp4",
+          "preview": "https://media.feed-pet.com/p3-v04-v6m3-hero-h.mp4",
           "poster": "https://v.feed-pet.com/assets/p/p3-v04-v6-c1-h.jpg",
           "topic": "高值魚苗受精率拉到85%以上？多卵壯做穩"
         },
@@ -224,8 +224,8 @@
         },
         {
           "watch_page": "https://v.feed-pet.com/v/p6-v03/",
-          "r2_video": "https://media.feed-pet.com/p6-v03-v7m2-h.mp4",
-          "preview": "https://media.feed-pet.com/p6-v03-v7m2-hero-h.mp4",
+          "r2_video": "https://media.feed-pet.com/p6-v03-v7m3-h.mp4",
+          "preview": "https://media.feed-pet.com/p6-v03-v7m3-hero-h.mp4",
           "poster": "https://v.feed-pet.com/assets/p/p6-v03-v7-c1-h.jpg",
           "topic": "蝦脫殼最容易出事？游離硅加速礦化，平安過關"
         },
